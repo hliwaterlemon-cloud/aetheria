@@ -264,7 +264,7 @@ h2{font-family:Orbitron;font-size:18px;letter-spacing:.15em;color:var(--c);margi
     <div class="note" id="presetNote"></div>
     <h2>CITY SIZE</h2>
     <div class="row" id="cityRow"></div>
-    <div class="note">Mega = 28×28 blocks (~2.8 km). Ultra = 40×40 blocks (~4 km, 1,600 blocks of towers) — the heaviest load and longest build.</div>
+    <div class="note" id="cityNote"></div>
     <h2>CONTROLS</h2>
     <div class="kb" id="kbTitle"></div>
     <div class="center"><button class="btn big" id="playBtn">ENTER THE CITY</button><button class="btn" id="mpBtnT">MULTIPLAYER</button><button class="btn" id="codesBtnT">SAVE CODES</button></div>
@@ -465,9 +465,12 @@ const PRESET_NOTES = {
   melter: 'RTX 5090 territory: 2x supersampling (4x the pixels), 8K shadow maps, 8x MSAA, 5000 cars, 3000 sky cars, 8000 people, 90k rain streaks, 8-octave clouds, 10 km view.',
 };
 const MAXC = { cars: 5000, fly: 3000, peds: 8000, rain: 90000 };
-const CITY_SIZES = { normal: 14, large: 20, mega: 28, ultra: 40 };
+const CITY_SIZES = { normal: 14, large: 20, mega: 28, giga: 40, tera: 50, peta: 70, ultra: 100 };
 const S = Object.assign({ preset: 'high', city: 'large', sens: 1, invert: false, vol: 0.6, timeSpeed: 1, weather: 'auto', fps: true, fov: 72 }, loadJSON('aeth_settings', {}));
 let Q = Object.assign({}, PRESETS.high, PRESETS[S.preset] || {}, S.q || {});
+// v2 city sizes: the old 40×40 'ultra' is now 'giga'; 'ultra' is 100×100
+if (!S.cityV) { if (S.city === 'ultra') S.city = 'giga'; S.cityV = 2; }
+if (!CITY_SIZES[S.city]) S.city = 'large';
 function saveSettings() { S.q = Q; saveJSON('aeth_settings', S); }
 
 // ================= RENDERER =================
@@ -1252,26 +1255,37 @@ const rainMat = new THREE.ShaderMaterial({
   transparent: true, depthWrite: false,
 });
 
+// Big cities (Tera and up): split each instanced list into ~1.5 km chunks so the GPU
+// skips everything outside the camera view and the shadow map, instead of drawing the whole city.
+function instChunked(geo, mat, list, shadow = true, recv = true) {
+  if (N < 50 || list.length < 2000) return instFromList(geo, mat, list, shadow, recv);
+  const CH = 1500, nc = Math.ceil((2 * LAND) / CH), buckets = new Map();
+  for (const it of list) {
+    const ci = clamp(Math.floor((it.x + LAND) / CH), 0, nc - 1), cj = clamp(Math.floor((it.z + LAND) / CH), 0, nc - 1), key = cj * nc + ci;
+    let bk = buckets.get(key); if (!bk) buckets.set(key, bk = []); bk.push(it);
+  }
+  for (const bk of buckets.values()) instFromList(geo, mat, bk, shadow, recv);
+}
 function buildWorld() {
   const G = unitGeos();
   const facade = ['box', 'cyl', 'taper', 'twist', 'hex', 'lathe'];
-  for (const k of facade) instFromList(G[k], MAT.facade, L[k]);
-  instFromList(G.spire, MAT.metal, L.spire);
-  instFromList(G.glowBox, MAT.glow, L.glowBox, false, false);
-  instFromList(G.glowCyl, MAT.glow, L.glowCyl, false, false);
-  instFromList(G.pad, MAT.darkMetal, L.pad);
-  instFromList(G.padRing, MAT.glow, L.padRing, false, false);
-  instFromList(G.mast, MAT.metal, L.mast);
-  instFromList(G.pole, MAT.darkMetal, L.pole, true, false);
-  instFromList(G.lamp, MAT.glow, L.lamp, false, false);
-  instFromList(G.trunk, MAT.bark, L.trunk);
-  instFromList(G.crown, MAT.leaf, L.crown);
-  instFromList(G.lawn, MAT.grass, L.lawn);
-  instFromList(G.hedge, MAT.grass, L.hedge);
-  instFromList(G.solarStem, MAT.metal, L.solarStem);
-  instFromList(G.solarCap, MAT.glow, L.solarCap, false, false);
-  instFromList(G.liftBase, MAT.glow, L.liftBase, false, false);
-  instFromList(G.fountain, MAT.glow, L.fountain, false, false);
+  for (const k of facade) instChunked(G[k], MAT.facade, L[k]);
+  instChunked(G.spire, MAT.metal, L.spire);
+  instChunked(G.glowBox, MAT.glow, L.glowBox, false, false);
+  instChunked(G.glowCyl, MAT.glow, L.glowCyl, false, false);
+  instChunked(G.pad, MAT.darkMetal, L.pad);
+  instChunked(G.padRing, MAT.glow, L.padRing, false, false);
+  instChunked(G.mast, MAT.metal, L.mast);
+  instChunked(G.pole, MAT.darkMetal, L.pole, true, false);
+  instChunked(G.lamp, MAT.glow, L.lamp, false, false);
+  instChunked(G.trunk, MAT.bark, L.trunk);
+  instChunked(G.crown, MAT.leaf, L.crown);
+  instChunked(G.lawn, MAT.grass, L.lawn);
+  instChunked(G.hedge, MAT.grass, L.hedge);
+  instChunked(G.solarStem, MAT.metal, L.solarStem);
+  instChunked(G.solarCap, MAT.glow, L.solarCap, false, false);
+  instChunked(G.liftBase, MAT.glow, L.liftBase, false, false);
+  instChunked(G.fountain, MAT.glow, L.fountain, false, false);
 
   // dynamic sky rings
   ringMesh = new THREE.InstancedMesh(new THREE.TorusGeometry(1, 0.028, 8, 128), MAT.glow, Math.max(1, RINGS.length * 2));
@@ -3078,6 +3092,9 @@ presetButtons('presetRow'); presetButtons('presetRow2'); $('presetNote').textCon
 function cityButtons() {
   $('cityRow').innerHTML = Object.entries(CITY_SIZES).map(([k, n]) => `<button class="btn ${S.city === k ? 'on' : ''}" data-c="${k}">${k.toUpperCase()} · ${n}×${n}</button>`).join('');
   $('cityRow').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.city = b.dataset.c; saveSettings(); cityButtons(); });
+  const n = CITY_SIZES[S.city], km = (n * 0.1).toFixed(1).replace(/\.0$/, '');
+  const CN = { normal: 'A compact downtown — quickest to build.', large: 'The classic AETHERIA skyline.', mega: 'A sprawling megalopolis.', giga: 'Huge — a long build on slower PCs.', tera: 'Massive — for strong gaming GPUs.', peta: 'Colossal — high-end GPUs and 16 GB+ RAM recommended.', ultra: 'The full 10 km megacity — RTX 4090/5090-class GPU and 32 GB RAM recommended. The first build can take a while.' };
+  $('cityNote').innerHTML = `<b>${S.city.toUpperCase()}</b> = ${n}×${n} blocks (~${km} × ${km} km, ${(n * n).toLocaleString()} blocks of towers). ${CN[S.city] || ''}`;
 }
 cityButtons();
 function bindRange(id, vid, get, set, fmt = (v) => v) { const el = $(id); el.value = get(); $(vid).textContent = fmt(get()); el.oninput = () => { set(+el.value); $(vid).textContent = fmt(+el.value); saveSettings(); }; }
