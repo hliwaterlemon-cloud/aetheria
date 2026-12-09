@@ -118,6 +118,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#02060b;color:var(--
 .lk{font:800 18px Orbitron;color:var(--ac);width:22px}
 .ln{flex:1;font-family:Orbitron;font-size:12px;display:flex;flex-direction:column}.ln small{font:500 12px Rajdhani;opacity:.6}
 .lx{pointer-events:auto;background:none;border:0;color:#ff8a9e;font-size:22px;cursor:pointer;line-height:1;padding:0 4px}
+@media(max-width:1500px){.kk .cap .wd{display:none}}
 @media(max-width:1100px){.armory{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) auto auto;height:96vh}.arm-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.anav{min-width:190px}.arm-detail{border-left:0;border-top:1px solid var(--line);max-height:38vh}.arm-load{flex-wrap:wrap}.arm-head{flex-wrap:wrap}}
 /* ===== Device hotbar ===== */
 #hotbar{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:8px}
@@ -155,28 +156,31 @@ html,body{width:100%;height:100%;overflow:hidden;background:#02060b;color:var(--
 .codebox:focus{border-color:var(--c)}
 /* ===== visual keyboard ===== */
 .kb{user-select:none}
-.kbtabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
-.kbwrap{display:flex;gap:16px;align-items:center}
-.kbd{flex:1;display:flex;flex-direction:column;gap:5px;padding:12px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.25));border:1px solid var(--line);min-width:0}
-.krow{display:flex;gap:5px}
-.kk{position:relative;height:56px;min-width:0;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-bottom-width:3px;display:flex;flex-direction:column;justify-content:space-between;padding:4px 5px;overflow:hidden;transition:transform .08s,box-shadow .15s,background .15s}
+.kbtabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}.kbtabs .chip{font-size:14px;padding:8px 16px}.kbsep{flex:1}.kbos{display:flex;gap:6px}
+.kbwrap{display:flex;gap:22px;align-items:center}
+.kbd{flex:1;display:flex;flex-direction:column;gap:7px;padding:16px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.25));border:1px solid var(--line);min-width:0}
+.krow{display:flex;gap:7px}
+.kk{position:relative;height:clamp(64px,7.2vh,88px);min-width:0;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-bottom-width:3px;display:flex;flex-direction:column;justify-content:space-between;padding:6px 8px;overflow:hidden;transition:transform .08s,box-shadow .15s,background .15s}
 .kk.gap{background:none;border:0}
-.kk .cap{font:700 12px Orbitron;opacity:.45}
-.kk .act{font:700 10.5px/1.05 Rajdhani,'Arial Narrow',sans-serif;color:#fff;text-align:left;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;letter-spacing:-.01em}
+.kk .cap{font:700 clamp(11px,1vw,16px) Orbitron;opacity:.45;white-space:nowrap}.kk .cap .sym{font-style:normal;font-size:18px}.kbd.mac .kk{border-radius:12px}.kbd.mac .kk .cap{font-family:Rajdhani,'Helvetica Neue',sans-serif;font-size:clamp(12px,1vw,16px);letter-spacing:.02em}
+.kk .act{font:700 clamp(10.5px,.9vw,14px)/1.05 Rajdhani,'Arial Narrow',sans-serif;color:#fff;text-align:left;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;letter-spacing:-.01em}
 .kk.bound .cap{opacity:.65}
 .kk.on{background:linear-gradient(180deg,color-mix(in srgb,var(--kc) 38%,transparent),color-mix(in srgb,var(--kc) 14%,transparent));border-color:var(--kc);box-shadow:0 0 12px color-mix(in srgb,var(--kc) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.25);cursor:help}
 .kk.on .cap{opacity:1;color:#fff;text-shadow:0 0 6px var(--kc)}
 .kk.press{transform:translateY(2px);box-shadow:0 0 24px var(--kc)}
-.mouse{width:180px;flex:none}
+.mouse{width:clamp(170px,15vw,240px);flex:none}.mouse.pad{width:clamp(210px,19vw,300px)}
 .mouse .mbody{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.25);stroke-width:2}
 .mouse .mbody.on{fill:color-mix(in srgb,var(--kc) 12%,transparent);stroke:var(--kc)}
 .mouse .mb{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.2);stroke-width:2;cursor:help}
 .mouse .mb.on{fill:color-mix(in srgb,var(--kc) 42%,transparent);stroke:var(--kc);filter:drop-shadow(0 0 6px var(--kc))}
-.mouse text{font:700 13px Rajdhani,sans-serif}.mouse .mcap{fill:#fff;font:800 14px Orbitron;opacity:.8;pointer-events:none}
-.kbinfo{margin-top:10px;min-height:46px;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.3);border:1px solid var(--line);font-size:16px;display:flex;gap:12px;align-items:center}
-.kbk{font:800 15px Orbitron;min-width:110px}
-.kblegend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font:600 14px Rajdhani;opacity:.85}.kblegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-@media(max-width:900px){.kbwrap{flex-direction:column}.kk{height:44px}.kk .act{font-size:9px}}
+.mouse text{font:700 15px Rajdhani,sans-serif}.mouse .mcap{fill:#fff;font:800 15px Orbitron;opacity:.8;pointer-events:none}.mouse .mcap.sm{font:700 11px Rajdhani,sans-serif;opacity:.9}.mouse .dot{fill:#fff;opacity:.8;pointer-events:none}.mouse .gest{cursor:help}
+.kbinfo{margin-top:12px;min-height:58px;padding:12px 18px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--line);font-size:19px;display:flex;gap:12px;align-items:center}
+.kbk{font:800 17px Orbitron;min-width:140px}.kbmac{margin-top:10px;padding:10px 16px;border-radius:12px;border:1px solid rgba(255,211,107,.35);background:rgba(255,211,107,.07);font-size:16px;line-height:1.4}.kbmac b{color:#ffd36b}
+.kblegend{display:flex;flex-wrap:wrap;gap:20px;margin-top:12px;font:600 16px Rajdhani;opacity:.85}.kblegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:1500px){.kk .cap .wd{display:none}}
+@media(max-width:1100px){.kbwrap{flex-direction:column}.kk{height:58px}.kk .cap{font-size:13px}.kk .act{font-size:11.5px}}
+.card:has(.kb){max-width:min(1600px,97vw);width:97%}
+#keys .card{max-height:96vh}
 #fps{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:11px;opacity:.6;font-family:Orbitron}
 #hurt{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 160px rgba(255,40,70,.0);transition:box-shadow .15s}
 #dead{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(20,0,8,.55);font-size:34px;color:#ffc4cf}
@@ -395,7 +399,7 @@ h2{font-family:Orbitron;font-size:18px;letter-spacing:.15em;color:var(--c);margi
 </div>
 
 <div id="keys" class="screen hidden" style="z-index:15">
-  <div class="card glass" style="max-width:1100px">
+  <div class="card glass">
     <h1 style="font-size:32px">CONTROLS</h1>
     <div class="sub orb">Press K anytime to open this · keys glow for the selected mode</div>
     <div class="kb" id="kbOverlay" style="margin-top:12px"></div>
@@ -3116,7 +3120,7 @@ $('mapScreen').onclick = () => closePanel('mapScreen');
 $('mktClose').onclick = () => closePanel('market');
 document.querySelectorAll('[data-jtab]').forEach(b => b.onclick = () => { jobTab = b.dataset.jtab; renderJobs(); });
 document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && running && !anyPanel()) openPanel('pause'); });
-renderer.domElement.addEventListener('mousedown', (e) => { AU.init(); if (!running || paused) return; if (!document.pointerLockElement) { lockPointer(); return; } if (e.button === 0) mouseDown = true; if (e.button === 2) fireMissile(); });
+renderer.domElement.addEventListener('mousedown', (e) => { AU.init(); if (!running || paused) return; if (!document.pointerLockElement) { lockPointer(); return; } if (e.button === 0 && e.ctrlKey && KB_IS_MAC && P.mode !== 'jet') { fireMissile(); return; } if (e.button === 0) mouseDown = true; if (e.button === 2) fireMissile(); });
 addEventListener('mouseup', (e) => { if (e.button === 0) mouseDown = false; });
 addEventListener('mousemove', (e) => {
   if (!document.pointerLockElement || paused) return;
@@ -4232,42 +4236,74 @@ const KB_ROWS = [
   [['ShiftLeft', 'Shift', 2.3], ['KeyZ', 'Z'], ['KeyX', 'X'], ['KeyC', 'C'], ['KeyV', 'V'], ['KeyB', 'B'], ['KeyN', 'N'], ['KeyM', 'M'], ['Comma', ','], ['Period', '.'], ['Slash', '/'], ['ShiftRight', 'Shift', 2.5]],
   [['ControlLeft', 'Ctrl', 1.5], ['MetaLeft', 'Win', 1.2], ['AltLeft', 'Alt', 1.2], ['Space', 'Space', 6.6], ['AltRight', 'Alt', 1.2], ['ControlRight', 'Ctrl', 2.3]],
 ];
+// Mac layout: same physical key codes, Mac legends (control ⌃ / option ⌥ / command ⌘, delete, return)
+const KB_ROWS_MAC = [
+  [['Escape', 'esc', 1.2], ['', '', 0.4], ['Digit1', '1'], ['Digit2', '2'], ['Digit3', '3'], ['Digit4', '4'], ['Digit5', '5'], ['Digit6', '6'], ['Digit7', '7'], ['Digit8', '8'], ['Digit9', '9'], ['Digit0', '0'], ['Minus', '-'], ['Equal', '='], ['Backspace', 'delete', 1.6]],
+  [['Tab', 'tab ⇥', 1.5], ['KeyQ', 'Q'], ['KeyW', 'W'], ['KeyE', 'E'], ['KeyR', 'R'], ['KeyT', 'T'], ['KeyY', 'Y'], ['KeyU', 'U'], ['KeyI', 'I'], ['KeyO', 'O'], ['KeyP', 'P'], ['BracketLeft', '['], ['BracketRight', ']'], ['Backslash', '\\', 1.3]],
+  [['CapsLock', 'caps ⇪', 1.8], ['KeyA', 'A'], ['KeyS', 'S'], ['KeyD', 'D'], ['KeyF', 'F'], ['KeyG', 'G'], ['KeyH', 'H'], ['KeyJ', 'J'], ['KeyK', 'K'], ['KeyL', 'L'], ['Semicolon', ';'], ['Quote', "'"], ['Enter', 'return', 2]],
+  [['ShiftLeft', '⇧ shift', 2.3], ['KeyZ', 'Z'], ['KeyX', 'X'], ['KeyC', 'C'], ['KeyV', 'V'], ['KeyB', 'B'], ['KeyN', 'N'], ['KeyM', 'M'], ['Comma', ','], ['Period', '.'], ['Slash', '/'], ['ShiftRight', '⇧ shift', 2.5]],
+  [['Fn', 'fn', 1], ['ControlLeft', '⌃ control', 1.35], ['AltLeft', '⌥ option', 1.3], ['MetaLeft', '⌘ command', 1.6], ['Space', 'space', 5.3], ['MetaRight', '⌘ command', 1.6], ['AltRight', '⌥ option', 1.3], ['ArrowLeft', '◀', 0.5], ['ArrowDown', '▼', 0.5], ['ArrowRight', '▶', 0.5]],
+];
+// Mac-specific wording where it differs from a PC
+const KB_MAC_TXT = {
+  ControlLeft: 'Fly the hover jet downward (same as C). On a Mac this is control ⌃, not command ⌘.',
+};
+const MOUSE_MAC = {
+  look: ['TRACKPAD', 'Slide one finger on the trackpad to look and aim. Click the game first to capture the pointer.'],
+  lmb: ['CLICK', 'Click (press down) the trackpad with one finger. Keep it pressed to keep firing.'],
+  rmb: ['TWO-FINGER CLICK', 'Click with two fingers, or hold control ⌃ and click (on foot). Homing micro-missile — needs the Micro-Missile Pod from the Armory.'],
+  wheel: ['TWO-FINGER SCROLL', 'Swipe two fingers up or down to zoom the camera (on foot).'],
+};
+const KB_IS_MAC = /Mac|iPhone|iPad/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent);
+let kbLayout = (() => { try { return localStorage.getItem('aeth_kblayout') || (KB_IS_MAC ? 'mac' : 'pc'); } catch (e) { return KB_IS_MAC ? 'mac' : 'pc'; } })();
 const kbPick = (v, mode) => (v && typeof v === 'object') ? (v[mode] || v.f) : v;
 const KBS = {};
 function buildKeyboard(el, startMode) {
   const st = KBS[el.id] = { mode: startMode || 'f', hover: null };
   const draw = () => {
-    const mode = st.mode;
+    const mode = st.mode, mac = kbLayout === 'mac';
     const keyHtml = (code, cap, w = 1) => {
       if (!code) return `<div class="kk gap" style="flex:${w} 1 0"></div>`;
       const b = KB[code]; const on = b && (b[3].includes(mode) || (mode === 'm' && b[3].includes('m')));
       const c = b ? KB_CATS[b[0]].col : '';
       const lab = b ? kbPick(b[1], mode === 'm' ? 'f' : mode) : '';
-      return `<div class="kk ${b ? 'bound' : ''} ${on ? 'on' : ''}" data-k="${code}" style="flex:${w} 1 0;${b ? `--kc:${c}` : ''}"><span class="cap">${cap}</span>${b && on ? `<span class="act">${lab}</span>` : ''}</div>`;
+      return `<div class="kk ${b ? 'bound' : ''} ${on ? 'on' : ''}" data-k="${code}" style="flex:${w} 1 0;${b ? `--kc:${c}` : ''}"><span class="cap">${cap.replace(/^([⌃⌥⌘⇧])\s(.+)$/, '<i class="sym">$1</i><span class="wd"> $2</span>')}</span>${b && on ? `<span class="act">${lab}</span>` : ''}</div>`;
     };
     const mouse = (id, x, y, w, h, rx) => { const b = MOUSE[id]; const on = b[3].includes(mode === 'm' ? 'f' : mode); return `<rect class="mb ${on ? 'on' : ''}" data-m="${id}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" style="--kc:${KB_CATS[b[0]].col}"/>`; };
     const mlab = (id, x, y, anchor, pre = '') => { const b = MOUSE[id]; const on = b[3].includes(mode === 'm' ? 'f' : mode); return on ? `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${KB_CATS[b[0]].col}">${pre}${kbPick(b[1], mode === 'm' ? 'f' : mode)}</text>` : ''; };
     el.innerHTML = `
-      <div class="kbtabs">${[['f', 'ON FOOT'], ['c', 'CAR'], ['j', 'HOVER JET'], ['m', 'MENUS']].map(([m, n]) => `<button class="chip ${mode === m ? 'on' : ''}" data-mode="${m}">${n}</button>`).join('')}</div>
+      <div class="kbtabs">${[['f', 'ON FOOT'], ['c', 'CAR'], ['j', 'HOVER JET'], ['m', 'MENUS']].map(([m, n]) => `<button class="chip ${mode === m ? 'on' : ''}" data-mode="${m}">${n}</button>`).join('')}<span class="kbsep"></span><span class="kbos">${[['pc', '⊞ PC'], ['mac', '⌘ MAC']].map(([l, n]) => `<button class="chip ${kbLayout === l ? 'on' : ''}" data-layout="${l}">${n}</button>`).join('')}</span></div>
       <div class="kbwrap">
-        <div class="kbd">${KB_ROWS.map(r => `<div class="krow">${r.map(k => keyHtml(k[0], k[1], k[2] || 1)).join('')}</div>`).join('')}</div>
+        <div class="kbd ${mac ? 'mac' : ''}">${(mac ? KB_ROWS_MAC : KB_ROWS).map(r => `<div class="krow">${r.map(k => keyHtml(k[0], k[1], k[2] || 1)).join('')}</div>`).join('')}</div>
+${mac ? `
+        <svg class="mouse pad" viewBox="0 0 260 300">
+          <rect x="10" y="14" width="240" height="170" rx="20" class="mbody ${MOUSE.look[3].includes(mode === 'm' ? 'f' : mode) ? 'on' : ''}" data-m="look" style="--kc:${KB_CATS.move.col}"/>
+          <g class="gest ${MOUSE.lmb[3].includes(mode === 'm' ? 'f' : mode) ? 'on' : ''}" data-m="lmb" style="--kc:${KB_CATS.combat.col}"><rect x="24" y="110" width="66" height="62" rx="12" class="mb ${MOUSE.lmb[3].includes(mode === 'm' ? 'f' : mode) ? 'on' : ''}" style="--kc:${KB_CATS.combat.col}"/><circle cx="57" cy="134" r="9" class="dot"/><text x="57" y="164" text-anchor="middle" class="mcap sm">1 click</text></g>
+          <g class="gest" data-m="rmb"><rect x="97" y="110" width="66" height="62" rx="12" class="mb ${MOUSE.rmb[3].includes(mode === 'm' ? 'f' : mode) ? 'on' : ''}" style="--kc:${KB_CATS.combat.col}"/><circle cx="119" cy="134" r="8" class="dot"/><circle cx="141" cy="134" r="8" class="dot"/><text x="130" y="164" text-anchor="middle" class="mcap sm">2 click</text></g>
+          <g class="gest" data-m="wheel"><rect x="170" y="110" width="66" height="62" rx="12" class="mb ${MOUSE.wheel[3].includes(mode === 'm' ? 'f' : mode) ? 'on' : ''}" style="--kc:${KB_CATS.menu.col}"/><circle cx="192" cy="138" r="7" class="dot"/><circle cx="214" cy="138" r="7" class="dot"/><path d="M203 118l-6 7h12z M203 158l-6-7h12z" class="dot"/><text x="203" y="168" text-anchor="middle" class="mcap sm">scroll</text></g>
+          <text x="130" y="60" text-anchor="middle" class="mcap">TRACKPAD</text>
+          ${mlab('look', 130, 88, 'middle')}
+          ${mlab('lmb', 130, 222, 'middle', 'Click: ')}${mlab('rmb', 130, 246, 'middle', '2-finger click: ')}${mlab('wheel', 130, 270, 'middle', '2-finger scroll: ')}
+        </svg>` : `
         <svg class="mouse" viewBox="0 0 200 290">
           <path d="M100 18c-36 0-58 26-58 66v62c0 40 24 66 58 66s58-26 58-66V84c0-40-22-66-58-66z" class="mbody ${MOUSE.look[3].includes(mode === 'm' ? 'f' : mode) ? 'on' : ''}" data-m="look" style="--kc:${KB_CATS.move.col}"/>
           ${mouse('lmb', 46, 22, 50, 66, 22)}${mouse('rmb', 104, 22, 50, 66, 22)}${mouse('wheel', 93, 40, 14, 30, 7)}
           ${mlab('lmb', 100, 236, 'middle', 'L-click: ')}${mlab('rmb', 100, 256, 'middle', 'R-click: ')}${mlab('wheel', 100, 276, 'middle', 'Wheel: ')}${mlab('look', 100, 170, 'middle')}
           <text x="71" y="60" text-anchor="middle" class="mcap">L</text><text x="129" y="60" text-anchor="middle" class="mcap">R</text>
-        </svg>
+        </svg>`}
       </div>
       <div class="kbinfo"><b class="kbk"></b><span class="kbd2">Hover a glowing key or mouse button to see what it does.</span></div>
+      ${mac ? `<div class="kbmac"><b>MAC TIPS</b> Use <b>control ⌃</b> (not command ⌘) to fly down · Avoid <b>⌘W</b> / <b>⌘Q</b> while playing — they close the tab or the browser · Two-finger click = right-click · If the pointer escapes in Safari, click the game again.</div>` : ''}
       <div class="kblegend">${Object.values(KB_CATS).map(c => `<span><i style="background:${c.col};box-shadow:0 0 8px ${c.col}"></i>${c.name}</span>`).join('')}</div>`;
     el.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { st.mode = b.dataset.mode; draw(); });
-    const info = (name, b) => {
+    el.querySelectorAll('[data-layout]').forEach(b => b.onclick = () => { kbLayout = b.dataset.layout; try { localStorage.setItem('aeth_kblayout', kbLayout); } catch (e) { } for (const id in KBS) { const o = $(id); if (o) buildKeyboard(o, KBS[id].mode); } });
+    const info = (name, b, macTxt) => {
       const m = st.mode === 'm' ? 'f' : st.mode;
       el.querySelector('.kbk').textContent = name; el.querySelector('.kbk').style.color = KB_CATS[b[0]].col;
-      el.querySelector('.kbd2').textContent = `${kbPick(b[1], m)} — ${kbPick(b[2], m)}`;
+      el.querySelector('.kbd2').textContent = `${kbPick(b[1], m)} — ${macTxt || kbPick(b[2], m)}`;
     };
-    el.querySelectorAll('[data-k]').forEach(k => k.onmouseenter = () => { const b = KB[k.dataset.k]; if (b) info(k.querySelector('.cap').textContent.toUpperCase(), b); });
-    el.querySelectorAll('[data-m]').forEach(k => k.onmouseenter = () => { const id = k.dataset.m; info({ lmb: 'LEFT CLICK', rmb: 'RIGHT CLICK', wheel: 'MOUSE WHEEL', look: 'MOUSE' }[id], MOUSE[id]); });
+    el.querySelectorAll('[data-k]').forEach(k => k.onmouseenter = () => { const b = KB[k.dataset.k]; if (b) info(k.querySelector('.cap').textContent.toUpperCase(), b, mac && KB_MAC_TXT[k.dataset.k]); });
+    el.querySelectorAll('[data-m]').forEach(k => k.onmouseenter = (ev) => { ev.stopPropagation(); const id = k.dataset.m; if (mac) info(MOUSE_MAC[id][0], MOUSE[id], MOUSE_MAC[id][1]); else info({ lmb: 'LEFT CLICK', rmb: 'RIGHT CLICK', wheel: 'MOUSE WHEEL', look: 'MOUSE' }[id], MOUSE[id]); });
   };
   draw();
   return st;
