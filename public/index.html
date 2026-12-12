@@ -163,6 +163,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:#02060b;color:var(--
 .amfx{font:700 15px Rajdhani}.amfx span{opacity:.6;font-weight:600}
 .ambtn{display:flex;gap:6px}.ambtn .btn{padding:8px 8px;font-size:11px}.ambtn .btn:first-child{flex:1;border-color:var(--ac);background:color-mix(in srgb,var(--ac) 15%,transparent)}
 @media(max-width:1000px){.asc-top{grid-template-columns:1fr}.asc-cols{grid-template-columns:1fr}.amgrid{grid-template-columns:1fr}}
+#inPrompt{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:14px;background:rgba(6,16,26,.78);border:1px solid rgba(94,231,255,.5);font:600 17px Rajdhani;color:#eaf6ff;pointer-events:none;z-index:6;backdrop-filter:blur(6px);white-space:nowrap}
+#inPrompt b{font:900 16px Orbitron;color:#02121c;background:#5ee7ff;border-radius:8px;padding:5px 11px}
+#inLabel{position:fixed;left:50%;top:18px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;padding:8px 22px;border-radius:14px;background:rgba(6,16,26,.7);border:1px solid var(--line);pointer-events:none;z-index:5}
+#inLabel b{font:800 18px Orbitron;letter-spacing:.06em}#inLabel span{font:600 14px Rajdhani;opacity:.8}
+#inFade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}#inFade.on{opacity:1}
+.ev-card{max-width:760px;width:94%;text-align:left}.ev-t{display:flex;flex-direction:column;margin-bottom:14px}.ev-t b{font:800 22px Orbitron}.ev-t span{opacity:.75;font-size:16px}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px}
+.ev-b{pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:12px;border:1px solid var(--line);background:rgba(94,231,255,.07);color:#eaf6ff;font:900 22px Orbitron}
+.ev-b small{font:600 12px Rajdhani;opacity:.7}.ev-b:hover{background:rgba(94,231,255,.18)}.ev-b.cur{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.ev-b.home{border-color:var(--g);color:var(--g)}.ev-b.job{border-color:#ff9d4d;color:#ffb57a;animation:pk 1s infinite}.ev-b.roof{border-color:#7dff8a;color:#9dffaa}
 #hotbar{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:8px}
 .hs{width:78px;height:78px;border-radius:14px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:rgba(8,20,32,.66);border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);backdrop-filter:blur(6px);box-shadow:0 0 16px color-mix(in srgb,var(--ac) 22%,transparent)}
 .hs svg{width:36px;height:36px;position:relative;z-index:1}
@@ -295,6 +305,7 @@ h2{font-family:Orbitron;font-size:18px;letter-spacing:.15em;color:var(--c);margi
   <div id="board" class="glass hidden"></div>
   <div id="fps"></div>
 </div>
+<div id="inPrompt" class="hidden"></div><div id="inLabel" class="hidden"></div>
 <div id="dead" class="hidden orb">SYSTEMS FAILURE<div style="font-size:16px;margin-top:10px;opacity:.8">Rebooting at Central Plaza…</div></div>
 
 <div id="title" class="screen">
@@ -348,7 +359,7 @@ h2{font-family:Orbitron;font-size:18px;letter-spacing:.15em;color:var(--c);margi
       </div>
     </div>
     <div id="tKeys" class="hidden"><div class="kb" id="kbPause"></div></div>
-    <div class="center"><button class="btn big" id="resumeBtn">RESUME</button><button class="btn" id="shopBtn2">SHOP (B)</button><button class="btn" id="jobBtn2">CONTRACTS (J)</button><button class="btn" id="ascBtn2">ASCENSION (N)</button><button class="btn" id="mpBtn">MULTIPLAYER</button><button class="btn" id="codesBtn">SAVE CODES</button></div>
+    <div class="center"><button class="btn big" id="resumeBtn">RESUME</button><button class="btn" id="shopBtn2">SHOP (B)</button><button class="btn" id="jobBtn2">CONTRACTS (J)</button><button class="btn" id="ascBtn2">ASCENSION (N)</button><button class="btn" id="homeBtn">GO HOME</button><button class="btn" id="mpBtn">MULTIPLAYER</button><button class="btn" id="codesBtn">SAVE CODES</button></div>
   </div>
 </div>
 
@@ -381,6 +392,13 @@ h2{font-family:Orbitron;font-size:18px;letter-spacing:.15em;color:var(--c);margi
   </div>
 </div>
 
+<div id="elev" class="screen hidden">
+  <div class="card glass ev-card">
+    <div class="asc-head"><h1>ELEVATOR</h1><span>Pick a floor, or ride up to the roof</span><button class="btn" id="elevClose">CLOSE</button></div>
+    <div id="elevBody"></div>
+  </div>
+</div>
+<div id="inFade"></div>
 <div id="ascend" class="screen hidden">
   <div class="card glass asc-card">
     <div class="asc-head"><h1>ASCENSION</h1><span>Endless progression · levels, directives and mastery never run out</span><button class="btn" id="ascClose">CLOSE · N</button></div>
@@ -612,7 +630,8 @@ function facadeMaterial() {
         uniform float uNight; uniform float uTime; uniform float uWet;
         varying vec3 vWP; varying vec3 vWN; varying float vSeed;
         ${GLSL_NOISE}
-        float gWin=0.0, gRnd=0.0, gBand=0.0, gBase=0.0, gFy=0.5, gAA=0.0, gGreen=0.0;`)
+        float gWin=0.0, gRnd=0.0, gBand=0.0, gBase=0.0, gFy=0.5, gAA=0.0, gGreen=0.0;
+        vec3 gIntC=vec3(0.0), gIntE=vec3(0.0); float gIntV=1.0;`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         {
           vec3 wn = normalize(vWN);
@@ -637,6 +656,70 @@ function facadeMaterial() {
           float avgW = st > 0.72 ? 0.72 : (st < 0.3 ? 0.9 : 0.6);
           win = mix(win, avgW*vert, aa);
           gRnd = mix(h21(cell + vSeed*137.0), 0.5 + 0.12*(h21(floor(vWP.xz/40.0)+vSeed)-0.5), aa*0.85);
+          // ---- interior mapping: a 3D room behind every window ----
+          {
+            vec3 n3 = normalize(vec3(wn.x, 0.0, wn.z) + 1e-5);
+            vec3 t3 = vec3(tg.x, 0.0, tg.y);
+            vec3 V = normalize(vWP - cameraPosition);
+            vec3 d = vec3(dot(V, t3), V.y, max(dot(V, -n3), 0.06)) + vec3(1e-5);
+            float dep = fh * (1.5 + fract(vSeed*5.3)*0.9);
+            vec3 o = vec3(f.x*ww, f.y*fh, 0.0);
+            vec3 bx = vec3(ww, fh, dep);
+            vec3 inv = 1.0 / d;
+            vec3 tA = -o * inv, tB = (bx - o) * inv;
+            vec3 tM = max(tA, tB);
+            float t = min(min(tM.x, tM.y), tM.z);
+            vec3 hp = o + d * t;
+            float isB = step(tM.z, t + 1e-3), isY = step(tM.y, t + 1e-3) * (1.0 - isB), isS = (1.0 - isB) * (1.0 - isY);
+            float isF = isY * step(d.y, 0.0), isC = isY * (1.0 - step(d.y, 0.0));
+            vec2 rc = vec2(floor(cell.x * 0.5), cell.y);
+            float rs = h21(rc + vSeed*91.0), rs2 = h21(rc*1.7 + vSeed*13.0), rs3 = h21(rc*2.9 + vSeed*7.0);
+            vec3 wallC = mix(vec3(0.86,0.83,0.78), vec3(0.66,0.76,0.84), step(0.5, rs)) * (0.78 + 0.28*rs2);
+            wallC = mix(wallC, vec3(0.62,0.5,0.42), step(0.84, rs2));
+            wallC = mix(wallC, vec3(0.5,0.78,0.62), step(0.93, rs3));
+            vec3 floorC = mix(vec3(0.36,0.24,0.15), vec3(0.2,0.21,0.24), step(0.45, rs2));
+            floorC *= 0.82 + 0.18*step(0.5, fract(hp.x*0.9 + floor(hp.z*0.6)*0.5));
+            vec3 ceilC = vec3(0.88, 0.88, 0.86);
+            float lamp = step(abs(hp.x/ww - 0.5), 0.2) * step(abs(hp.z/dep - 0.42), 0.14);
+            vec2 bw = vec2(hp.x/ww, hp.y/fh);
+            vec3 back = wallC * 0.9;
+            vec3 emB = vec3(0.0);
+            float kind = floor(rs3 * 4.0);
+            if (kind < 1.0) {        // office: desk + glowing monitor
+              float desk = step(0.24, bw.y) * step(bw.y, 0.3) * step(0.12, bw.x) * step(bw.x, 0.88);
+              float legs = step(bw.y, 0.24) * (step(abs(bw.x - 0.16), 0.02) + step(abs(bw.x - 0.84), 0.02));
+              float mon = step(0.31, bw.y) * step(bw.y, 0.46) * step(0.38, bw.x) * step(bw.x, 0.62);
+              back = mix(back, vec3(0.2,0.16,0.12), clamp(desk + legs, 0.0, 1.0));
+              back = mix(back, vec3(0.05,0.07,0.1), mon);
+              emB += mon * vec3(0.25, 0.55, 1.0) * 1.4;
+            } else if (kind < 2.0) { // living room: sofa + painting
+              float sofa = step(bw.y, 0.22) * step(0.18, bw.x) * step(bw.x, 0.82);
+              float pnt = step(0.48, bw.y) * step(bw.y, 0.74) * step(0.34, bw.x) * step(bw.x, 0.66);
+              vec3 fab = mix(vec3(0.55,0.2,0.18), vec3(0.18,0.3,0.5), step(0.5, rs));
+              back = mix(back, fab, sofa);
+              back = mix(back, mix(vec3(0.9,0.6,0.3), vec3(0.3,0.6,0.8), fract(bw.x*3.0 + rs)), pnt);
+            } else if (kind < 3.0) { // bookshelf
+              float sh = step(0.08, bw.x) * step(bw.x, 0.45) * step(bw.y, 0.86);
+              float books = step(0.25, fract(bw.y * 6.0)) * step(0.15, fract(bw.x * 22.0 + rs));
+              vec3 bc2 = mix(vec3(0.6,0.25,0.2), vec3(0.2,0.35,0.55), fract(floor(bw.x*22.0)*0.37 + rs2));
+              back = mix(back, mix(vec3(0.25,0.17,0.1), bc2, books), sh);
+            } else {                 // plant + lamp
+              float pot = step(bw.y, 0.18) * step(abs(bw.x - 0.25), 0.07);
+              float leaf = step(length((bw - vec2(0.25, 0.36)) * vec2(1.0, 1.4)), 0.17);
+              back = mix(back, vec3(0.3,0.25,0.22), pot);
+              back = mix(back, vec3(0.12,0.32,0.1), leaf * (1.0 - pot));
+              float lmp = step(length(bw - vec2(0.72, 0.55)), 0.06);
+              emB += lmp * vec3(1.0, 0.75, 0.4) * 2.0;
+            }
+            vec3 side = wallC * 0.78;
+            vec3 ic = back * isB + side * isS + floorC * isF + mix(ceilC, vec3(1.0), lamp) * isC;
+            gIntC = ic;
+            gIntE = emB * isB + lamp * isC * vec3(1.0, 0.92, 0.8) * 1.6;
+            gIntV = (1.0 - 0.45 * (hp.z / dep)) * (1.0 - 0.25 * isF);
+            // blinds on some windows
+            float blind = step(0.72, rs2) * step(1.0 - 0.6*fract(rs*7.0), f.y) * (0.6 + 0.4*step(0.5, fract(f.y*fh*6.0)));
+            gIntV *= 1.0 - 0.7 * blind;
+          }
           gWin = win; gFy = f.y; gAA = aa;
           gBand = vert * (1.0 - step(0.035, fract(vWP.y/(fh*9.0) + vSeed)));
           vec3 glass = mix(vec3(0.025,0.07,0.11), vec3(0.09,0.18,0.24), gRnd);
@@ -676,7 +759,7 @@ function facadeMaterial() {
         roughnessFactor = mix(roughnessFactor, 0.12, uWet*0.75);
         roughnessFactor = mix(roughnessFactor, 0.9, gGreen);`)
       .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
-        metalnessFactor = mix(metalnessFactor, 0.9, gWin) * (1.0 - gGreen);`)
+        metalnessFactor = mix(metalnessFactor, mix(0.55, 0.9, gAA), gWin) * (1.0 - gGreen);`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         {
           float litP = 0.1 + 0.22*uNight;
@@ -688,8 +771,11 @@ function facadeMaterial() {
           float flick = 0.88 + 0.12*sin(uTime*2.5 + gRnd*60.0);
           float lvl = 0.3 + 0.7*fract(gRnd*13.37);
           float ceilL = mix(0.45 + 0.55*smoothstep(0.35, 0.95, gFy), 0.75, gAA);
-          totalEmissiveRadiance += gWin * lit * wc * uNight * 0.95 * lvl * ceilL * flick;
-          totalEmissiveRadiance += gWin * (1.0-lit) * vec3(0.05,0.08,0.12) * uNight;
+          vec3 flatL = lit * wc * uNight * 0.95 * lvl * ceilL * flick + (1.0-lit) * vec3(0.05,0.08,0.12) * uNight;
+          // the room behind the glass: lit by its own lamps at night, by daylight in the day
+          vec3 roomL = gIntC * gIntV * (lit * wc * uNight * 1.7 * (0.55 + 0.45*lvl) * flick + vec3(0.92,0.96,1.0) * (1.0 - uNight) * 0.24 + 0.015)
+                     + gIntE * gIntV * (lit * uNight * flick + 0.15 * (1.0 - uNight) * lit);
+          totalEmissiveRadiance += gWin * mix(roomL, flatL, gAA);
           vec3 bc = mix(vec3(0.25,0.95,1.0), vec3(1.0,0.8,0.42), step(0.5, fract(vSeed*4.7)));
           totalEmissiveRadiance += gBand * bc * (0.2 + 1.3*uNight);
           totalEmissiveRadiance += gBase * vec3(0.55,0.82,1.0) * uNight * 0.45;
@@ -945,6 +1031,7 @@ function buildBlock(i, j) {
 }
 
 function building(x, z, w, d, h) {
+  const c0 = COLS.length;
   const col = new THREE.Color(rnd() < 0.08 ? pick(DARKF) : pick(FACADE));
   let base = 0, tw = w, td = d;
   if (w > 30 && d > 30 && h > 45 && rnd() < 0.65) {
@@ -1000,7 +1087,9 @@ function building(x, z, w, d, h) {
       addCol(x - m * 0.3, base, z - m * 0.3, x + m * 0.3, base + th * 0.92, z + m * 0.3);
       flat = false; round = true; rw = rd = m * 0.3; break;
   }
-  footprints.push({ x, z, w: tw, d: td, h, round });
+  // ground-floor half-extents (for doors / interiors): widest collider touching the ground
+  let ex = 0, ez = 0; for (let k = c0; k < COLS.length; k++) { const c = COLS[k]; if (c[1] <= 1.5 && c[4] > 2.5) { ex = Math.max(ex, c[3] - x, x - c[0]); ez = Math.max(ez, c[5] - z, z - c[2]); } }
+  footprints.push({ x, z, w: tw, d: td, h, round, ex: ex || tw / 2, ez: ez || td / 2 });
   if (flat && h > 40) {
     const e = rnd();
     let padHere = false;
@@ -1100,7 +1189,7 @@ function buildSpireBlock(i, j) {
   }
   const baseRing = new THREE.Mesh(new THREE.TorusGeometry(42, 0.7, 8, 128).rotateX(Math.PI / 2), glowMaterial({ color: new THREE.Color(3, 2.2, 0.9) })); baseRing.position.set(x, 1, z); scene.add(baseRing);
   spire = { x, z, H, TH, climbers };
-  footprints.push({ x, z, w: 76, d: 76, h: H, round: true });
+  footprints.push({ x, z, w: 76, d: 76, h: H, round: true, ex: 30, ez: 30, spire: true });
 }
 
 function buildGrid() {
@@ -1715,6 +1804,7 @@ function saveGame() { saveJSON('aeth_save', G); }
 const P = { pos: new THREE.Vector3(), vel: new THREE.Vector3(), yaw: 0, onGround: false, hp: 100, fuel: 4, shieldT: 0, shieldCd: 0, empCd: 0, chronoT: 0, chronoCd: 0, grapple: null, fireCd: 0, lastHurt: -99, mode: 'foot', veh: null, phase: 0, jumpHeld: 0, dead: false, liftCd: 0, gateCd: 0, aimT: 0, spaceT: 0 };
 // Ascension mastery levels (unlimited) — see js9
 const mst = (k) => (G.mast && G.mast[k]) | 0;
+const restMul = () => ((+G.restUntil || 0) > Date.now() ? 1.1 : 1);
 const thrM = () => 1 + 0.4 * (1 - Math.pow(0.97, mst('thr')));
 const maxHp = () => Math.round((100 + up('armor') * 25) * (1 + 0.02 * mst('vit')));
 const maxFuel = () => (4 + up('fuel') * 2) * (1 + 0.03 * mst('tank'));
@@ -2035,7 +2125,7 @@ function killPlayer() {
   const lost = Math.floor(G.credits * (up('insure') ? 0.02 : 0.1)); G.credits -= lost;
   if (mission) failMission('You were knocked out.');
   setTimeout(() => {
-    P.dead = false; P.hp = maxHp(); P.pos.copy(spawnPoint()); P.vel.set(0, 0, 0); P.fuel = maxFuel(); $('dead').classList.add('hidden');
+    P.dead = false; P.hp = maxHp(); P.pos.copy(respawnPoint()); P.vel.set(0, 0, 0); P.fuel = maxFuel(); $('dead').classList.add('hidden');
     for (const d of drones.slice()) if (!d.mission) removeDrone(d);
     toast(`Rebooted · medical fee ${lost} CR`, 'red'); saveGame();
   }, 2600);
@@ -2239,7 +2329,7 @@ function curPos() { return P.mode === 'foot' ? P.pos : P.veh.pos; }
 const rank = () => Math.floor(G.done / 5);
 const rankName = () => ['ROOKIE', 'RUNNER', 'OPERATIVE', 'SPECIALIST', 'ACE', 'ELITE', 'VANGUARD', 'LEGEND', 'MYTHIC'][Math.min(8, Math.floor(rank() / 2))];
 const payMult = () => (1 + Math.min(rank(), 20) * 0.04) * (1 + Math.min(G.streak, 10) * 0.1) * (1 + 0.06 * up('negot'));
-function earn(n, src, cls = 'gold', msg, boosted) { n = Math.max(0, Math.round(n * (boosted ? 1 : 1 + 0.02 * mst('fortune')))); G.credits += n; G.stats.earned += n; if (msg !== false) toast(msg || `+${n.toLocaleString()} CR · ${src}`, cls); gainXP(n / 5); return n; }
+function earn(n, src, cls = 'gold', msg, boosted) { n = Math.max(0, Math.round(n * (boosted ? 1 : 1 + 0.02 * mst('fortune')) * restMul())); G.credits += n; G.stats.earned += n; if (msg !== false) toast(msg || `+${n.toLocaleString()} CR · ${src}`, cls); gainXP(n / 5); return n; }
 
 // ================= CONTRACT ENGINE =================
 const CATS = {
@@ -2493,6 +2583,12 @@ function updateMission(dt) {
       for (const q of st.pts) if (!q.got && (ok || !st.mode) && modeOK(st) && dist3(p, q) < rad + (P.mode === 'foot' ? 1 : 0)) { q.got = true; AU.chime(1320, 1760); emit(new THREE.Vector3(q.x, q.y, q.z), 30, CATS[m.cat].col, 8, 0.6, 1.3); }
       const got = st.pts.filter(q => q.got).length; prog = ` · ${got} / ${st.pts.length}`;
       if (got >= st.pts.length && advanceStep()) return; break;
+    }
+    case 'indoor': {
+      const here = IN.active && IN.door && IN.door.bid === st.bid;
+      prog = st.n > 1 ? ` · ${st.got} / ${st.n}` : '';
+      prog += here ? (IN.floor === st.floor ? ' · find it on this floor' : ` · take the elevator to floor ${st.floor}`) : ' · enter the building (F at its door)';
+      if (st.done && advanceStep()) return; break;
     }
     case 'alt': prog = ` · ${Math.max(0, Math.round(p.y))} / ${st.y} m`; if (ok && p.y >= st.y && advanceStep()) return; break;
     case 'speed': { const s = curSpeed() * 3.6; prog = ` · ${Math.round(s)} / ${Math.round(st.v * 3.6)} km/h`; if (ok && curSpeed() >= st.v && advanceStep()) return; break; }
@@ -3829,6 +3925,7 @@ function applySave(obj) {
   G.shares = {}; if (isObj(g.shares)) for (const s of STOCKS) { const h = g.shares[s.s]; if (isObj(h) && num(h.n) > 0) G.shares[s.s] = { n: num(h.n) | 0, avg: Math.max(0, num(h.avg)) }; }
   if (Array.isArray(g.market)) for (const m of G.market) { const q = g.market.find(x => x && x.s === m.s); if (q && num(q.p) > 0) { m.p = num(q.p); m.h = [m.p]; } }
   ascFromSave(g, false);
+  G.home = isObj(g.home) && num(g.home.bid, -1) >= 0 ? { bid: num(g.home.bid) | 0, floor: Math.max(1, num(g.home.floor) | 0), name: String(g.home.name || '').slice(0, 40) } : null;
   saveGame();
   if (running) { P.hp = maxHp(); P.fuel = maxFuel(); renderHotbar(); for (const k in DV.cd) DV.cd[k] = 0; }
 }
@@ -3854,6 +3951,7 @@ function mergeSave(obj) {
   if (isObj(g.stats)) for (const k in G.stats) { const v = Math.max(0, num(g.stats[k])); G.stats[k] = k === 'maxAlt' ? Math.max(G.stats[k], v) : G.stats[k] + v; }
   if (isObj(g.shares)) for (const st of STOCKS) { const h = g.shares[st.s]; if (isObj(h) && num(h.n) > 0) { const a = G.shares[st.s] || { n: 0, avg: 0 }; const n = a.n + (num(h.n) | 0); G.shares[st.s] = { n, avg: (a.avg * a.n + Math.max(0, num(h.avg)) * (num(h.n) | 0)) / n }; } }
   ascFromSave(g, true);
+  if (!G.home && isObj(g.home) && num(g.home.bid, -1) >= 0) G.home = { bid: num(g.home.bid) | 0, floor: Math.max(1, num(g.home.floor) | 0), name: String(g.home.name || '').slice(0, 40) };
   G.merged = [...new Set([...G.merged, codeSid(obj), ...(Array.isArray(g.merged) ? g.merged.filter(x => typeof x === 'string') : [])])].slice(-300);
   saveGame();
   if (running) { renderHotbar(); }
@@ -4281,7 +4379,7 @@ const KB = {
   KeyA: ['move', { f: 'Left', c: 'Steer L', j: 'Slide L' }, { f: 'Move left.', c: 'Steer left.', j: 'Slide left.' }, 'fcj'],
   KeyS: ['move', { f: 'Back', c: 'Brake', j: 'Brake' }, { f: 'Move backward.', c: 'Brake, then reverse.', j: 'Slow down / reverse thrust.' }, 'fcj'],
   KeyD: ['move', { f: 'Right', c: 'Steer R', j: 'Slide R' }, { f: 'Move right.', c: 'Steer right.', j: 'Slide right.' }, 'fcj'],
-  KeyF: ['vehicle', { f: 'Enter', c: 'Exit', j: 'Exit' }, { f: 'Get into the nearest car or hover jet.', c: 'Get out of the car.', j: 'Jump out of the hover jet (use your jetpack!).' }, 'fcj'],
+  KeyF: ['vehicle', { f: 'Enter', c: 'Exit', j: 'Exit' }, { f: 'Get into the nearest car or hover jet. At a building door: go inside. Indoors: use the elevator, open caches, interact.', c: 'Get out of the car.', j: 'Jump out of the hover jet (use your jetpack!).' }, 'fcj'],
   KeyG: ['ability', 'EMP', 'EMP shockwave that fries drones within 70 m (shop unlock).', 'fcj'],
   KeyH: ['vehicle', 'Jet', 'Summon your personal hover jet (shop unlock).', 'f'],
   KeyJ: ['menu', 'Jobs', 'Contract board, milestones and career stats.', 'fcjm'],
@@ -4740,6 +4838,576 @@ $('ascBtn2').onclick = () => openPanel('ascend');
 renderAscHud();
 if (!G.ascSeen) { G.ascSeen = 1; setTimeout(() => { if (running) toast('NEW: Ascension (N) — endless Aether levels, directives and unlimited mastery upgrades', 'gold'); }, 9000); }
 Object.assign(window.__AETH, { earn, updateAscend, get paused() { return paused; }, gainXP, buyMast, renderAscend, xpNeed, cleanAsc, MAST, DIRS });
+
+// ================= BUILDING INTERIORS =================
+// Every building gets a glowing door. Press F at a door to go inside a procedurally furnished interior
+// (lobby + elevator to any floor or the roof). Interiors are built on demand far outside the city
+// (x/z ≈ 40 km) where the camera's far plane hides the city, so they cost almost nothing to render.
+const IBASE = 40000;
+const BT = {
+  office: { name: 'Offices', col: '#5ee7ff', wall: 0xe9edf1, floor: 0x3b3f46, accent: [0.4, 2.2, 3.2] },
+  apartment: { name: 'Residences', col: '#ffd36b', wall: 0xf1e7da, floor: 0x6b4a32, accent: [3.2, 2.2, 0.8] },
+  hotel: { name: 'Hotel', col: '#ff9ad5', wall: 0xeadfe6, floor: 0x4a2a36, accent: [3.0, 1.2, 2.4] },
+  shop: { name: 'Mall', col: '#c6ff4d', wall: 0xf4f6f2, floor: 0xd8d6cf, accent: [1.8, 3.2, 0.6] },
+  cafe: { name: 'Café', col: '#ffa94d', wall: 0xe8dccb, floor: 0x5a3b24, accent: [3.2, 1.6, 0.5] },
+  lab: { name: 'Labs', col: '#b48cff', wall: 0xe6e9f2, floor: 0x2a2f3a, accent: [2.0, 1.0, 3.4] },
+};
+const NAME_A = ['Helix', 'Nova', 'Lumen', 'Cascade', 'Aurora', 'Quanta', 'Verdant', 'Solace', 'Zenith', 'Halcyon', 'Prism', 'Orchid', 'Meridian', 'Celest', 'Vireo', 'Arc', 'Tidal', 'Ember', 'Nimbus', 'Sable', 'Opal', 'Iris', 'Kepler', 'Lyra'];
+const NAME_B = { office: ['Tower', 'Exchange', 'Center', 'Works', 'House'], apartment: ['Residences', 'Heights', 'Gardens', 'Lofts', 'Court'], hotel: ['Grand Hotel', 'Suites', 'Inn', 'Palace'], shop: ['Mall', 'Galleria', 'Arcade', 'Market'], cafe: ['Café', 'Roastery', 'Tea House', 'Bistro'], lab: ['Labs', 'Institute', 'Research', 'Dynamics'] };
+const hsh = (n) => { n = (n ^ 61) ^ (n >>> 16); n = Math.imul(n, 9); n ^= n >>> 4; n = Math.imul(n, 0x27d4eb2d); n ^= n >>> 15; return (n >>> 0) / 4294967296; };
+let DOORS = [], DGRID = new Map();
+const dKey = (x, z) => `${Math.floor(x / 50)},${Math.floor(z / 50)}`;
+
+function doorInfo(bid) {
+  const f = footprints[bid];
+  const r = hsh(bid * 7 + 3), r2 = hsh(bid * 13 + 5);
+  let type;
+  if (f.spire) type = 'office';
+  else if (f.h > 160) type = r < 0.45 ? 'office' : r < 0.7 ? 'hotel' : 'apartment';
+  else if (f.h > 60) type = r < 0.35 ? 'apartment' : r < 0.6 ? 'office' : r < 0.75 ? 'hotel' : r < 0.88 ? 'lab' : 'shop';
+  else type = r < 0.3 ? 'shop' : r < 0.55 ? 'cafe' : r < 0.75 ? 'apartment' : r < 0.9 ? 'lab' : 'office';
+  const name = f.spire ? 'Aether Spire' : `${NAME_A[Math.floor(r2 * NAME_A.length)]} ${NAME_B[type][Math.floor(hsh(bid * 17 + 1) * NAME_B[type].length)]}`;
+  const floors = Math.max(2, Math.floor(f.h / 4.2));
+  return { type, name, floors };
+}
+function buildDoors() {
+  DOORS = []; DGRID = new Map();
+  const items = { frame: [], glass: [], sign: [], canopy: [] };
+  const lim = LAND - 6;
+  footprints.forEach((f, bid) => {
+    const ex = f.ex || f.w / 2, ez = f.ez || f.d / 2;
+    const dirs = [[0, 1], [0, -1], [1, 0], [-1, 0]];
+    const start = Math.floor(hsh(bid * 31 + 9) * 4);
+    for (let q = 0; q < 4; q++) {
+      const [nx, nz] = dirs[(start + q) % 4]; const e = nx ? ex : ez;
+      const ok = (s) => { const px = f.x + nx * (e + s), pz = f.z + nz * (e + s); return Math.abs(px) < lim && Math.abs(pz) < lim && !pointInCols(px, 1.0, pz, 0.6); };
+      if (!(ok(2.5) && ok(6) && ok(10))) continue;
+      const dx = f.x + nx * (e + 0.06), dz = f.z + nz * (e + 0.06), ry = Math.atan2(nx, nz);
+      const info = doorInfo(bid);
+      const d = { bid, x: dx, z: dz, nx, nz, ry, ...info, h: f.h, ex, ez, round: !!f.round };
+      DOORS.push(d); const k = dKey(dx, dz); if (!DGRID.has(k)) DGRID.set(k, []); DGRID.get(k).push(d);
+      const tx = Math.cos(ry), tz = -Math.sin(ry); // tangent along the wall
+      const ac = new THREE.Color(...BT[info.type].accent);
+      const W2 = 1.45, HH = 3.3;
+      items.frame.push({ x: dx + tx * W2, y: 0, z: dz + tz * W2, sx: 0.22, sy: HH, sz: 0.22, r: ry, c: ac });
+      items.frame.push({ x: dx - tx * W2, y: 0, z: dz - tz * W2, sx: 0.22, sy: HH, sz: 0.22, r: ry, c: ac });
+      items.frame.push({ x: dx, y: HH, z: dz, sx: W2 * 2 + 0.22, sy: 0.22, sz: 0.22, r: ry, c: ac });
+      items.glass.push({ x: dx, y: 0, z: dz, sx: W2 * 2, sy: HH, sz: 0.08, r: ry, c: new THREE.Color(0.05, 0.12, 0.16) });
+      items.canopy.push({ x: dx + nx * 1.1, y: HH + 0.35, z: dz + nz * 1.1, sx: W2 * 2 + 1.6, sy: 0.18, sz: 2.4, r: ry, c: new THREE.Color(0.75, 0.78, 0.8) });
+      items.sign.push({ x: dx + nx * 2.25, y: HH + 0.22, z: dz + nz * 2.25, sx: W2 * 2 + 1.6, sy: 0.12, sz: 0.12, r: ry, c: ac });
+      break;
+    }
+  });
+  const box = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
+  const glowM = glowMaterial();
+  const glassM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.05, metalness: 0.85, emissive: 0x0a2230, emissiveIntensity: 0.6 });
+  const canM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, metalness: 0.6 });
+  instChunked(box, glowM, items.frame, false, false);
+  instChunked(box, glowM, items.sign, false, false);
+  instChunked(box, glassM, items.glass, false, true);
+  instChunked(box, canM, items.canopy, true, true);
+}
+function nearDoor(x, z, maxD = 2.6) {
+  let best = null, bd = maxD;
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+    const arr = DGRID.get(`${Math.floor(x / 50) + i},${Math.floor(z / 50) + j}`); if (!arr) continue;
+    for (const d of arr) { const dd = Math.hypot(d.x + d.nx * 0.6 - x, d.z + d.nz * 0.6 - z); if (dd < bd) { bd = dd; best = d; } }
+  }
+  return best;
+}
+const doorOf = (bid) => DOORS.find(d => d.bid === bid);
+
+// ---------------- interior state ----------------
+const IN = { active: false, door: null, floor: 0, group: null, cols: [], inter: [], O: new THREE.Vector3(), W: 20, D: 20, H: 4.2, outPos: new THREE.Vector3(), saved: null, looted: new Map(), skyTex: null, objs: [], t: 0, tvT: 0 };
+
+// shared geometries / materials for furniture (created once)
+const IG = { box: new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), cyl: new THREE.CylinderGeometry(0.5, 0.5, 1, 20).translate(0, 0.5, 0), sph: new THREE.SphereGeometry(0.5, 16, 12).translate(0, 0.5, 0) };
+const IM = {
+  std: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.62, metalness: 0.05 }),
+  shiny: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.18, metalness: 0.7 }),
+  glow: new THREE.MeshBasicMaterial({ color: 0xffffff }),
+  glass: new THREE.MeshStandardMaterial({ color: 0x9fd8ff, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.18, depthWrite: false }),
+};
+function skylineTex(night) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 512);
+  if (night) { g.addColorStop(0, '#050a18'); g.addColorStop(0.6, '#13213d'); g.addColorStop(1, '#2a2a40'); }
+  else { g.addColorStop(0, '#4f8fd8'); g.addColorStop(0.6, '#a8d2f2'); g.addColorStop(1, '#e8f2f6'); }
+  x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
+  let s = 12345; const rr = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let layer = 0; layer < 3; layer++) {
+    const shade = night ? ['#0d1426', '#0a0f1d', '#070b15'][layer] : ['#9fb4c6', '#7f97ab', '#5f778c'][layer];
+    for (let bx = -20; bx < 1024;) {
+      const w = 24 + rr() * 70, h = 80 + rr() * (180 + layer * 60) + layer * 40; const y = 512 - h;
+      x.fillStyle = shade; x.fillRect(bx, y, w, h);
+      if (night || layer === 2) for (let wy = y + 8; wy < 500; wy += 9) for (let wx = bx + 4; wx < bx + w - 4; wx += 7) if (rr() < (night ? 0.32 : 0.08)) { x.fillStyle = night ? (rr() < 0.7 ? '#ffd9a0' : '#a8e4ff') : '#cfe6f4'; x.fillRect(wx, wy, 3, 4); }
+      if (rr() < 0.25) { x.fillStyle = night ? '#5ee7ff' : '#ffffff'; x.fillRect(bx, y, w, 2); }
+      bx += w + rr() * 8;
+    }
+  }
+  if (!night) { x.fillStyle = 'rgba(80,140,60,0.9)'; for (let i = 0; i < 60; i++) { x.beginPath(); x.arc(rr() * 1024, 500 + rr() * 14, 10 + rr() * 16, 0, TAU); x.fill(); } }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t;
+}
+const SKY = { day: null, night: null };
+function textPlane(lines, w, h, opts = {}) {
+  const c = document.createElement('canvas'); c.width = Math.round(w * 128); c.height = Math.round(h * 128); const x = c.getContext('2d');
+  x.fillStyle = opts.bg || 'rgba(6,16,26,0.92)'; x.fillRect(0, 0, c.width, c.height);
+  if (opts.border) { x.strokeStyle = opts.border; x.lineWidth = 10; x.strokeRect(5, 5, c.width - 10, c.height - 10); }
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  const n = lines.length;
+  lines.forEach((ln, i) => { const big = i === 0; x.font = `${big ? 800 : 600} ${Math.round(c.height / (n + 1) * (big ? 0.62 : 0.42))}px Orbitron, Arial, sans-serif`; x.fillStyle = big ? (opts.col || '#5ee7ff') : '#eaf6ff'; x.fillText(ln, c.width / 2, c.height * (i + 0.75) / (n + 0.5)); });
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, toneMapped: false, transparent: !!opts.transparent }));
+  return m;
+}
+
+// ---------------- floor builder ----------------
+function interiorOrigin(bid, floor) { const idx = (bid * 131 + floor * 7919) % 4096; return new THREE.Vector3(IBASE + (idx % 64) * 220, 0, IBASE + Math.floor(idx / 64) * 220); }
+function clearInterior() {
+  if (!IN.group) return;
+  const shared = new Set(Object.values(IM)), sg = new Set(Object.values(IG));
+  IN.group.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.material && !shared.has(o.material)) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } if (o.geometry && !sg.has(o.geometry) && !o.isInstancedMesh) o.geometry.dispose(); });
+  scene.remove(IN.group); IN.group = null; IN.cols = []; IN.inter = []; IN.objs = [];
+}
+function buildFloor(door, floor) {
+  clearInterior();
+  const bid = door.bid, type = door.type, T = BT[type], O = interiorOrigin(bid, floor); IN.O.copy(O);
+  const lobby = floor === 0;
+  const W = clamp(door.ex * 2 * 0.9, 18, 46), D = clamp(door.ez * 2 * 0.9, 18, 46), H = lobby ? 6.6 : 4.2;
+  IN.W = W; IN.D = D; IN.H = H;
+  const grp = new THREE.Group(); IN.group = grp; scene.add(grp);
+  let s = (bid * 977 + floor * 131 + 7) % 2147483647 || 1; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const L = { std: [], shiny: [], glow: [], cyl: [], sph: [], glass: [] };
+  const C3 = (h) => new THREE.Color(h);
+  const HDR = (a, k = 1) => new THREE.Color(a[0] * k, a[1] * k, a[2] * k);
+  // add helpers — local coords (room centre at 0,0; front wall at z=-D/2, back wall at z=+D/2)
+  const solid = (x, y, z, sx, sy, sz) => IN.cols.push([O.x + x - sx / 2, y, O.z + z - sz / 2, O.x + x + sx / 2, y + sy, O.z + z + sz / 2]);
+  const bx = (x, y, z, sx, sy, sz, c, opt = {}) => { (opt.list ? L[opt.list] : L.std).push({ x: O.x + x, y, z: O.z + z, sx, sy, sz, r: opt.r || 0, c: c instanceof THREE.Color ? c : C3(c) }); if (opt.solid) solid(x, y, z, opt.r ? sz : sx, sy, opt.r ? sx : sz); };
+  const gl = (x, y, z, sx, sy, sz, c, r = 0) => L.glow.push({ x: O.x + x, y, z: O.z + z, sx, sy, sz, r, c });
+  const cy = (x, y, z, d, h, c, solidR) => { L.cyl.push({ x: O.x + x, y, z: O.z + z, sx: d, sy: h, sz: d, r: 0, c: c instanceof THREE.Color ? c : C3(c) }); if (solidR) solid(x, y, z, d * 0.8, h, d * 0.8); };
+  const sp = (x, y, z, d, c, hgt) => L.sph.push({ x: O.x + x, y, z: O.z + z, sx: d, sy: hgt || d, sz: d, r: 0, c: c instanceof THREE.Color ? c : C3(c) });
+  const inter = (x, z, label, act, y = 0, r = 2.2) => IN.inter.push({ x: O.x + x, y, z: O.z + z, label, act, r });
+  const plant = (x, z, k = 1) => { cy(x, 0, z, 0.9 * k, 0.8 * k, 0xd9d4cc, true); sp(x, 0.7 * k, z, 1.3 * k, 0x2f6b2a, 1.5 * k); sp(x + 0.25 * k, 1.3 * k, z - 0.15 * k, 0.9 * k, 0x3f8a33); };
+  const chair = (x, z, ry, c = 0x2b2f36) => { bx(x, 0.45, z, 0.55, 0.08, 0.55, c, { r: ry }); bx(x - Math.sin(ry) * 0.26, 0.45, z - Math.cos(ry) * 0.26, 0.55, 0.55, 0.08, c, { r: ry }); cy(x, 0, z, 0.08, 0.45, 0x888888); };
+  const sofa = (x, z, ry, len, c) => { const r = ry, sx = Math.abs(Math.sin(r)) > 0.5; bx(x, 0, z, len, 0.45, 0.9, c, { r, solid: true }); bx(x - Math.sin(r) * 0.38, 0.45, z - Math.cos(r) * 0.38, len, 0.5, 0.18, c, { r }); };
+  const lightPanel = (x, z, w = 2.4, d = 0.7) => gl(x, H - 0.06, z, w, 0.05, d, new THREE.Color(2.6, 2.5, 2.2));
+  const wallC = C3(T.wall), floorC = C3(T.floor);
+
+  // ---- shell: floor, ceiling, walls with window bands and a skyline outside ----
+  bx(0, -0.2, 0, W + 1.4, 0.2, D + 1.4, floorC);
+  bx(0, H, 0, W + 1.4, 0.25, D + 1.4, C3(0xf2f2f0));
+  solid(0, H, 0, W + 2, 1, D + 2);
+  const winLo = lobby ? 0.4 : 0.9, winHi = H - 0.5;
+  const wall = (x, z, len, rotY, windows, doorGap) => {
+    // a wall along local X (rotated by rotY). Builds lower sill, upper lintel and mullions, or a solid wall.
+    const ax = Math.cos(rotY), az = -Math.sin(rotY);
+    const seg = (a, b, y0, y1, c) => { const m = (a + b) / 2, l = b - a; if (l <= 0.01) return; bx(x + ax * m, y0, z + az * m, l, y1 - y0, 0.35, c, { r: rotY }); };
+    const half = len / 2;
+    const gaps = doorGap ? [[-doorGap / 2, doorGap / 2]] : [];
+    const parts = []; let cur = -half; for (const g of gaps) { parts.push([cur, g[0]]); cur = g[1]; } parts.push([cur, half]);
+    // collision for the whole wall except the door gap
+    for (const [a, b] of parts) { const m = (a + b) / 2, l = b - a; if (l > 0.01) solid(x + ax * m, 0, z + az * m, Math.abs(ax) * l + Math.abs(az) * 0.6, H, Math.abs(az) * l + Math.abs(ax) * 0.6); }
+    for (const [a, b] of parts) {
+      if (!windows) { seg(a, b, 0, H, wallC); continue; }
+      seg(a, b, 0, winLo, wallC); seg(a, b, winHi, H, wallC);
+      for (let u = a; u <= b + 0.01; u += 3) bx(x + ax * u, winLo, z + az * u, 0.14, winHi - winLo, 0.3, C3(0x6b7480), { r: rotY, list: 'shiny' });
+      const m = (a + b) / 2, l = b - a;
+      L.glass.push({ x: O.x + x + ax * m, y: winLo, z: O.z + z + az * m, sx: l, sy: winHi - winLo, sz: 0.05, r: rotY, c: C3(0xffffff) });
+    }
+    if (windows) {
+      // skyline seen through the glass
+      const nx = Math.sin(rotY), nz = Math.cos(rotY); // inward normal for walls built facing in
+      const tex = U.night.value > 0.5 ? SKY.night : SKY.day; const t2 = tex.clone(); t2.needsUpdate = true; t2.repeat.set(len / 40, 1); t2.offset.set(R(), Math.min(0.3, floor * 0.004) * -1);
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(len + 8, (winHi - winLo) + 6), new THREE.MeshBasicMaterial({ map: t2, color: new THREE.Color(1.25, 1.25, 1.25) }));
+      pl.position.set(O.x + x - nx * 3.2, (winLo + winHi) / 2, O.z + z - nz * 3.2); pl.rotation.y = rotY; grp.add(pl);
+    }
+  };
+  // front (z=-D/2, faces +z), back (z=+D/2, faces -z), left (x=-W/2, faces +x), right (x=+W/2, faces -x)
+  wall(0, -D / 2, W, 0, true, lobby ? 3.2 : 0);
+  wall(0, D / 2, W, Math.PI, !lobby && type !== 'hotel', 0);
+  wall(-W / 2, 0, D, Math.PI / 2, true, 0);
+  wall(W / 2, 0, D, -Math.PI / 2, true, 0);
+  // baseboard glow strip
+  gl(0, 0.02, -D / 2 + 0.2, W, 0.04, 0.04, HDR(T.accent, 0.5)); gl(0, 0.02, D / 2 - 0.2, W, 0.04, 0.04, HDR(T.accent, 0.5));
+  for (let x = -W / 2 + 3; x < W / 2 - 2; x += 5) for (let z = -D / 2 + 3; z < D / 2 - 2; z += 5) lightPanel(x, z);
+
+  // ---- elevator bank on the back wall ----
+  const ex0 = lobby ? 0 : -W / 2 + 3.5;
+  const nEl = lobby ? 3 : 1;
+  for (let k = 0; k < nEl; k++) {
+    const x = ex0 + (k - (nEl - 1) / 2) * 3;
+    bx(x, 0, D / 2 - 0.3, 2.3, 3, 0.2, C3(0xb8c0c8), { list: 'shiny' });
+    gl(x, 3.05, D / 2 - 0.35, 2.5, 0.12, 0.08, HDR(T.accent, 0.8));
+    gl(x - 1.35, 1.3, D / 2 - 0.35, 0.12, 0.22, 0.05, new THREE.Color(3, 2.6, 1.2));
+  }
+  inter(ex0, D / 2 - 1.4, `Elevator · choose a floor`, () => openElevator());
+  const fl = textPlane([lobby ? door.name.toUpperCase() : `FLOOR ${floor}`, lobby ? `${T.name} · ${door.floors} floors` : `${door.name}`], lobby ? 6 : 3.4, lobby ? 1.3 : 0.9, { col: T.col, border: T.col });
+  fl.position.set(O.x + (lobby ? 0 : ex0), lobby ? 4.4 : 3.55, O.z + D / 2 - 0.42); fl.rotation.y = Math.PI; grp.add(fl);
+
+  if (lobby) {
+    // exit door in the front wall
+    gl(-1.7, 0, -D / 2 + 0.05, 0.16, 3.4, 0.2, HDR(T.accent, 1)); gl(1.7, 0, -D / 2 + 0.05, 0.16, 3.4, 0.2, HDR(T.accent, 1)); gl(0, 3.4, -D / 2 + 0.05, 3.6, 0.16, 0.2, HDR(T.accent, 1));
+    solid(0, 0, -D / 2 - 0.6, 3.4, H, 0.6);
+    inter(0, -D / 2 + 1.2, `Exit to the street`, () => exitBuilding(false));
+    bx(0, 0.005, -D / 2 + 3, 3, 0.02, 4, C3(0x2a2f38));
+    // reception
+    const rz = D / 2 - 6;
+    bx(-W / 4, 0, rz, 5, 1.1, 1.2, C3(0xf4f4f2), { solid: true }); gl(-W / 4, 0.9, rz - 0.62, 5, 0.06, 0.04, HDR(T.accent, 1));
+    bx(-W / 4, 1.1, rz, 5.2, 0.08, 1.4, C3(0x2a2a2e), { list: 'shiny' });
+    gl(-W / 4 + 1.2, 1.2, rz + 0.1, 0.6, 0.4, 0.05, new THREE.Color(0.3, 0.8, 2.4));
+    // lounge
+    bx(W / 5, 0.005, -D / 8, 6, 0.02, 4.5, C3(type === 'hotel' ? 0x6b2a3a : 0x3a4a5a));
+    sofa(W / 5, -D / 8 - 1.8, 0, 3.6, C3(0x3d5a7a)); sofa(W / 5, -D / 8 + 1.8, Math.PI, 3.6, C3(0x3d5a7a));
+    bx(W / 5, 0, -D / 8, 1.8, 0.42, 0.9, C3(0x2a2420), { solid: true });
+    for (const [px, pz] of [[-W / 2 + 1.6, -D / 2 + 1.6], [W / 2 - 1.6, -D / 2 + 1.6], [-W / 2 + 1.6, D / 2 - 1.8], [W / 2 - 1.6, D / 2 - 1.8]]) plant(px, pz, 1.2);
+    if (W > 26) for (const px of [-W / 4, W / 4]) for (const pz of [-D / 5, D / 5]) { cy(px, 0, pz, 1.1, H, 0xf0f0ee, true); gl(px, H - 0.5, pz, 1.2, 0.08, 1.2, HDR(T.accent, 0.6)); }
+    if (type === 'shop') { for (let k = 0; k < 4; k++) { const x = -W / 2 + 4 + k * (W - 8) / 3; bx(x, 0, -D / 2 + 6, 2.6, 1.0, 1.2, C3(0xffffff), { solid: true }); for (let q = 0; q < 5; q++) gl(x - 1 + q * 0.5, 1.02, -D / 2 + 6, 0.3, 0.3, 0.3, new THREE.Color(...[[3, 0.8, 0.6], [0.6, 3, 1], [0.8, 1.4, 3], [3, 2.4, 0.5]][q % 4])); } }
+    if (type === 'cafe') { bx(-W / 2 + 2.5, 0, 0, 1.4, 1.1, D * 0.45, C3(0x6b4a32), { solid: true }); gl(-W / 2 + 0.4, 2.2, 0, 0.05, 1.2, 3, new THREE.Color(2.6, 1.8, 0.8)); for (let k = 0; k < 4; k++) { const x = 1 + (k % 2) * 4, z = -3 + Math.floor(k / 2) * 5; cy(x, 0, z, 1.0, 0.75, 0x2a2420, true); chair(x - 0.9, z, Math.PI / 2); chair(x + 0.9, z, -Math.PI / 2); } }
+    if (type === 'lab') { for (const gx of [-1.2, 1.2]) bx(gx, 0, -D / 2 + 5, 0.3, 1.1, 1.6, C3(0x8a929c), { list: 'shiny', solid: true }); sp(0, 2.2, 0, 2, new THREE.Color(0.6, 0.4, 2.4)); gl(0, 2.0, 0, 0.12, 0.6, 0.12, new THREE.Color(1.5, 0.8, 3)); }
+    if (type === 'hotel') { for (let k = 0; k < 3; k++) sp(-2 + k * 2, H - 1.2, 0, 0.9, new THREE.Color(3, 2.6, 1.6)); bx(3, 0, D / 2 - 4, 1.6, 1.2, 0.9, C3(0xc9a24a), { list: 'shiny', solid: true }); }
+    if (type === 'apartment') { for (let k = 0; k < 6; k++) bx(W / 2 - 0.5, 1 + Math.floor(k / 3) * 0.6, -2 + (k % 3) * 0.7, 0.2, 0.5, 0.6, C3(0x9aa4ae), { list: 'shiny' }); }
+  } else {
+    furnishFloor(door, floor, { bx, gl, cy, sp, plant, chair, sofa, inter, solid, R, W, D, H, T, HDR, C3, O, grp });
+  }
+
+  // ---- loot caches on upper floors ----
+  const lk = `${bid}:${floor}`, lastT = IN.looted.get(lk) || -1e9;
+  if (!lobby && performance.now() - lastT > 15 * 60e3) {
+    const n = 2 + Math.floor(R() * 2);
+    for (let k = 0; k < n; k++) {
+      const x = (R() - 0.5) * (W - 6), z = (R() - 0.5) * (D - 8);
+      if (IN.cols.some(c => O.x + x > c[0] - 0.8 && O.x + x < c[3] + 0.8 && O.z + z > c[2] - 0.8 && O.z + z < c[5] + 0.8 && c[1] < 1)) continue;
+      const o = { kind: 'cache', x: O.x + x, z: O.z + z, got: false };
+      bx(x, 0, z, 0.8, 0.55, 0.6, C3(0x1c2a36), { list: 'shiny' });
+      const g = new THREE.Mesh(IG.box, new THREE.MeshBasicMaterial({ color: new THREE.Color(0.4, 2.6, 3.4) })); g.scale.set(0.84, 0.06, 0.64); g.position.set(O.x + x, 0.5, O.z + z); grp.add(g); o.mesh = g;
+      IN.objs.push(o);
+      inter(x, z, 'Open data cache', () => { if (o.got) return; o.got = true; g.visible = false; IN.looted.set(lk, performance.now()); const v = (180 + floor * 6) * (1 + rank() * 0.05) * (1 + 0.1 * Math.min(G.lvl || 1, 50)); earn(v, 'Data cache'); AU.chime(1320, 1760); emit(new THREE.Vector3(o.x, 0.8, o.z), 30, COL.cyan, 6, 0.6, 1.1); }, 0, 1.8);
+    }
+  }
+  // ---- indoor contract objectives ----
+  const st = mission && mission.steps[mission.idx];
+  if (st && st.k === 'indoor' && st.bid === bid && st.floor === floor && !st.done) {
+    for (let k = st.got; k < st.n; k++) {
+      const x = (k - (st.n - 1) / 2) * 4 + (R() - 0.5), z = (R() - 0.2) * (D / 2 - 4);
+      const g = new THREE.Mesh(IG.sph, new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 2.4, 0.6) })); g.scale.setScalar(0.55); g.position.set(O.x + x, 1.0, O.z + z); grp.add(g);
+      const beam = new THREE.Mesh(IG.cyl, new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.2, 0.3), transparent: true, opacity: 0.25, depthWrite: false })); beam.scale.set(0.5, H, 0.5); beam.position.set(O.x + x, 0, O.z + z); grp.add(beam);
+      const o = { kind: 'obj', mesh: g, beam, got: false }; IN.objs.push(o);
+      inter(x, z, st.item || 'Collect the objective', () => { if (o.got) return; o.got = true; g.visible = beam.visible = false; st.got++; AU.chime(1500, 2000); toast(`${st.item || 'Objective'} ${st.got} / ${st.n}`, 'gold'); if (st.got >= st.n) st.done = true; }, 0, 1.8);
+    }
+  }
+  // ---- your home ----
+  if (G.home && G.home.bid === bid && G.home.floor === floor) decorateHome({ bx, gl, cy, sp, inter, W, D, H, T, HDR, C3, O, grp });
+
+  // instanced meshes for this floor
+  const mk = (geo, mat, list, recv = true) => { if (!list.length) return; const m = new THREE.InstancedMesh(geo, mat, list.length); const o = new THREE.Object3D(); list.forEach((it, i) => { o.position.set(it.x, it.y, it.z); o.rotation.set(0, it.r || 0, 0); o.scale.set(it.sx, it.sy, it.sz); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, it.c); }); m.instanceColor.needsUpdate = true; m.receiveShadow = recv; m.castShadow = false; m.computeBoundingSphere(); grp.add(m); };
+  mk(IG.box, IM.std, L.std); mk(IG.box, IM.shiny, L.shiny); mk(IG.box, IM.glow, L.glow, false); mk(IG.cyl, IM.std, L.cyl); mk(IG.sph, IM.std, L.sph.filter(q => q.c.r <= 1 && q.c.g <= 1 && q.c.b <= 1)); mk(IG.sph, IM.glow, L.sph.filter(q => q.c.r > 1 || q.c.g > 1 || q.c.b > 1), false); mk(IG.box, IM.glass, L.glass, false);
+  // lights
+  const hemiI = new THREE.HemisphereLight(0xfff4e6, 0x404650, 1.15); hemiI.position.set(O.x, H, O.z); grp.add(hemiI);
+  const nL = W * D > 900 ? 4 : 2;
+  for (let k = 0; k < nL; k++) { const pl = new THREE.PointLight(new THREE.Color(1, 0.95, 0.86), lobby ? 60 : 30, Math.max(W, D) * 0.9, 1.6); pl.position.set(O.x + (k % 2 ? 1 : -1) * W / 4, H - 0.6, O.z + (k < 2 ? -1 : 1) * D / 4 * (nL > 2 ? 1 : 0)); grp.add(pl); }
+  IN.floor = floor;
+  updateInLabel();
+}
+
+function furnishFloor(door, floor, K) {
+  const { bx, gl, cy, sp, plant, chair, sofa, inter, solid, R, W, D, H, T, HDR, C3 } = K;
+  const type = door.type;
+  bx(0, 0.005, 0, W - 3, 0.02, D - 3, C3(type === 'office' ? 0x4a5058 : type === 'lab' ? 0x3a404c : type === 'hotel' ? 0x5a2e3c : 0x8a6a4c));
+  if (type === 'office') {
+    const cols = Math.max(2, Math.floor((W - 8) / 4)), rows = Math.max(2, Math.floor((D - 10) / 3.6));
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+      const x = -W / 2 + 5 + i * 4, z = -D / 2 + 4 + j * 3.6;
+      bx(x, 0, z, 2.2, 0.75, 1.1, C3(0xe8e6e2), { solid: true }); bx(x, 0.75, z + 0.3, 0.9, 0.5, 0.06, C3(0x15181c));
+      gl(x, 0.82, z + 0.26, 0.82, 0.38, 0.02, new THREE.Color(0.3 + R() * 0.6, 0.8, 2.4));
+      chair(x, z - 0.9, 0);
+      if (R() < 0.3) cy(x + 0.8, 0.75, z - 0.2, 0.12, 0.14, 0xffffff);
+    }
+    // meeting room
+    const mx = W / 2 - 5;
+    K.grp.add(Object.assign(new THREE.Mesh(IG.box, IM.glass), { position: new THREE.Vector3(K.O.x + mx - 3.4, 0, K.O.z), scale: new THREE.Vector3(0.08, H - 0.1, 8) }));
+    solid(mx - 3.4, 0, 0, 0.2, H, 8);
+    bx(mx, 0, 0, 1.6, 0.75, 4.5, C3(0x2a2420), { solid: true }); for (let k = 0; k < 3; k++) { chair(mx - 1.2, -1.5 + k * 1.5, Math.PI / 2); chair(mx + 1.2, -1.5 + k * 1.5, -Math.PI / 2); }
+    gl(W / 2 - 0.35, 1.2, 0, 0.05, 1.6, 3.2, new THREE.Color(0.4, 1.2, 2.6));
+    bx(-W / 2 + 1.2, 0, D / 2 - 3, 0.6, 1.2, 0.6, C3(0xdfe6ea)); sp(-W / 2 + 1.2, 1.2, D / 2 - 3, 0.5, 0x9fd8ff);
+    plant(W / 2 - 1.5, -D / 2 + 1.5, 1.1); plant(-W / 2 + 1.5, -D / 2 + 1.5, 1.1);
+  } else if (type === 'apartment' || type === 'hotel') {
+    const units = type === 'hotel' ? 2 : 1;
+    for (let u = 0; u < units; u++) {
+      const ox = units > 1 ? (u ? W / 4 : -W / 4) : 0;
+      const uw = W / units;
+      // living
+      bx(ox - uw / 4, 0.005, -D / 6, 4.5, 0.02, 3.5, C3(0xc9b38a));
+      sofa(ox - uw / 4, -D / 6 - 1.6, 0, 3.2, C3(type === 'hotel' ? 0x7a3a4a : 0x5a7a6a));
+      bx(ox - uw / 4, 0, -D / 6, 1.4, 0.4, 0.8, C3(0x3a2a20), { solid: true });
+      bx(ox - uw / 4, 0.9, -D / 6 + 2.6, 2.6, 1.4, 0.08, C3(0x0a0c10)); gl(ox - uw / 4, 0.98, -D / 6 + 2.55, 2.4, 1.24, 0.02, new THREE.Color(0.6, 1.0, 2.2));
+      // bed
+      const bz = D / 2 - 4;
+      bx(ox + uw / 5, 0, bz, 2.2, 0.55, 2.6, C3(0xf2f0ea), { solid: true }); bx(ox + uw / 5, 0.55, bz + 1.0, 2.0, 0.2, 0.5, C3(0xffffff)); bx(ox + uw / 5, 0.5, bz - 0.4, 2.24, 0.12, 1.6, C3(type === 'hotel' ? 0x8a3a52 : 0x3a5a8a));
+      bx(ox + uw / 5, 0, bz + 1.4, 2.4, 1.3, 0.12, C3(0x4a3424));
+      for (const sx of [-1.6, 1.6]) { bx(ox + uw / 5 + sx, 0, bz + 1.0, 0.6, 0.55, 0.5, C3(0x4a3424), { solid: true }); sp(ox + uw / 5 + sx, 0.6, bz + 1.0, 0.32, new THREE.Color(3, 2.3, 1.2)); }
+      // kitchen + dining (apartments)
+      if (type === 'apartment') {
+        bx(-W / 2 + 1, 0, D / 6, 1.2, 0.95, 6, C3(0xf4f4f2), { solid: true }); bx(-W / 2 + 1, 0.95, D / 6, 1.3, 0.06, 6.1, C3(0x2a2a2e), { list: 'shiny' });
+        bx(-W / 2 + 1, 0, D / 6 + 3.6, 1.2, 2.1, 1.0, C3(0xd8dde2), { list: 'shiny', solid: true });
+        bx(-W / 2 + 4.2, 0, D / 6, 1.0, 0.95, 2.6, C3(0x3a2a20), { solid: true }); for (let k = 0; k < 3; k++) cy(-W / 2 + 5.1, 0, D / 6 - 0.9 + k * 0.9, 0.42, 0.7, 0x2a2a2e);
+        bx(W / 6, 0, -D / 2 + 4, 2.6, 0.76, 1.2, C3(0x6b4a32), { solid: true }); for (const sx of [-0.8, 0.8]) { chair(W / 6 + sx, -D / 2 + 3.1, 0); chair(W / 6 + sx, -D / 2 + 4.9, Math.PI); }
+        bx(W / 2 - 0.6, 0, -D / 2 + 3, 0.5, 2.2, 2.4, C3(0x4a3424), { solid: true }); for (let q = 0; q < 4; q++) bx(W / 2 - 0.6, 0.3 + q * 0.5, -D / 2 + 3, 0.45, 0.32, 2.2, new THREE.Color(0.3 + R() * 0.5, 0.25 + R() * 0.4, 0.2 + R() * 0.4));
+      } else {
+        // hotel corridor doors along the back wall
+        for (let k = -2; k <= 2; k++) { const x = k * 3.4; bx(x, 0, D / 2 - 0.25, 1.1, 2.3, 0.1, C3(0x4a2a36)); gl(x + 0.4, 1.1, D / 2 - 0.32, 0.08, 0.08, 0.02, new THREE.Color(0.3, 3, 1)); }
+      }
+      plant(ox + uw / 2 - 1.4, -D / 2 + 1.4);
+    }
+    // apartments for sale → buy a home
+    if (type === 'apartment' && !(G.home && G.home.bid === door.bid && G.home.floor === floor)) {
+      const price = homePrice(door, floor);
+      const kx = 2, kz = -D / 2 + 2.2;
+      bx(kx, 0, kz, 0.6, 1.1, 0.4, C3(0x2a2f36), { solid: true });
+      const sgn = textPlane(['FOR SALE', `${price.toLocaleString()} CR`], 1.6, 0.8, { col: '#ffd36b', border: '#ffd36b' }); sgn.position.set(K.O.x + kx, 1.75, K.O.z + kz); K.grp.add(sgn);
+      inter(kx, kz + 0.9, `Buy this apartment as your home · ${price.toLocaleString()} CR`, () => buyHome(door, floor, price));
+    }
+  } else if (type === 'shop') {
+    for (let j = 0; j < Math.floor((D - 8) / 4); j++) for (let i = 0; i < 3; i++) {
+      const x = -W / 3 + i * W / 3, z = -D / 2 + 5 + j * 4;
+      bx(x, 0, z, W / 4, 1.6, 0.8, C3(0xf6f6f4), { solid: true });
+      for (let q = 0; q < 6; q++) gl(x - W / 8 + 0.6 + q * (W / 4 - 1.2) / 5, 0.5 + (q % 3) * 0.45, z - 0.42, 0.35, 0.3, 0.12, new THREE.Color(...[[3, 0.8, 0.6], [0.6, 3, 1], [0.8, 1.4, 3], [3, 2.4, 0.5], [2.6, 0.8, 2.6]][(i + j + q) % 5]));
+    }
+    bx(W / 2 - 3, 0, D / 2 - 4, 3.5, 1.0, 1.0, C3(0x2a2f36), { solid: true }); gl(W / 2 - 3, 1.02, D / 2 - 4, 0.5, 0.3, 0.05, new THREE.Color(0.4, 2.6, 1));
+    for (let k = 0; k < 3; k++) { cy(-W / 2 + 2, 0, -D / 2 + 3 + k * 2, 0.5, 1.4, 0xf0f0f0, true); sp(-W / 2 + 2, 1.4, -D / 2 + 3 + k * 2, 0.4, 0xf0f0f0); }
+  } else if (type === 'cafe') {
+    bx(-W / 2 + 2, 0, 0, 1.4, 1.1, D * 0.5, C3(0x6b4a32), { solid: true });
+    for (let k = 0; k < 4; k++) sp(-W / 2 + 2, H - 1.2, -D / 6 + k * D / 9, 0.5, new THREE.Color(3, 2, 0.9));
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const x = -W / 6 + i * W / 4, z = -D / 3 + j * D / 3.5; cy(x, 0, z, 1.0, 0.75, 0x3a2a20, true); chair(x - 0.9, z, Math.PI / 2, 0x6b4a32); chair(x + 0.9, z, -Math.PI / 2, 0x6b4a32); }
+    for (let k = 0; k < 5; k++) plant(W / 2 - 1.4, -D / 2 + 2 + k * (D - 4) / 4, 1.1);
+  } else { // lab
+    for (let i = 0; i < 3; i++) for (let j = 0; j < Math.max(2, Math.floor((D - 10) / 4)); j++) {
+      const x = -W / 3 + i * W / 3, z = -D / 2 + 5 + j * 4;
+      bx(x, 0, z, W / 4.5, 0.9, 1.2, C3(0xeaeef4), { solid: true });
+      for (let q = 0; q < 4; q++) { const c = [[0.5, 3, 1.2], [2.6, 0.6, 2.4], [0.6, 1.6, 3.2], [3, 2.2, 0.5]][(i + q) % 4]; cy(x - 1.2 + q * 0.8, 0.9, z, 0.18, 0.32, new THREE.Color(0.9, 0.95, 1)); sp(x - 1.2 + q * 0.8, 0.98, z, 0.14, new THREE.Color(...c)); }
+    }
+    for (let k = 0; k < 4; k++) { const z = -D / 2 + 3 + k * 1.4; bx(W / 2 - 1, 0, z, 0.9, 2.2, 1.2, C3(0x1a1d24), { solid: true }); for (let q = 0; q < 6; q++) gl(W / 2 - 1.47, 0.3 + q * 0.32, z, 0.02, 0.05, 0.9, new THREE.Color(0.3, 2.8, 1.2)); }
+    cy(0, 0, D / 4, 1.6, 2.8, new THREE.Color(0.85, 0.9, 1), true); sp(0, 1.0, D / 4, 1.1, new THREE.Color(0.4, 2.8, 2.2));
+  }
+}
+
+function homePrice(door, floor) { return Math.round((20000 + floor * 650 + door.h * 45) / 500) * 500; }
+function buyHome(door, floor, price) {
+  if (G.credits < price) { toast(`Need ${price.toLocaleString()} CR for this apartment`, 'red'); return; }
+  const had = !!G.home; G.credits -= price; G.home = { bid: door.bid, floor, name: door.name };
+  toast(`${had ? 'Moved into' : 'Welcome home!'} ${door.name}, floor ${floor}. Rest in your bed for a bonus, and use GO HOME in the pause menu.`, 'gold');
+  AU.chime(660, 990); setTimeout(() => AU.chime(990, 1480), 160); saveGame(); buildFloor(door, floor); P.vel.set(0, 0, 0);
+}
+function decorateHome(K) {
+  const { bx, gl, inter, W, D, H, HDR, C3, O, grp, T } = K;
+  const ban = textPlane(['HOME', `${G.home.name || ''} · floor ${G.home.floor}`], 3.4, 0.9, { col: '#ffd36b', border: '#ffd36b' }); ban.position.set(O.x, H - 0.8, O.z - D / 2 + 0.3); grp.add(ban);
+  // bed → rest
+  const bz = D / 2 - 4, bxp = W / 5;
+  inter(bxp, bz - 2.2, 'Rest · full heal, then +10% credits & XP for 10 minutes', () => restAtHome());
+  // trophy wall
+  const s = G.stats;
+  const tw = textPlane([`AETHER LV ${G.lvl || 1}`, `${G.done} contracts · ${s.kills} drones`, `${Math.round(s.earned).toLocaleString()} CR earned`, `${(G.dirsDone | 0)} directives · rank ${rankName()}`], 3.6, 2.2, { col: '#ffd36b', border: '#ffd36b' });
+  tw.position.set(O.x - W / 2 + 0.25, 1.9, O.z - D / 6); tw.rotation.y = Math.PI / 2; grp.add(tw);
+  gl(-W / 2 + 0.2, 0.75, -D / 6, 0.05, 0.06, 3.8, new THREE.Color(3, 2.3, 0.7));
+  inter(-W / 2 + 1.6, -D / 6, 'Trophy wall', () => toast(`Your stats: LV ${G.lvl || 1} · ${G.done} contracts · ${s.kills} drones · ${Math.round(s.earned).toLocaleString()} CR earned`, 'gold'), 0, 1.8);
+}
+function restAtHome() {
+  const cd = num(G.restCd) - Date.now();
+  P.hp = maxHp(); P.fuel = maxFuel();
+  if (cd > 0) { toast(`Fully healed. The rest bonus recharges in ${Math.ceil(cd / 60000)} min`, ''); return; }
+  G.restUntil = Date.now() + 10 * 60e3; G.restCd = Date.now() + 20 * 60e3; saveGame();
+  toast('Well rested: +10% credits and XP for 10 minutes', 'gold'); AU.chime(520, 780);
+}
+function respawnPoint() {
+  if (G.home) { const d = doorOf(G.home.bid); if (d) return new THREE.Vector3(d.x + d.nx * 2.5, 0, d.z + d.nz * 2.5); }
+  return spawnPoint();
+}
+
+// ---------------- enter / exit ----------------
+function enterBuilding(door, floor = 0) {
+  if (P.mode !== 'foot' || P.dead) return;
+  if (!IN.active) {
+    IN.saved = { dist: camS.dist, fog: scene.fog.density };
+    IN.outPos.set(door.x + door.nx * 2.2, 0, door.z + door.nz * 2.2);
+  }
+  IN.active = true; IN.door = door;
+  fadeIO(() => {
+    buildFloor(door, floor);
+    placeAt(floor === 0 ? 'entrance' : 'elevator');
+    camS.dist = Math.min(IN.saved.dist, 3.4);
+    setWorldVisible(false);
+    $('inLabel').classList.remove('hidden');
+    if (floor === 0) toast(`${door.name} · ${BT[door.type].name}. Elevator at the back · F to interact`, '');
+  });
+}
+function placeAt(where) {
+  const O = IN.O;
+  if (where === 'entrance') { P.pos.set(O.x, 0, O.z - IN.D / 2 + 2.2); camS.yaw = 0; }
+  else { const ex0 = IN.floor === 0 ? 0 : -IN.W / 2 + 3.5; P.pos.set(O.x + ex0, 0, O.z + IN.D / 2 - 2.4); camS.yaw = Math.PI; }
+  P.vel.set(0, 0, 0); P.yaw = camS.yaw; camS.pitch = -0.1;
+}
+function exitBuilding(toRoof) {
+  if (!IN.active) return;
+  const door = IN.door;
+  fadeIO(() => {
+    clearInterior(); IN.active = false; setWorldVisible(true); $('inLabel').classList.add('hidden');
+    camS.dist = IN.saved ? IN.saved.dist : camS.dist;
+    if (toRoof) { const f = footprints[door.bid]; const y = topAt(f.x, f.z); P.pos.set(f.x, y + 0.2, f.z); toast(`Rooftop of ${door.name} · ${Math.round(y)} m up`, ''); }
+    else { P.pos.copy(IN.outPos); camS.yaw = door.ry; P.yaw = door.ry; }
+    P.vel.set(0, 0, 0);
+  });
+}
+let worldHidden = false;
+function setWorldVisible(v) {
+  worldHidden = !v;
+  for (const o of [sky, cloudMesh, stars, moon]) if (o) o.visible = v;
+  if (v && rainMesh) rainMesh.visible = true;
+  const mw = $('mapWrap'); if (mw) mw.style.visibility = v ? '' : 'hidden';
+}
+let fading = false;
+function fadeIO(fn) {
+  const f = $('inFade'); if (fading) { fn(); return; } fading = true;
+  f.classList.add('on');
+  setTimeout(() => { try { fn(); } finally { setTimeout(() => { f.classList.remove('on'); fading = false; }, 60); } }, 220);
+}
+function updateInLabel() {
+  if (!IN.door) return; const d = IN.door, T = BT[d.type];
+  $('inLabel').innerHTML = `<b style="color:${T.col}">${d.name}</b><span>${T.name} · ${IN.floor === 0 ? 'Lobby' : 'Floor ' + IN.floor} of ${d.floors}${G.home && G.home.bid === d.bid && G.home.floor === IN.floor ? ' · YOUR HOME' : ''}</span>`;
+}
+
+// ---------------- elevator ----------------
+function elevatorFloors(d) {
+  const n = d.floors, set = new Set([0]);
+  if (n <= 18) for (let i = 1; i < n; i++) set.add(i);
+  else { for (let i = 1; i <= 6; i++) set.add(i); for (let k = 1; k <= 9; k++) set.add(Math.round(6 + (n - 7) * k / 10)); set.add(n - 1); }
+  if (G.home && G.home.bid === d.bid) set.add(G.home.floor);
+  const st = mission && mission.steps[mission.idx]; if (st && st.k === 'indoor' && st.bid === d.bid) set.add(st.floor);
+  return [...set].sort((a, b) => a - b);
+}
+function openElevator() {
+  const d = IN.door; if (!d) return;
+  const st = mission && mission.steps[mission.idx];
+  const fl = elevatorFloors(d);
+  $('elevBody').innerHTML = `<div class="ev-t"><b style="color:${BT[d.type].col}">${d.name}</b><span>${BT[d.type].name} · ${d.floors} floors · you are on ${IN.floor === 0 ? 'the lobby' : 'floor ' + IN.floor}</span></div>
+    <div class="ev-grid">${fl.map(f => { const home = G.home && G.home.bid === d.bid && G.home.floor === f, job = st && st.k === 'indoor' && st.bid === d.bid && st.floor === f && !st.done;
+      return `<button class="ev-b ${f === IN.floor ? 'cur' : ''} ${home ? 'home' : ''} ${job ? 'job' : ''}" data-ef="${f}">${f === 0 ? 'G' : f}<small>${f === 0 ? 'Lobby' : home ? 'Home' : job ? 'Contract' : d.type === 'apartment' ? 'Apartments' : BT[d.type].name}</small></button>`; }).join('')}
+      <button class="ev-b roof" data-ef="roof">ROOF<small>${Math.round(d.h)} m</small></button></div>`;
+  openPanel('elev');
+  $('elevBody').querySelectorAll('[data-ef]').forEach(b => b.onclick = () => {
+    const v = b.dataset.ef; closePanel('elev');
+    if (v === 'roof') { exitBuilding(true); return; }
+    const f = +v; if (f === IN.floor) return;
+    AU.zap(500, 0.25, 0.08, 'sine');
+    fadeIO(() => { buildFloor(IN.door, f); placeAt('elevator'); });
+  });
+}
+$('elevClose').onclick = () => closePanel('elev');
+PANELS.push('elev');
+
+// ---------------- physics / camera overrides while inside ----------------
+const _collide = collide;
+collide = function (pos, vel, r, h) {
+  if (!IN.active || pos !== P.pos) return _collide(pos, vel, r, h);
+  let grounded = false, hit = false;
+  for (const c of IN.cols) {
+    if (pos.x + r <= c[0] || pos.x - r >= c[3] || pos.z + r <= c[2] || pos.z - r >= c[5] || pos.y + h <= c[1] || pos.y > c[4] + 0.02) continue;
+    const dyT = c[4] - pos.y;
+    if (dyT < Math.max(0.55, -vel.y * 0.05 + 0.3)) { pos.y = c[4]; if (vel.y < 0) vel.y = 0; grounded = true; continue; }
+    const dxL = pos.x + r - c[0], dxR = c[3] - (pos.x - r), dzL = pos.z + r - c[2], dzR = c[5] - (pos.z - r), dyB = pos.y + h - c[1];
+    const mh = Math.min(dxL, dxR, dzL, dzR);
+    if (dyB < mh && vel.y > 0) { pos.y = c[1] - h; vel.y = 0; hit = true; continue; }
+    if (mh === dxL) { pos.x -= dxL; if (vel.x > 0) vel.x = 0; } else if (mh === dxR) { pos.x += dxR; if (vel.x < 0) vel.x = 0; }
+    else if (mh === dzL) { pos.z -= dzL; if (vel.z > 0) vel.z = 0; } else { pos.z += dzR; if (vel.z < 0) vel.z = 0; }
+    hit = true;
+  }
+  if (pos.y <= 0) { pos.y = 0; if (vel.y < 0) vel.y = 0; grounded = true; }
+  // never leave the room
+  const O = IN.O; pos.x = clamp(pos.x, O.x - IN.W / 2 + 0.6, O.x + IN.W / 2 - 0.6); pos.z = clamp(pos.z, O.z - IN.D / 2 + 0.6, O.z + IN.D / 2 - 0.6);
+  return { grounded, hit };
+};
+const _keepOnLand = keepOnLand;
+keepOnLand = function (pos, vel) { if (IN.active && pos === P.pos) return; return _keepOnLand(pos, vel); };
+const _pointInCols = pointInCols;
+pointInCols = function (x, y, z, pad = 0) {
+  if (!IN.active || Math.abs(x - IN.O.x) > 200) return _pointInCols(x, y, z, pad);
+  if (y > IN.H - 0.15 || Math.abs(x - IN.O.x) > IN.W / 2 - 0.25 || Math.abs(z - IN.O.z) > IN.D / 2 - 0.25) return true;
+  for (const c of IN.cols) if (c[1] < IN.H - 0.5 && x > c[0] - pad && x < c[3] + pad && z > c[2] - pad && z < c[5] + pad && y > c[1] - pad && y < c[4] + pad) return true;
+  return false;
+};
+const _curPos = curPos;
+curPos = function () { return IN.active ? IN.outPos : _curPos(); };
+const _hurtPlayer = hurtPlayer;
+hurtPlayer = function (dmg, from) { if (IN.active) return; return _hurtPlayer(dmg, from); };
+const _activateSlot = activateSlot;
+activateSlot = function (i) { if (IN.active) { toast('Devices are disabled indoors', 'red'); return; } return _activateSlot(i); };
+const _fireMissile = fireMissile;
+fireMissile = function () { if (IN.active) return; return _fireMissile(); };
+const _updateEnv = updateEnv;
+updateEnv = function (dt) {
+  _updateEnv(dt);
+  if (!IN.active) return;
+  sun.intensity = 0; hemi.intensity = 0.12; scene.fog.density = 0;
+  for (const o of [sky, cloudMesh, stars, moon, rainMesh]) if (o) o.visible = false;
+};
+
+// ---------------- per-frame: doors, prompts, interaction ----------------
+let promptTarget = null;
+function interiorTick() {
+  promptTarget = null;
+  if (!running || paused || P.dead) { $('inPrompt').classList.add('hidden'); return; }
+  if (IN.active) {
+    mouseDown = false; P.aimT = 0;
+    let best = null, bd = 1e9;
+    for (const it of IN.inter) { const d = Math.hypot(it.x - P.pos.x, it.z - P.pos.z); if (d < it.r && d < bd) { bd = d; best = it; } }
+    for (const o of IN.objs) if (o.kind === 'obj' && !o.got && o.mesh) { o.mesh.position.y = 1.0 + Math.sin(performance.now() * 0.004) * 0.15; }
+    if (best) promptTarget = { label: best.label, act: best.act };
+  } else if (P.mode === 'foot' && DOORS.length) {
+    const d = nearDoor(P.pos.x, P.pos.z);
+    if (d && Math.abs(P.pos.y) < 2) { const st = mission && mission.steps[mission.idx]; const job = st && st.k === 'indoor' && st.bid === d.bid; promptTarget = { label: `Enter ${d.name} · ${BT[d.type].name}${job ? ' · CONTRACT TARGET' : ''}${G.home && G.home.bid === d.bid ? ' · YOUR HOME' : ''}`, act: () => enterBuilding(d, 0) }; }
+  }
+  const el = $('inPrompt');
+  if (promptTarget) { el.innerHTML = `<b>F</b>${promptTarget.label}`; el.classList.remove('hidden'); } else el.classList.add('hidden');
+}
+setInterval(interiorTick, 100);
+// F (and blocked keys indoors) are handled before the main key handler
+addEventListener('keydown', (e) => {
+  if (!running || paused || e.repeat) return;
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+  if (e.code === 'KeyF' && promptTarget) {
+    if (!IN.active) { const v = nearestVehicle(); if (v && v.pos.distanceTo(P.pos) < 2.0) return; }
+    e.stopImmediatePropagation(); e.preventDefault(); promptTarget.act(); interiorTick(); return;
+  }
+  if (IN.active && ['KeyE', 'KeyH', 'KeyV', 'KeyZ', 'KeyR', 'KeyF', 'KeyT'].includes(e.code)) {
+    e.stopImmediatePropagation(); if (e.code !== 'KeyF') toast('Not available indoors', 'red');
+  }
+}, true);
+
+// ---------------- indoor contracts ----------------
+function sIndoor(door, floor, label, n = 1, item) { return { k: 'indoor', p: P3(door.x + door.nx * 2, 0, door.z + door.nz * 2), bid: door.bid, floor, label: `${label} · ${door.name}, floor ${floor}`, n, got: 0, done: false, item }; }
+function pickDoor(a, b, minFloors = 4, from = curPos()) {
+  const c = DOORS.filter(d => d.floors >= minFloors && !d.spire).filter(d => { const q = Math.hypot(d.x - from.x, d.z - from.z); return q >= a && q <= b; });
+  return c.length ? mpick(c) : (DOORS.length ? mpick(DOORS) : null);
+}
+const fpick = (d, lo = 0.2, hi = 0.9) => Math.max(1, Math.min(d.floors - 1, Math.round(d.floors * (lo + Math.random() * (hi - lo)))));
+TPL.push(
+  { id: 'heist', name: 'Data Heist', cat: 'tech', req: 'any', gen() { const d = pickDoor(150, 700); if (!d) return null; const f = fpick(d); const dd = pathLen([P3(d.x, 0, d.z)]); return C({ steps: [sIndoor(d, f, 'Recover the data core', 1, 'Data core')], time: est(dd, 'any') + 150, base: 900 + dd * 0.6 + f * 6, desc: `Ride the elevator in ${d.name} to floor ${f} and grab the data core before anyone notices.` }); } },
+  { id: 'reboot', name: 'Server Reboot', cat: 'tech', req: 'any', gen() { const d = pickDoor(150, 800); if (!d) return null; const f = fpick(d); const dd = pathLen([P3(d.x, 0, d.z)]); return C({ steps: [sIndoor(d, f, 'Reboot 3 server nodes', 3, 'Server node')], time: est(dd, 'any') + 170, base: 1100 + dd * 0.6 + f * 6, desc: `Three server nodes on floor ${f} of ${d.name} crashed. Reboot all of them.` }); } },
+  { id: 'courier', name: 'Indoor Courier', cat: 'logistics', req: 'any', gen() { const a = pickDoor(100, 500, 3); if (!a) return null; const b = pickDoor(300, 900, 3, P3(a.x, 0, a.z)) || a; const fa = fpick(a), fb = fpick(b); const dd = pathLen([P3(a.x, 0, a.z), P3(b.x, 0, b.z)]); return C({ steps: [sIndoor(a, fa, 'Pick up the parcel', 1, 'Parcel'), sIndoor(b, fb, 'Deliver the parcel', 1, 'Parcel drop')], time: est(dd, 'any') + 240, base: 1300 + dd * 0.65, desc: `Collect a parcel from ${a.name} (floor ${fa}) and hand it over in ${b.name} (floor ${fb}).` }); } },
+  { id: 'penthouse', name: 'Penthouse Delivery', cat: 'transport', req: 'any', gen() { const d = pickDoor(200, 900, 30); if (!d) return null; const f = d.floors - 1; const dd = pathLen([P3(d.x, 0, d.z)]); return C({ steps: [sIndoor(d, f, 'Deliver to the penthouse', 1, 'Penthouse drop')], time: est(dd, 'any') + 140, base: 1000 + dd * 0.6 + f * 5, desc: `A VIP is waiting on the top floor (${f}) of ${d.name}.` }); } },
+  { id: 'inspect', name: 'Building Inspection', cat: 'security', req: 'any', gen() { const d = pickDoor(150, 700, 6); if (!d) return null; const f = fpick(d, 0.1, 0.5); const dd = pathLen([P3(d.x, 0, d.z)]); return C({ steps: [sIndoor(d, f, 'Check 4 security sensors', 4, 'Sensor')], time: est(dd, 'any') + 200, base: 1150 + dd * 0.6, desc: `Walk floor ${f} of ${d.name} and check all four security sensors.` }); } },
+);
+
+// ---------------- hooks into game start / panels ----------------
+const _startGame = startGame;
+startGame = function () { _startGame(); try { buildDoors(); } catch (e) { console.error('doors', e); } };
+$('homeBtn').onclick = () => {
+  if (!G.home) { toast('You don\'t own a home yet — buy an apartment in any Residences building', 'red'); return; }
+  const d = doorOf(G.home.bid); if (!d) { toast('Your home is in a different city size', 'red'); return; }
+  closePanel('pause'); if (IN.active) { clearInterior(); IN.active = false; }
+  if (P.mode !== 'foot') exitVehicle(true);
+  enterBuilding(d, G.home.floor);
+};
+SKY.day = skylineTex(false); SKY.night = skylineTex(true);
+Object.assign(window.__AETH, { camera, composer, interiorTick, get promptTarget() { return promptTarget; }, startGame, IN, DOORS: () => DOORS, enterBuilding, exitBuilding, buildFloor, nearDoor, openElevator, buyHome, respawnPoint, doorOf });
 
 </script>
 </body>
