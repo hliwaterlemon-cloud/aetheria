@@ -208,6 +208,24 @@ kbd{display:inline-block;min-width:22px;padding:1px 7px;margin:0 1px;border-radi
 #wpHud{position:absolute;left:50%;top:84px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:6px 16px;border-radius:20px;background:rgba(6,16,26,.72);border:1px solid var(--line);font:600 15px Rajdhani;pointer-events:none;white-space:nowrap}
 #wpHud i{font-style:normal;font-size:18px;display:inline-block;transition:transform .12s}#wpHud b{font:800 14px Orbitron}#wpHud em{font-style:normal;opacity:.55;font-size:12px}
 @media(max-width:1000px){.addr-card{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) auto}.addr-detail{max-height:40vh}}
+#study{position:fixed;inset:0;z-index:100000;background:#f6f7f9;color:#1d2430;font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;flex-direction:column;cursor:auto}
+#study.hidden{display:none}#study *{box-sizing:border-box}
+.sd-top{display:flex;align-items:center;gap:22px;height:56px;padding:0 20px;background:#fff;border-bottom:1px solid #e3e6ea}
+.sd-logo{display:flex;align-items:center;gap:10px}.sd-logo b{font-size:18px;font-weight:600;color:#1d2430}
+.sd-timer{display:flex;align-items:center;gap:8px;margin-left:auto}.sd-timer span{font:600 20px ui-monospace,Consolas,monospace;color:#1d2430;min-width:64px}
+.sd-timer button{font:600 13px inherit;font-family:inherit;padding:6px 14px;border-radius:6px;border:1px solid #3b6fd8;background:#3b6fd8;color:#fff;cursor:pointer}.sd-timer button.lite{background:#fff;color:#3b6fd8}
+.sd-timer select{font:13px inherit;font-family:inherit;padding:5px;border-radius:6px;border:1px solid #cfd5dc;background:#fff;color:#1d2430}.sd-timer small{color:#6b7480}
+.sd-saved{font-size:13px;color:#6b7480;min-width:170px;text-align:right}
+.sd-body{flex:1;display:flex;min-height:0}
+.sd-nav{width:260px;flex:none;padding:16px 12px;background:#fbfbfc;border-right:1px solid #e3e6ea;overflow:auto}
+.sd-h{font-size:11px;font-weight:700;letter-spacing:.08em;color:#8a929c;padding:0 8px 6px}
+.sd-sub{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:6px;background:none;color:#1d2430;font:14px inherit;font-family:inherit;text-align:left;cursor:pointer}.sd-sub:hover{background:#eef1f4}.sd-sub.on{background:#e6edfb;font-weight:600}.sd-sub i{width:10px;height:10px;border-radius:3px;background:var(--sc)}
+.sd-td{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;font-size:14px;cursor:pointer}.sd-td:hover{background:#eef1f4}.sd-td span{flex:1}.sd-td.done span{text-decoration:line-through;color:#9aa1a9}.sd-td button{border:0;background:none;color:#9aa1a9;font-size:16px;cursor:pointer;visibility:hidden}.sd-td:hover button{visibility:visible}
+.sd-add{display:flex;gap:6px;padding:6px 8px}.sd-add input{flex:1;min-width:0;padding:6px 8px;border:1px solid #d5dae0;border-radius:6px;font:14px inherit;font-family:inherit;background:#fff;color:#1d2430}.sd-add button{width:32px;border:1px solid #d5dae0;border-radius:6px;background:#fff;color:#3b6fd8;font-size:18px;cursor:pointer}
+.sd-main{flex:1;display:flex;flex-direction:column;padding:28px 48px;max-width:920px;margin:0 auto;width:100%;min-height:0}
+.sd-chap{font-size:13px;font-weight:600;letter-spacing:.02em}.sd-main h1{text-align:left;margin:2px 0 14px;font-size:28px;font-weight:700;color:#1d2430;font-family:inherit;letter-spacing:0}
+#sdNotes{flex:1;width:100%;resize:none;border:1px solid #e3e6ea;border-radius:10px;padding:20px 22px;background:#fff;color:#1d2430;font:16px/1.65 Georgia,"Times New Roman",serif;outline:none;box-shadow:0 1px 2px rgba(0,0,0,.04)}#sdNotes:focus{border-color:#9db6ea}
+.sd-foot{font-size:12px;color:#8a929c;padding-top:8px}
 #hotbar{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:8px}
 .hs{width:78px;height:78px;border-radius:14px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:rgba(8,20,32,.66);border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);backdrop-filter:blur(6px);box-shadow:0 0 16px color-mix(in srgb,var(--ac) 22%,transparent)}
 .hs svg{width:36px;height:36px;position:relative;z-index:1}
@@ -391,6 +409,13 @@ h2{font-family:Orbitron;font-size:18px;letter-spacing:.15em;color:var(--c);margi
         <div class="set">Field of view <span><input type="range" id="sFov" min="55" max="100" step="1"> <span id="vFov"></span></span></div>
         <div class="set">Volume <span><input type="range" id="sVol" min="0" max="1" step="0.05"> <span id="vVol"></span></span></div>
         <div class="set">Show FPS / GPU stats <input type="checkbox" id="sFps"></div>
+      </div>
+      <h2>STUDY SCREEN</h2>
+      <div class="grid2">
+        <div class="set">Open on the study screen <input type="checkbox" id="sStudyStart"></div>
+        <div class="set">Unlock code <input type="text" id="sStudyCode" maxlength="16" autocomplete="off" spellcheck="false" style="width:130px;font:700 14px Orbitron;letter-spacing:.1em;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:#fff"></div>
+        <div class="set">Quick switch key <b style="font-family:Orbitron">` (backquote)</b></div>
+        <div class="set"><span style="opacity:.75">Type the code on the study page to come back</span><button class="btn" id="sStudyNow">SHOW NOW</button></div>
       </div>
     </div>
     <div id="tKeys" class="hidden"><div class="kb" id="kbPause"></div></div>
@@ -3407,6 +3432,7 @@ let recycleT = 0;
 function loop() {
   requestAnimationFrame(loop);
   const rdt = Math.min(clock.getDelta(), 0.05);
+  if (studyOn) return; // study screen up: draw nothing, keep the GPU quiet
   if (!running) return;
   renderer.info.reset();
   if (paused) { updateMarket(rdt); if (MP.role) { updateRemotes(rdt); mpTick(rdt); } composer.render(); return; }
@@ -5618,7 +5644,7 @@ const GUIDE = [
     <li>A VPN or a strict school network can block multiplayer — single-player still works.</li></ul>` },
   { id: 'tips', t: 'Tips', ic: 'magnet', h: () => `<ul>
     <li>Low on health? Grab a green supply pod or hit ${kc('Q')}.</li><li>Streaks multiply pay — pick contracts you can finish.</li><li>Properties pay back their price, then keep paying forever.</li>
-    <li>Use the roof button in elevators to reach rooftops and jet pads fast.</li><li>Mastery <b>Fortune</b> boosts every credit source at once.</li><li>Stuck? Press ${kc('K')} for the keyboard, or come back here with ${kc('U')}.</li></ul>` },
+    <li>Use the roof button in elevators to reach rooftops and jet pads fast.</li><li>Mastery <b>Fortune</b> boosts every credit source at once.</li><li>Stuck? Press ${kc('K')} for the keyboard, or come back here with ${kc('U')}.</li><li><b>Study screen</b>: ${kc('`')} instantly switches to a working study page (notes, focus timer, to-do list) and pauses and mutes the game. Type your unlock code (default <b>claude</b>) anywhere outside a text box to come back. Change the code or turn off “open on the study screen” in the pause menu settings.</li></ul>` },
 ];
 let guideSec = 'start';
 function renderGuide() {
@@ -6039,6 +6065,115 @@ addEventListener('keydown', (e) => {
 const _startGameS = startGame;
 startGame = function () { _startGameS(); try { buildPlaces(); } catch (e) { console.error('places', e); } };
 Object.assign(window.__AETH, { startGame, PLACES: () => PLACES, setWaypoint, clearWaypoint, travelTo, addressOf, renderAddr, ADDR, WP });
+
+// ================= STUDY SCREEN =================
+// A real, working study page (subjects, notes that save, a focus timer, a to-do list) with its own tab
+// title and icon. The page opens on it; typing the unlock code (default "claude") anywhere outside a
+// text box opens the game. The ` key (backquote) flips straight back to the study screen and pauses + mutes.
+var studyOn = false;
+const SD_KEY = 'aeth_study';
+const STD = (() => { try { return Object.assign({ start: true, code: 'claude', sub: 'science', notes: {}, todo: null, mins: 25 }, JSON.parse(localStorage.getItem(SD_KEY) || '{}')); } catch (e) { return { start: true, code: 'claude', sub: 'science', notes: {}, todo: null, mins: 25 }; } })();
+const saveStudy = () => { try { localStorage.setItem(SD_KEY, JSON.stringify(STD)); } catch (e) { } };
+const SD_SUBJECTS = [
+  { id: 'math', name: 'Mathematics', chap: 'Unit 6 · Quadratic Functions', col: '#3b6fd8', notes: `Quadratic functions — key ideas\n\nStandard form: f(x) = ax² + bx + c\n• a > 0 → parabola opens up (minimum); a < 0 → opens down (maximum)\n• y-intercept is c\n\nVertex form: f(x) = a(x − h)² + k\n• vertex at (h, k), axis of symmetry x = h\n• to convert: complete the square\n\nFactored form: f(x) = a(x − r₁)(x − r₂)\n• roots / x-intercepts are r₁ and r₂\n\nQuadratic formula: x = (−b ± √(b² − 4ac)) / 2a\nDiscriminant D = b² − 4ac\n• D > 0 → two real roots\n• D = 0 → one repeated root\n• D < 0 → no real roots\n\nPractice: 6.3 #4, 7, 12, 15 · 6.4 #2–10 even` },
+  { id: 'science', name: 'Biology', chap: 'Chapter 7 · Cells & Energy', col: '#2e9e5b', notes: `Photosynthesis vs. cellular respiration\n\nPhotosynthesis (chloroplasts)\n6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂\n• Light-dependent reactions — thylakoid membranes; make ATP + NADPH, split water, release O₂\n• Calvin cycle — stroma; uses ATP + NADPH to fix CO₂ into glucose\n\nCellular respiration (mitochondria)\nC₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP\n1. Glycolysis — cytoplasm, 2 ATP\n2. Krebs cycle — matrix, 2 ATP\n3. Electron transport chain — inner membrane, ~34 ATP\n\nThey are opposite processes: the products of one are the reactants of the other.\n\nVocab to review: chlorophyll, stomata, ATP synthase, fermentation (anaerobic)` },
+  { id: 'history', name: 'History', chap: 'Unit 4 · The Industrial Revolution', col: '#b5652d', notes: `Causes of the Industrial Revolution (Britain, c. 1760–1840)\n\n• Agricultural revolution → more food, larger population, workers move to cities\n• Natural resources: coal and iron ore\n• Capital from trade and banking; stable government\n• Inventions: spinning jenny (1764), water frame, steam engine improved by James Watt (1769)\n\nEffects\n• Factory system and urbanisation\n• Poor working conditions → child labour laws, unions\n• Growth of railways (Liverpool–Manchester, 1830)\n• Rise of the middle class\n\nEssay question: “Was the Industrial Revolution a positive change?” — use at least 3 pieces of evidence.` },
+  { id: 'english', name: 'English', chap: 'Unit 3 · Persuasive Writing', col: '#8a3fb0', notes: `Persuasive essay structure\n\n1. Introduction — hook, background, clear thesis\n2. Body paragraphs (PEEL)\n   Point · Evidence · Explanation · Link back to the thesis\n3. Counter-argument + rebuttal\n4. Conclusion — restate thesis in new words, call to action\n\nPersuasive techniques\n• Ethos (credibility), pathos (emotion), logos (logic and evidence)\n• Rhetorical questions, rule of three, repetition\n\nDraft due Friday — topic: should schools start later in the morning?` },
+  { id: 'chem', name: 'Chemistry', chap: 'Chapter 4 · Chemical Bonding', col: '#c23a54', notes: `Types of bonds\n\nIonic — metal + non-metal, electrons transferred, high melting point, conducts when molten/dissolved (e.g. NaCl)\nCovalent — non-metals share electrons; single, double, triple bonds (e.g. H₂O, CO₂)\nMetallic — sea of delocalised electrons; malleable, conducts electricity\n\nElectronegativity difference\n• > 1.7 → mostly ionic\n• 0.4 – 1.7 → polar covalent\n• < 0.4 → non-polar covalent\n\nVSEPR shapes: linear (180°), trigonal planar (120°), tetrahedral (109.5°), bent (104.5° in water)` },
+];
+if (!Array.isArray(STD.todo)) STD.todo = [{ t: 'Finish math practice 6.3', d: false }, { t: 'Review biology vocab', d: true }, { t: 'Outline persuasive essay', d: false }, { t: 'Read history pages 112–120', d: false }];
+
+// ---------- build the page ----------
+const sdEl = document.createElement('div'); sdEl.id = 'study'; sdEl.className = 'hidden';
+sdEl.innerHTML = `
+<header class="sd-top"><div class="sd-logo"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="4" y="2" width="16" height="20" rx="2" fill="#3b6fd8"/><rect x="7" y="6" width="10" height="1.6" fill="#fff"/><rect x="7" y="10" width="10" height="1.6" fill="#fff"/><rect x="7" y="14" width="7" height="1.6" fill="#fff"/></svg><b>Study Notes</b></div>
+  <div class="sd-timer"><span id="sdTime">25:00</span><button id="sdStart">Start focus</button><button id="sdReset" class="lite">Reset</button><select id="sdMins"><option>15</option><option>25</option><option>45</option><option>60</option></select><small>min</small></div>
+  <div class="sd-saved" id="sdSaved">All changes saved</div></header>
+<div class="sd-body">
+  <nav class="sd-nav"><div class="sd-h">SUBJECTS</div><div id="sdSubs"></div><div class="sd-h" style="margin-top:18px">TO-DO</div><div id="sdTodo"></div><div class="sd-add"><input id="sdNew" placeholder="Add a task…" maxlength="80"><button id="sdAdd">+</button></div></nav>
+  <main class="sd-main"><div class="sd-chap" id="sdChap"></div><h1 id="sdTitle"></h1><textarea id="sdNotes" spellcheck="true"></textarea><div class="sd-foot" id="sdFoot"></div></main>
+</div>`;
+document.body.appendChild(sdEl);
+const SD_FAV_S = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" fill="#3b6fd8"/><rect x="7" y="6" width="10" height="1.6" fill="#fff"/><rect x="7" y="10" width="10" height="1.6" fill="#fff"/><rect x="7" y="14" width="7" height="1.6" fill="#fff"/></svg>');
+const SD_FAV_G = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 22 12 12 23 2 12z" fill="#5ee7ff"/><path d="M12 6 17 12 12 18 7 12z" fill="#02121c"/></svg>');
+let sdFav = document.querySelector('link[rel~="icon"]'); if (!sdFav) { sdFav = document.createElement('link'); sdFav.rel = 'icon'; document.head.appendChild(sdFav); }
+const SD_GAME_TITLE = document.title;
+const sdSubOf = () => SD_SUBJECTS.find(s => s.id === STD.sub) || SD_SUBJECTS[0];
+function renderStudy() {
+  const s = sdSubOf();
+  $('sdSubs').innerHTML = SD_SUBJECTS.map(x => `<button class="sd-sub ${x.id === s.id ? 'on' : ''}" data-sub="${x.id}" style="--sc:${x.col}"><i></i>${x.name}</button>`).join('');
+  $('sdChap').textContent = s.chap; $('sdChap').style.color = s.col; $('sdTitle').textContent = `${s.name} notes`;
+  $('sdNotes').value = STD.notes[s.id] != null ? STD.notes[s.id] : s.notes;
+  const words = $('sdNotes').value.trim().split(/\s+/).filter(Boolean).length;
+  $('sdFoot').textContent = `${words} words · last edited today`;
+  $('sdTodo').innerHTML = STD.todo.map((t, i) => `<label class="sd-td ${t.d ? 'done' : ''}"><input type="checkbox" data-td="${i}" ${t.d ? 'checked' : ''}><span>${escH(t.t)}</span><button data-tdx="${i}" title="Remove">×</button></label>`).join('');
+  if (studyOn) document.title = `${s.name} — Study Notes`;
+  sdEl.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { STD.sub = b.dataset.sub; saveStudy(); renderStudy(); });
+  sdEl.querySelectorAll('[data-td]').forEach(c => c.onchange = () => { STD.todo[+c.dataset.td].d = c.checked; saveStudy(); renderStudy(); });
+  sdEl.querySelectorAll('[data-tdx]').forEach(b => b.onclick = (e) => { e.preventDefault(); STD.todo.splice(+b.dataset.tdx, 1); saveStudy(); renderStudy(); });
+}
+let notesSaveT = 0;
+$('sdNotes').oninput = () => { STD.notes[sdSubOf().id] = $('sdNotes').value; $('sdSaved').textContent = 'Saving…'; clearTimeout(notesSaveT); notesSaveT = setTimeout(() => { saveStudy(); $('sdSaved').textContent = 'All changes saved'; const w = $('sdNotes').value.trim().split(/\s+/).filter(Boolean).length; $('sdFoot').textContent = `${w} words · last edited just now`; }, 500); };
+const sdAddTask = () => { const v = $('sdNew').value.trim(); if (!v) return; STD.todo.push({ t: v.slice(0, 80), d: false }); $('sdNew').value = ''; saveStudy(); renderStudy(); };
+$('sdAdd').onclick = sdAddTask; $('sdNew').onkeydown = (e) => { if (e.key === 'Enter') sdAddTask(); };
+// focus timer
+let sdLeft = STD.mins * 60, sdRun = false, sdInt = 0;
+const sdFmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+$('sdMins').value = String(STD.mins);
+const sdShowT = () => { $('sdTime').textContent = sdFmt(sdLeft); $('sdStart').textContent = sdRun ? 'Pause' : (sdLeft < STD.mins * 60 ? 'Resume' : 'Start focus'); };
+$('sdStart').onclick = () => { sdRun = !sdRun; clearInterval(sdInt); if (sdRun) sdInt = setInterval(() => { sdLeft = Math.max(0, sdLeft - 1); if (!sdLeft) { sdRun = false; clearInterval(sdInt); $('sdSaved').textContent = 'Focus session complete — take a 5 minute break'; } sdShowT(); }, 1000); sdShowT(); };
+$('sdReset').onclick = () => { sdRun = false; clearInterval(sdInt); sdLeft = STD.mins * 60; sdShowT(); };
+$('sdMins').onchange = () => { STD.mins = +$('sdMins').value; saveStudy(); if (!sdRun) { sdLeft = STD.mins * 60; sdShowT(); } };
+sdShowT();
+
+// ---------- switching ----------
+let sdVolB = null;
+function showStudy() {
+  if (studyOn) return; studyOn = true;
+  if (running && !paused) openPanel('pause');
+  if (document.pointerLockElement) document.exitPointerLock();
+  mouseDown = false; for (const k in keys) keys[k] = false;
+  if (AU.master) { sdVolB = AU.master.gain.value; AU.master.gain.value = 0; }
+  sdEl.classList.remove('hidden'); renderStudy();
+  document.title = `${sdSubOf().name} — Study Notes`; sdFav.href = SD_FAV_S;
+  sdTyped = '';
+}
+function showGame() {
+  if (!studyOn) return; studyOn = false;
+  sdEl.classList.add('hidden');
+  document.title = SD_GAME_TITLE; sdFav.href = SD_FAV_G;
+  if (AU.master) AU.master.gain.value = sdVolB != null ? sdVolB : S.vol;
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+}
+// unlock code: type it anywhere on the study page except inside a text box
+let sdTyped = '';
+addEventListener('keydown', (e) => {
+  if (studyOn) {
+    e.stopImmediatePropagation(); // the game never sees keys while the study page is up
+    const tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key && e.key.length === 1 && /[a-z0-9]/i.test(e.key)) {
+      sdTyped = (sdTyped + e.key.toLowerCase()).slice(-24);
+      if (sdTyped.endsWith(STD.code)) { sdTyped = ''; showGame(); }
+    }
+    return;
+  }
+  if (e.code === 'Backquote' && !e.repeat) {
+    const tag = e.target && e.target.tagName;
+    if ((tag === 'INPUT' || tag === 'TEXTAREA') && e.target.id !== 'chatIn') return;
+    e.preventDefault(); e.stopImmediatePropagation(); showStudy();
+  }
+}, true);
+// settings (pause menu)
+function syncStudyUI() { $('sStudyStart').checked = !!STD.start; $('sStudyCode').value = STD.code; }
+$('sStudyStart').onchange = () => { STD.start = $('sStudyStart').checked; saveStudy(); };
+$('sStudyCode').onchange = () => { const v = $('sStudyCode').value.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16); if (v.length < 3) { toast('The unlock code needs at least 3 letters or numbers', 'red'); syncStudyUI(); return; } STD.code = v; saveStudy(); syncStudyUI(); toast(`Unlock code set to “${v}”`, 'gold'); };
+$('sStudyNow').onclick = () => showStudy();
+syncStudyUI();
+sdFav.href = SD_FAV_G;
+if (STD.start) showStudy();
+KB.Backquote = ['menu', 'Study', 'Switch to the study screen instantly (pauses and mutes the game). Type your unlock code to come back.', 'fcjm'];
+Object.assign(window.__AETH, { showStudy, showGame, STD, get studyOn() { return studyOn; } });
 
 </script>
 </body>
