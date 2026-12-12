@@ -413,9 +413,8 @@ h2{font-family:Orbitron;font-size:18px;letter-spacing:.15em;color:var(--c);margi
       <h2>STUDY SCREEN</h2>
       <div class="grid2">
         <div class="set">Open on the study screen <input type="checkbox" id="sStudyStart"></div>
-        <div class="set">Unlock code <input type="text" id="sStudyCode" maxlength="16" autocomplete="off" spellcheck="false" style="width:130px;font:700 14px Orbitron;letter-spacing:.1em;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:#fff"></div>
-        <div class="set">Quick switch key <b style="font-family:Orbitron">` (backquote)</b></div>
-        <div class="set"><span style="opacity:.75">Type the code on the study page to come back</span><button class="btn" id="sStudyNow">SHOW NOW</button></div>
+        <div class="set">Switch key <span><b id="sStudyKey" style="font-family:Orbitron;margin-right:8px">`</b><button class="btn" id="sStudyBind">CHANGE KEY</button></span></div>
+        <div class="set"><span style="opacity:.75">Press it to jump between the game and the study page</span><button class="btn" id="sStudyNow">SHOW NOW</button></div>
       </div>
     </div>
     <div id="tKeys" class="hidden"><div class="kb" id="kbPause"></div></div>
@@ -5644,7 +5643,7 @@ const GUIDE = [
     <li>A VPN or a strict school network can block multiplayer — single-player still works.</li></ul>` },
   { id: 'tips', t: 'Tips', ic: 'magnet', h: () => `<ul>
     <li>Low on health? Grab a green supply pod or hit ${kc('Q')}.</li><li>Streaks multiply pay — pick contracts you can finish.</li><li>Properties pay back their price, then keep paying forever.</li>
-    <li>Use the roof button in elevators to reach rooftops and jet pads fast.</li><li>Mastery <b>Fortune</b> boosts every credit source at once.</li><li>Stuck? Press ${kc('K')} for the keyboard, or come back here with ${kc('U')}.</li><li><b>Study screen</b>: ${kc('`')} instantly switches to a working study page (notes, focus timer, to-do list) and pauses and mutes the game. Type your unlock code (default <b>claude</b>) anywhere outside a text box to come back. Change the code or turn off “open on the study screen” in the pause menu settings.</li></ul>` },
+    <li>Use the roof button in elevators to reach rooftops and jet pads fast.</li><li>Mastery <b>Fortune</b> boosts every credit source at once.</li><li>Stuck? Press ${kc('K')} for the keyboard, or come back here with ${kc('U')}.</li><li><b>Study screen</b>: ${kc('`')} instantly switches between the game and a working study page (notes, focus timer, to-do list); the game pauses and mutes while it's up. Change the key, or turn off “open on the study screen”, in the pause menu settings.</li></ul>` },
 ];
 let guideSec = 'start';
 function renderGuide() {
@@ -6068,8 +6067,8 @@ Object.assign(window.__AETH, { startGame, PLACES: () => PLACES, setWaypoint, cle
 
 // ================= STUDY SCREEN =================
 // A real, working study page (subjects, notes that save, a focus timer, a to-do list) with its own tab
-// title and icon. The page opens on it; typing the unlock code (default "claude") anywhere outside a
-// text box opens the game. The ` key (backquote) flips straight back to the study screen and pauses + mutes.
+// title and icon. The page opens on it; one key bind (default ` backquote, changeable in the pause menu)
+// switches between the study page and the game. Switching to study pauses, mutes and stops rendering.
 var studyOn = false;
 const SD_KEY = 'aeth_study';
 const STD = (() => { try { return Object.assign({ start: true, code: 'claude', sub: 'science', notes: {}, todo: null, mins: 25 }, JSON.parse(localStorage.getItem(SD_KEY) || '{}')); } catch (e) { return { start: true, code: 'claude', sub: 'science', notes: {}, todo: null, mins: 25 }; } })();
@@ -6136,7 +6135,6 @@ function showStudy() {
   if (AU.master) { sdVolB = AU.master.gain.value; AU.master.gain.value = 0; }
   sdEl.classList.remove('hidden'); renderStudy();
   document.title = `${sdSubOf().name} — Study Notes`; sdFav.href = SD_FAV_S;
-  sdTyped = '';
 }
 function showGame() {
   if (!studyOn) return; studyOn = false;
@@ -6145,34 +6143,49 @@ function showGame() {
   if (AU.master) AU.master.gain.value = sdVolB != null ? sdVolB : S.vol;
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
 }
-// unlock code: type it anywhere on the study page except inside a text box
-let sdTyped = '';
+// one key bind (default ` backquote) toggles study page <-> game, from anywhere
+if (!STD.bind || typeof STD.bind.code !== 'string') STD.bind = { code: 'Backquote', ctrl: false, alt: false, shift: false, meta: false };
+const sdKeyLabel = (b) => [b.ctrl && 'Ctrl', b.alt && (/Mac/i.test(navigator.platform) ? 'Option' : 'Alt'), b.shift && 'Shift', b.meta && (/Mac/i.test(navigator.platform) ? '⌘' : 'Win'), ({ Backquote: '`', Backslash: '\\', BracketLeft: '[', BracketRight: ']', Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/', Minus: '-', Equal: '=', Space: 'Space', Escape: 'Esc', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', Insert: 'Insert', Delete: 'Delete', Home: 'Home', End: 'End', PageUp: 'Page Up', PageDown: 'Page Down' }[b.code] || b.code.replace(/^Key|^Digit|^Numpad/, (m) => m === 'Numpad' ? 'Num ' : ''))].filter(Boolean).join(' + ');
+const sdHit = (e, b) => e.code === b.code && !!e.ctrlKey === !!b.ctrl && !!e.altKey === !!b.alt && !!e.shiftKey === !!b.shift && !!e.metaKey === !!b.meta;
+let sdCapture = false;
 addEventListener('keydown', (e) => {
-  if (studyOn) {
-    e.stopImmediatePropagation(); // the game never sees keys while the study page is up
-    const tag = e.target && e.target.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    if (e.key && e.key.length === 1 && /[a-z0-9]/i.test(e.key)) {
-      sdTyped = (sdTyped + e.key.toLowerCase()).slice(-24);
-      if (sdTyped.endsWith(STD.code)) { sdTyped = ''; showGame(); }
-    }
+  if (sdCapture) return; // the settings button is listening for a new key
+  if (sdHit(e, STD.bind) && !e.repeat) {
+    const tag = e.target && e.target.tagName, plain = !STD.bind.ctrl && !STD.bind.alt && !STD.bind.meta;
+    // in the game, a plain key typed into chat stays as text; on the study page it always switches
+    if (!studyOn && plain && (tag === 'INPUT' || tag === 'TEXTAREA') && e.target.id !== 'chatIn') return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (studyOn) showGame(); else showStudy();
     return;
   }
-  if (e.code === 'Backquote' && !e.repeat) {
-    const tag = e.target && e.target.tagName;
-    if ((tag === 'INPUT' || tag === 'TEXTAREA') && e.target.id !== 'chatIn') return;
-    e.preventDefault(); e.stopImmediatePropagation(); showStudy();
-  }
+  if (studyOn) e.stopImmediatePropagation(); // the game never sees keys while the study page is up
 }, true);
 // settings (pause menu)
-function syncStudyUI() { $('sStudyStart').checked = !!STD.start; $('sStudyCode').value = STD.code; }
+function syncStudyUI() { $('sStudyStart').checked = !!STD.start; $('sStudyKey').textContent = sdKeyLabel(STD.bind); }
 $('sStudyStart').onchange = () => { STD.start = $('sStudyStart').checked; saveStudy(); };
-$('sStudyCode').onchange = () => { const v = $('sStudyCode').value.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16); if (v.length < 3) { toast('The unlock code needs at least 3 letters or numbers', 'red'); syncStudyUI(); return; } STD.code = v; saveStudy(); syncStudyUI(); toast(`Unlock code set to “${v}”`, 'gold'); };
+$('sStudyBind').onclick = () => {
+  sdCapture = true; $('sStudyKey').textContent = 'Press a key…'; $('sStudyBind').textContent = 'ESC TO CANCEL';
+  const grab = (e) => {
+    if (['ShiftLeft', 'ShiftRight', 'ControlLeft', 'ControlRight', 'AltLeft', 'AltRight', 'MetaLeft', 'MetaRight'].includes(e.code)) return; // wait for the real key
+    e.preventDefault(); e.stopImmediatePropagation();
+    removeEventListener('keydown', grab, true); sdCapture = false; $('sStudyBind').textContent = 'CHANGE KEY';
+    if (e.code === 'Escape' && !e.ctrlKey && !e.altKey && !e.metaKey) { syncStudyUI(); return; }
+    const b = { code: e.code, ctrl: e.ctrlKey, alt: e.altKey, shift: e.shiftKey, meta: e.metaKey };
+    const plain = !b.ctrl && !b.alt && !b.meta;
+    if (plain && ((KB[e.code] && KB[e.code][1] !== 'Study') || ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Escape', 'Enter', 'Tab'].includes(e.code))) { toast(`${sdKeyLabel(b)} is already a game key — pick another, or hold Ctrl/Alt with it`, 'red'); syncStudyUI(); return; }
+    STD.bind = b; saveStudy(); syncStudyUI(); refreshStudyKB(); toast(`Study switch key: ${sdKeyLabel(b)}`, 'gold');
+  };
+  addEventListener('keydown', grab, true);
+};
 $('sStudyNow').onclick = () => showStudy();
+function refreshStudyKB() {
+  for (const k in KB) if (KB[k][1] === 'Study') delete KB[k];
+  const b = STD.bind; if (!b.ctrl && !b.alt && !b.meta && !b.shift) KB[b.code] = ['menu', 'Study', 'Switch between the game and the study screen (pauses and mutes the game).', 'fcjm'];
+}
+refreshStudyKB();
 syncStudyUI();
 sdFav.href = SD_FAV_G;
 if (STD.start) showStudy();
-KB.Backquote = ['menu', 'Study', 'Switch to the study screen instantly (pauses and mutes the game). Type your unlock code to come back.', 'fcjm'];
 Object.assign(window.__AETH, { showStudy, showGame, STD, get studyOn() { return studyOn; } });
 
 </script>
