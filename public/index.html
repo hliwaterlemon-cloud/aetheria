@@ -140,6 +140,29 @@ html,body{width:100%;height:100%;overflow:hidden;background:#02060b;color:var(--
 .kdlist,.kpick{display:flex;flex-direction:column;gap:7px}.kpick{max-height:46vh;overflow:auto;padding-right:4px}.kpick .lslot{min-height:46px;text-align:left;color:var(--w);font:inherit}
 .lkit{display:flex;flex-direction:column;gap:6px;min-width:190px}.lkit select{pointer-events:auto;font:700 13px Rajdhani;padding:7px 8px;border-radius:8px;border:1px solid rgba(255,211,107,.5);background:rgba(0,0,0,.5);color:#fff}.lkit .btn{padding:7px 8px;font-size:11px}
 #kitTag{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);display:flex;gap:10px;align-items:baseline;padding:3px 12px;border-radius:20px;background:rgba(8,20,32,.55);border:1px solid rgba(255,211,107,.35);font:600 13px Rajdhani;white-space:nowrap;pointer-events:none}#kitTag b{font:800 12px Orbitron;letter-spacing:.08em;color:var(--g)}#kitTag span{opacity:.65}#kitTag:empty{display:none}
+#ascHud{display:flex;align-items:center;gap:8px;margin-top:4px;font:600 13px Rajdhani}#ascHud b{font:800 13px Orbitron;letter-spacing:.06em}#ascHud span{opacity:.8}#ascHud i{flex:1;min-width:70px;height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}#ascHud u{display:block;height:100%;border-radius:3px}#ascHud em{font:800 11px Orbitron;font-style:normal;color:var(--g);padding:1px 6px;border:1px solid rgba(255,211,107,.5);border-radius:6px}
+.asc-card{max-width:min(1360px,97vw);width:97%;max-height:95vh;overflow:auto;text-align:left}
+.asc-head{display:flex;align-items:center;gap:16px;margin-bottom:14px}.asc-head h1{margin:0;font-size:30px}.asc-head span{opacity:.7;font-size:16px;flex:1}
+.asc-top{display:grid;grid-template-columns:140px 1fr 230px;gap:22px;align-items:center;padding:16px 20px;border-radius:16px;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);background:linear-gradient(110deg,color-mix(in srgb,var(--ac) 14%,transparent),rgba(0,0,0,.15))}
+.asc-ring{position:relative;width:130px;height:130px}.asc-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.asc-ring circle{fill:none;stroke-width:9}.asc-ring .bg{stroke:rgba(255,255,255,.1)}.asc-ring .fg{stroke:var(--ac);stroke-linecap:round;filter:drop-shadow(0 0 6px var(--ac))}
+.asc-ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.asc-ring small{font:700 9px Orbitron;letter-spacing:.12em;opacity:.7}.asc-ring b{font:900 40px Orbitron;color:var(--ac);line-height:1}
+.asc-who h2{margin:0 0 8px;font:900 28px Orbitron;letter-spacing:.06em;color:var(--ac)}.asc-who p{margin:8px 0 0;font-size:16px;opacity:.85;line-height:1.4}.asc-who p b{color:var(--g)}
+.asc-xp{display:flex;align-items:center;gap:12px}.asc-xp i{flex:1;height:12px;border-radius:7px;background:rgba(255,255,255,.1);overflow:hidden}.asc-xp u{display:block;height:100%;background:linear-gradient(90deg,var(--ac),#fff);border-radius:7px}.asc-xp span{font:700 14px Orbitron;white-space:nowrap}
+.asc-pts{display:flex;flex-direction:column;gap:10px}.asc-pts div{padding:10px 14px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--line);text-align:center}.asc-pts b{display:block;font:900 26px Orbitron;color:var(--g)}.asc-pts small{font:700 10px Orbitron;letter-spacing:.12em;opacity:.65}
+.asc-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;margin-top:16px}
+.asc-cols h3{margin:0 0 10px;font:800 16px Orbitron;letter-spacing:.12em;display:flex;flex-direction:column}.asc-cols h3 small{font:500 14px Rajdhani;letter-spacing:0;opacity:.65}
+.adir{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:10px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ac) 40%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 12%,transparent),rgba(0,0,0,.15))}
+.adic{width:52px;height:52px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(0,0,0,.3)}.adm{flex:1;min-width:0}
+.adt{display:flex;gap:8px;align-items:baseline;justify-content:space-between}.adt b{font:700 17px Rajdhani}.adt em{font:800 11px Orbitron;font-style:normal;color:var(--ac);white-space:nowrap}
+.adbar{height:9px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0 4px}.adbar u{display:block;height:100%;background:var(--ac);border-radius:5px;box-shadow:0 0 10px var(--ac)}
+.adf{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;opacity:.85;flex-wrap:wrap}.adf b{color:var(--g)}
+.adsw{display:flex;flex-direction:column;align-items:center;padding:7px 10px;font-size:11px}.adsw small{font:600 11px Rajdhani;opacity:.7;letter-spacing:0}
+.amgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.amc{padding:12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ac) 40%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 11%,transparent),rgba(0,0,0,.15));display:flex;flex-direction:column;gap:8px}
+.amh{display:flex;gap:10px;align-items:center}.amh div{flex:1;min-width:0;display:flex;flex-direction:column}.amh b{font:800 14px Orbitron;letter-spacing:.04em}.amh small{font:500 13px Rajdhani;opacity:.7}.amh em{font:900 15px Orbitron;font-style:normal;color:var(--ac)}
+.amfx{font:700 15px Rajdhani}.amfx span{opacity:.6;font-weight:600}
+.ambtn{display:flex;gap:6px}.ambtn .btn{padding:8px 8px;font-size:11px}.ambtn .btn:first-child{flex:1;border-color:var(--ac);background:color-mix(in srgb,var(--ac) 15%,transparent)}
+@media(max-width:1000px){.asc-top{grid-template-columns:1fr}.asc-cols{grid-template-columns:1fr}.amgrid{grid-template-columns:1fr}}
 #hotbar{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:8px}
 .hs{width:78px;height:78px;border-radius:14px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:rgba(8,20,32,.66);border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);backdrop-filter:blur(6px);box-shadow:0 0 16px color-mix(in srgb,var(--ac) 22%,transparent)}
 .hs svg{width:36px;height:36px;position:relative;z-index:1}
@@ -325,7 +348,7 @@ h2{font-family:Orbitron;font-size:18px;letter-spacing:.15em;color:var(--c);margi
       </div>
     </div>
     <div id="tKeys" class="hidden"><div class="kb" id="kbPause"></div></div>
-    <div class="center"><button class="btn big" id="resumeBtn">RESUME</button><button class="btn" id="shopBtn2">SHOP (B)</button><button class="btn" id="jobBtn2">CONTRACTS (J)</button><button class="btn" id="mpBtn">MULTIPLAYER</button><button class="btn" id="codesBtn">SAVE CODES</button></div>
+    <div class="center"><button class="btn big" id="resumeBtn">RESUME</button><button class="btn" id="shopBtn2">SHOP (B)</button><button class="btn" id="jobBtn2">CONTRACTS (J)</button><button class="btn" id="ascBtn2">ASCENSION (N)</button><button class="btn" id="mpBtn">MULTIPLAYER</button><button class="btn" id="codesBtn">SAVE CODES</button></div>
   </div>
 </div>
 
@@ -358,6 +381,12 @@ h2{font-family:Orbitron;font-size:18px;letter-spacing:.15em;color:var(--c);margi
   </div>
 </div>
 
+<div id="ascend" class="screen hidden">
+  <div class="card glass asc-card">
+    <div class="asc-head"><h1>ASCENSION</h1><span>Endless progression · levels, directives and mastery never run out</span><button class="btn" id="ascClose">CLOSE · N</button></div>
+    <div id="ascBody"></div>
+  </div>
+</div>
 <div id="market" class="screen hidden">
   <div class="card glass">
     <h1 style="font-size:34px">AETHERX EXCHANGE</h1>
@@ -1684,9 +1713,12 @@ G.stats = Object.assign({ drive: 0, fly: 0, walk: 0, kills: 0, shards: 0, drops:
 const up = (k) => G.upg[k] | 0;
 function saveGame() { saveJSON('aeth_save', G); }
 const P = { pos: new THREE.Vector3(), vel: new THREE.Vector3(), yaw: 0, onGround: false, hp: 100, fuel: 4, shieldT: 0, shieldCd: 0, empCd: 0, chronoT: 0, chronoCd: 0, grapple: null, fireCd: 0, lastHurt: -99, mode: 'foot', veh: null, phase: 0, jumpHeld: 0, dead: false, liftCd: 0, gateCd: 0, aimT: 0, spaceT: 0 };
-const maxHp = () => 100 + up('armor') * 25;
-const maxFuel = () => 4 + up('fuel') * 2;
-const cdF = () => 1 - 0.15 * up('cool');
+// Ascension mastery levels (unlimited) — see js9
+const mst = (k) => (G.mast && G.mast[k]) | 0;
+const thrM = () => 1 + 0.4 * (1 - Math.pow(0.97, mst('thr')));
+const maxHp = () => Math.round((100 + up('armor') * 25) * (1 + 0.02 * mst('vit')));
+const maxFuel = () => (4 + up('fuel') * 2) * (1 + 0.03 * mst('tank'));
+const cdF = () => (1 - 0.15 * up('cool')) * (0.5 + 0.5 * Math.pow(0.985, mst('eff')));
 const camS = { yaw: 0, pitch: -0.12, dist: 6.5, mouseIdle: 9, shake: 0, fovKick: 0 };
 let PM, vehicles = [], drones = [], keys = {}, mouseDown = false, running = false, paused = false;
 const tmpV = new THREE.Vector3(), tmpV2 = new THREE.Vector3(), aimPoint = new THREE.Vector3(), aimDir = new THREE.Vector3();
@@ -1915,6 +1947,7 @@ function spawnDrone(x, y, z, o = {}) {
 function removeDrone(d) { scene.remove(d.g); d.g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); const i = drones.indexOf(d); if (i >= 0) drones.splice(i, 1); }
 function hitDrone(d, dmg, p) {
   if (d.hp <= 0) return;
+  dmg *= 1 + 0.02 * mst('fire');
   if (d.frozen > 0) dmg *= 2;
   d.hp -= dmg; emit(p, 14, COL.spark, 12, 0.4, 1.2, 8);
   AU.zap(320, 0.06, 0.06, 'square');
@@ -2206,7 +2239,7 @@ function curPos() { return P.mode === 'foot' ? P.pos : P.veh.pos; }
 const rank = () => Math.floor(G.done / 5);
 const rankName = () => ['ROOKIE', 'RUNNER', 'OPERATIVE', 'SPECIALIST', 'ACE', 'ELITE', 'VANGUARD', 'LEGEND', 'MYTHIC'][Math.min(8, Math.floor(rank() / 2))];
 const payMult = () => (1 + Math.min(rank(), 20) * 0.04) * (1 + Math.min(G.streak, 10) * 0.1) * (1 + 0.06 * up('negot'));
-function earn(n, src, cls = 'gold', msg) { n = Math.max(0, Math.round(n)); G.credits += n; G.stats.earned += n; if (msg !== false) toast(msg || `+${n.toLocaleString()} CR · ${src}`, cls); return n; }
+function earn(n, src, cls = 'gold', msg, boosted) { n = Math.max(0, Math.round(n * (boosted ? 1 : 1 + 0.02 * mst('fortune')))); G.credits += n; G.stats.earned += n; if (msg !== false) toast(msg || `+${n.toLocaleString()} CR · ${src}`, cls); gainXP(n / 5); return n; }
 
 // ================= CONTRACT ENGINE =================
 const CATS = {
@@ -2388,9 +2421,9 @@ function endMission() {
   if (contracts.length < 4) genContracts();
 }
 function completeMission() {
-  const m = mission; const r = Math.round(m.base * payMult());
+  const m = mission; const r = Math.round(m.base * payMult() * (1 + 0.03 * mst('contract')) * (1 + 0.02 * mst('fortune')));
   G.done++; G.streak++; G.bestStreak = Math.max(G.bestStreak, G.streak); G.cats[m.cat] = (G.cats[m.cat] || 0) + 1;
-  earn(r, '', 'gold', `CONTRACT COMPLETE · ${m.name} · +${r.toLocaleString()} CR`);
+  earn(r, '', 'gold', `CONTRACT COMPLETE · ${m.name} · +${r.toLocaleString()} CR`, true); gainXP(120 + 30 * Math.min(G.streak, 10));
   if (G.streak > 1) toast(`Streak x${G.streak} · next payout +${Math.min(G.streak, 10) * 10}%`, '');
   marketNudge(m.cat);
   AU.chime(880, 1320); setTimeout(() => AU.chime(1100, 1650), 220);
@@ -2626,7 +2659,7 @@ const PROPS = [
 ];
 let propT = 60;
 const propIncome = () => PROPS.reduce((s, p) => s + (G.props[p.id] ? p.inc : 0), 0);
-function updateProps(dt) { propT -= dt; if (propT > 0) return; propT = 60; const n = propIncome(); if (n > 0) { G.stats.passive += n; earn(n, '', 'gold', `Property income · +${n.toLocaleString()} CR`); saveGame(); } }
+function updateProps(dt) { propT -= dt; if (propT > 0) return; propT = 60; const n = Math.round(propIncome() * (1 + 0.04 * mst('land')) * (1 + 0.02 * mst('fortune'))); if (n > 0) { G.stats.passive += n; earn(n, '', 'gold', `Property income · +${n.toLocaleString()} CR`, true); saveGame(); } }
 function buyProp(id) { const p = PROPS.find(q => q.id === id); if (!p || G.props[id] || G.credits < p.cost) return; G.credits -= p.cost; G.props[id] = 1; AU.chime(700, 1050); toast(`Purchased ${p.name} · +${p.inc} CR/min`, 'gold'); saveGame(); renderShop(); }
 
 // ================= AETHERX STOCK EXCHANGE =================
@@ -3136,12 +3169,12 @@ function syncSettingsUI() {
   $('sFps').checked = !!S.fps; $('sFps').onchange = () => { S.fps = $('sFps').checked; saveSettings(); };
 }
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b)); $('tSet').classList.toggle('hidden', b.dataset.tab !== 'tSet'); $('tKeys').classList.toggle('hidden', b.dataset.tab !== 'tKeys'); });
-const PANELS = ['pause', 'shop', 'jobs', 'mapScreen', 'market', 'mp', 'codes', 'keys'];
+const PANELS = ['pause', 'shop', 'jobs', 'mapScreen', 'market', 'mp', 'codes', 'keys', 'ascend'];
 const anyPanel = () => PANELS.some(p => !$(p).classList.contains('hidden'));
 function openPanel(id) {
   for (const p of PANELS) $(p).classList.toggle('hidden', p !== id);
   paused = true; mouseDown = false; for (const k in keys) keys[k] = false;
-  if (id === 'shop') renderShop(); if (id === 'jobs') renderJobs(); if (id === 'market') renderMarket(); if (id === 'mapScreen') drawBigMap(); if (id === 'pause') syncSettingsUI();
+  if (id === 'shop') renderShop(); if (id === 'jobs') renderJobs(); if (id === 'market') renderMarket(); if (id === 'mapScreen') drawBigMap(); if (id === 'pause') syncSettingsUI(); if (id === 'ascend') renderAscend();
   if (document.pointerLockElement) document.exitPointerLock();
 }
 function closePanel(id) { $(id).classList.add('hidden'); if (!anyPanel()) { paused = false; if (running) lockPointer(); } }
@@ -3191,6 +3224,7 @@ addEventListener('keydown', (e) => {
   if (e.code === 'KeyJ') { togglePanel('jobs'); return; }
   if (e.code === 'KeyM') { togglePanel('mapScreen'); return; }
   if (e.code === 'KeyX') { togglePanel('market'); return; }
+  if (e.code === 'KeyN') { togglePanel('ascend'); return; }
   if (paused) return;
   keys[e.code] = true;
   if (e.repeat) return;
@@ -3280,7 +3314,7 @@ G.loadout = Array.isArray(G.loadout) && G.loadout.length === 4 ? G.loadout : [nu
 if (!Object.keys(G.dev).length) { G.dev.blink = 1; G.loadout[0] = 'blink'; G.devGift = true; }
 const dl = (id) => G.dev[id] | 0;
 const DV = { cd: {}, surge: 0, cloak: 0, cloakOn: false, lowgrav: 0, heal: 0, healRate: 0, sonar: 0, mines: [], jpads: [], domes: [], wells: [], turrets: [], grenades: [], strikes: [], arcs: [], anchor: null, portals: [], portalCd: 0, portalT: 0, padCd: 0 };
-const devSpd = () => DV.surge > 0 ? 1.75 : 1;
+const devSpd = () => (DV.surge > 0 ? 1.75 : 1) * thrM();
 const gravMul = () => DV.lowgrav > 0 ? 0.28 : 1;
 const cloaked = () => DV.cloak > 0;
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -3794,6 +3828,7 @@ function applySave(obj) {
   for (const k in G.stats) G.stats[k] = Math.max(0, num(isObj(g.stats) ? g.stats[k] : 0));
   G.shares = {}; if (isObj(g.shares)) for (const s of STOCKS) { const h = g.shares[s.s]; if (isObj(h) && num(h.n) > 0) G.shares[s.s] = { n: num(h.n) | 0, avg: Math.max(0, num(h.avg)) }; }
   if (Array.isArray(g.market)) for (const m of G.market) { const q = g.market.find(x => x && x.s === m.s); if (q && num(q.p) > 0) { m.p = num(q.p); m.h = [m.p]; } }
+  ascFromSave(g, false);
   saveGame();
   if (running) { P.hp = maxHp(); P.fuel = maxFuel(); renderHotbar(); for (const k in DV.cd) DV.cd[k] = 0; }
 }
@@ -3818,6 +3853,7 @@ function mergeSave(obj) {
   if (isObj(g.cats)) for (const c in CATS) if (g.cats[c]) G.cats[c] = (G.cats[c] || 0) + (num(g.cats[c]) | 0);
   if (isObj(g.stats)) for (const k in G.stats) { const v = Math.max(0, num(g.stats[k])); G.stats[k] = k === 'maxAlt' ? Math.max(G.stats[k], v) : G.stats[k] + v; }
   if (isObj(g.shares)) for (const st of STOCKS) { const h = g.shares[st.s]; if (isObj(h) && num(h.n) > 0) { const a = G.shares[st.s] || { n: 0, avg: 0 }; const n = a.n + (num(h.n) | 0); G.shares[st.s] = { n, avg: (a.avg * a.n + Math.max(0, num(h.avg)) * (num(h.n) | 0)) / n }; } }
+  ascFromSave(g, true);
   G.merged = [...new Set([...G.merged, codeSid(obj), ...(Array.isArray(g.merged) ? g.merged.filter(x => typeof x === 'string') : [])])].slice(-300);
   saveGame();
   if (running) { renderHotbar(); }
@@ -4250,6 +4286,7 @@ const KB = {
   KeyH: ['vehicle', 'Jet', 'Summon your personal hover jet (shop unlock).', 'f'],
   KeyJ: ['menu', 'Jobs', 'Contract board, milestones and career stats.', 'fcjm'],
   KeyK: ['menu', 'Keys', 'Show this keyboard.', 'fcjm'],
+  KeyN: ['menu', 'Ascend', 'Ascension: endless Aether levels, directives and unlimited mastery upgrades.', 'fcjm'],
   KeyL: ['device', 'Loadout', 'Switch to your next saved device loadout. Build, rename and equip loadouts in the Armory (B) → Loadouts.', 'fcj'],
   Enter: ['menu', 'Chat', 'Type a message to everyone in your multiplayer room.', 'fcjm'],
   ShiftLeft: ['move', { f: 'Sprint', c: 'Nitro', j: 'Boost' }, { f: 'Run faster; dash in the air.', c: 'Boost the car.', j: 'Afterburner for top speed.' }, 'fcj'],
@@ -4534,6 +4571,175 @@ addEventListener('keydown', (e) => {
 });
 renderKitTag();
 Object.assign(window.__AETH, { equipKit, cycleKit, newKit, cleanKits, KIT });
+
+// ================= ASCENSION — endless progression =================
+// Three systems that never run out:
+//  1. Aether Level: every credit you earn (and every contract) gives XP. Levels have no cap.
+//  2. Directives: 3 goals at a time. Each kind escalates forever (tier 1, 2, 3 … ∞).
+//  3. Mastery: 8 upgrades with unlimited levels, paid with Mastery Points (MP) + escalating credits.
+const xpNeed = (L) => Math.round(800 * Math.pow(L, 1.45) + 200);
+const ROMAN = (n) => { const v = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]; let s = ''; for (const [a, r] of v) while (n >= a) { s += r; n -= a; } return s; };
+const ASC_TITLES = ['Citizen', 'Pathfinder', 'Skyrunner', 'Vanguard', 'Paragon', 'Luminary', 'Aetherborn', 'Celestial', 'Eternal', 'Ascendant'];
+function ascTitle(L) { const t = Math.floor((L - 1) / 10); return t < 10 ? ASC_TITLES[t] : `Ascendant ${ROMAN(Math.floor((L - 91) / 10) + 1)}`; }
+const ASC_COL = ['#9fd8ff', '#5ee7ff', '#7dff8a', '#c6ff4d', '#ffd36b', '#ffa94d', '#ff7ab8', '#b48cff', '#e6f2ff', '#fff2a8'];
+const ascCol = (L) => ASC_COL[Math.min(9, Math.floor((L - 1) / 10))];
+
+const MAST = [
+  { id: 'fire', name: 'Overcharge', glyph: 'crit', col: '#ff5a76', unit: '+2% damage per level', fx: (n) => `+${2 * n}% damage` },
+  { id: 'vit', name: 'Vitality', glyph: 'armor', col: '#7dff8a', unit: '+2% max HP per level', fx: (n) => `+${2 * n}% max HP` },
+  { id: 'eff', name: 'Flux Efficiency', glyph: 'recall', col: '#b48cff', unit: 'Shorter device & ability cooldowns', fx: (n) => `−${Math.round((1 - (0.5 + 0.5 * Math.pow(0.985, n))) * 1000) / 10}% cooldowns` },
+  { id: 'thr', name: 'Thrusters', glyph: 'surge', col: '#5ee7ff', unit: 'Faster on foot, in cars and jets', fx: (n) => `+${Math.round(40 * (1 - Math.pow(0.97, n)) * 10) / 10}% speed` },
+  { id: 'tank', name: 'Jet Reserves', glyph: 'jumppad', col: '#9ad8ff', unit: '+3% jetpack fuel per level', fx: (n) => `+${3 * n}% jetpack fuel` },
+  { id: 'fortune', name: 'Fortune', glyph: 'bounty', col: '#ffd36b', unit: '+2% on ALL credits per level', fx: (n) => `+${2 * n}% all credits` },
+  { id: 'contract', name: 'Fixer', glyph: 'ring', col: '#c6ff4d', unit: '+3% contract pay per level', fx: (n) => `+${3 * n}% contract pay` },
+  { id: 'land', name: 'Landlord', glyph: 'prop', col: '#b48cff', unit: '+4% property income per level', fx: (n) => `+${4 * n}% property income` },
+];
+const mastCost = (id) => Math.round(2500 * Math.pow(1.13, mst(id)) / 50) * 50;
+
+// stat-delta directives; every kind has its own tier that climbs forever
+const DIRS = {
+  kills: { t: (n) => `Destroy ${n} rogue drones`, stat: () => G.stats.kills, need: (k) => 15 + 10 * k, ic: 'crit', col: '#ff5a76' },
+  done: { t: (n) => `Complete ${n} contracts`, stat: () => G.done, need: (k) => 3 + 2 * k, ic: 'ring', col: '#c6ff4d' },
+  stunt: { t: (n) => `Earn ${n.toLocaleString()} CR from stunts`, stat: () => G.stats.stunt, need: (k) => Math.round(2000 * Math.pow(1.45, k) / 100) * 100, ic: 'surge', col: '#ffa94d' },
+  fly: { t: (n) => `Fly ${n} km in the hover jet`, stat: () => G.stats.fly / 1000, need: (k) => 6 + 4 * k, ic: 'jet', col: '#5ee7ff' },
+  drive: { t: (n) => `Drive ${n} km`, stat: () => G.stats.drive / 1000, need: (k) => 5 + 3 * k, ic: 'turbo', col: '#9dff5a' },
+  walk: { t: (n) => `Travel ${n} km on foot`, stat: () => G.stats.walk / 1000, need: (k) => 2 + 1.5 * k, ic: 'boots', col: '#9fd8ff' },
+  shards: { t: (n) => `Collect ${n} gold data shards`, stat: () => G.stats.shards, need: (k) => 12 + 8 * k, ic: 'magnet', col: '#ffd36b' },
+  drops: { t: (n) => `Grab ${n} supply pods`, stat: () => G.stats.drops, need: (k) => 3 + 2 * k, ic: 'uplink', col: '#7dff8a' },
+  golden: { t: (n) => `Shoot down ${n} golden drones`, stat: () => G.stats.golden, need: (k) => 1 + k, ic: 'bounty', col: '#ffd36b' },
+  earned: { t: (n) => `Earn ${n.toLocaleString()} CR`, stat: () => G.stats.earned, need: (k) => Math.round(25000 * Math.pow(1.4, k) / 1000) * 1000, ic: 'prop', col: '#ffe9a0' },
+  scrap: { t: (n) => `Collect ${n.toLocaleString()} CR of drone salvage`, stat: () => G.stats.scrap, need: (k) => Math.round(1500 * Math.pow(1.4, k) / 100) * 100, ic: 'salvage', col: '#ff9d4d' },
+  trade: { t: (n) => `Make ${n.toLocaleString()} CR trading profit on AetherX`, stat: () => G.stats.trade, need: (k) => Math.round(2000 * Math.pow(1.5, k) / 100) * 100, ic: 'bounty', col: '#b48cff' },
+};
+const DIR_KEYS = Object.keys(DIRS);
+const dirReward = (k) => ({ cr: Math.round(3000 * Math.pow(1.3, k) / 50) * 50, xp: Math.round(600 * Math.pow(1.22, k)), mp: 1 + Math.floor(k / 4) });
+
+// ---- state ----
+function cleanAsc() {
+  G.lvl = Math.max(1, Math.floor(num(G.lvl)) || 1); G.xp = Math.max(0, num(G.xp)); G.mp = Math.max(0, Math.floor(num(G.mp)));
+  const m = isObj(G.mast) ? G.mast : {}; G.mast = {}; for (const x of MAST) if (m[x.id] > 0) G.mast[x.id] = Math.floor(num(m[x.id]));
+  const t = isObj(G.dtier) ? G.dtier : {}; G.dtier = {}; for (const k of DIR_KEYS) if (t[k] > 0) G.dtier[k] = Math.floor(num(t[k]));
+  G.dir = (Array.isArray(G.dir) ? G.dir : []).filter(d => d && DIRS[d.t]).slice(0, 3).map(d => ({ t: d.t, s0: num(d.s0) }));
+  const used = new Set(); G.dir = G.dir.filter(d => !used.has(d.t) && used.add(d.t));
+  while (G.dir.length < 3) G.dir.push(newDir());
+  G.dirsDone = Math.max(0, Math.floor(num(G.dirsDone)));
+}
+function newDir(exclude) {
+  const busy = new Set((G.dir || []).map(d => d.t)); if (exclude) busy.add(exclude);
+  const pool = DIR_KEYS.filter(k => !busy.has(k)); const t = pool[Math.floor(Math.random() * pool.length)] || DIR_KEYS[0];
+  return { t, s0: DIRS[t].stat() };
+}
+const totalXP = (L, x) => { let t = x; for (let i = 1; i < L; i++) t += xpNeed(i); return t; };
+function ascFromSave(g, merge) {
+  if (!merge) { G.lvl = g.lvl; G.xp = g.xp; G.mp = g.mp; G.mast = g.mast; G.dtier = g.dtier; G.dirsDone = g.dirsDone; G.dir = []; cleanAsc(); return; }
+  let t = totalXP(G.lvl, G.xp) + totalXP(Math.max(1, num(g.lvl) | 0 || 1), Math.max(0, num(g.xp)));
+  let L = 1; while (t >= xpNeed(L)) { t -= xpNeed(L); L++; }
+  G.lvl = L; G.xp = t; G.mp += Math.max(0, num(g.mp) | 0); G.dirsDone += Math.max(0, num(g.dirsDone) | 0);
+  if (isObj(g.mast)) for (const m of MAST) G.mast[m.id] = Math.max(mst(m.id), num(g.mast[m.id]) | 0);
+  if (isObj(g.dtier)) for (const k of DIR_KEYS) G.dtier[k] = Math.max(G.dtier[k] | 0, num(g.dtier[k]) | 0);
+  cleanAsc();
+}
+const dirTier = (t) => G.dtier[t] | 0;
+const dirProg = (d) => Math.max(0, DIRS[d.t].stat() - d.s0);
+const dirNeed = (d) => DIRS[d.t].need(dirTier(d.t));
+cleanAsc(); ascReady = true;
+
+// ---- XP / levels ----
+let ascHudT = 0;
+var ascReady;
+function gainXP(x) {
+  if (!ascReady || !(x > 0)) return;
+  G.xp += x; let ups = 0;
+  while (G.xp >= xpNeed(G.lvl)) { G.xp -= xpNeed(G.lvl); G.lvl++; ups++; levelUp(G.lvl); }
+  ascHudT = 0;
+}
+function levelUp(L) {
+  const mp = 1 + (L % 10 === 0 ? 2 : 0) + (L % 50 === 0 ? 5 : 0);
+  const cr = Math.round((1500 + L * 400) / 50) * 50;
+  G.mp += mp; G.credits += cr; G.stats.earned += cr;
+  const newTitle = (L - 1) % 10 === 0;
+  toast(`AETHER LEVEL ${L}${newTitle ? ` · NEW TITLE: ${ascTitle(L).toUpperCase()}` : ''} · +${cr.toLocaleString()} CR · +${mp} MP`, 'gold');
+  if (typeof AU !== 'undefined') { AU.chime(880, 1320); setTimeout(() => AU.chime(1320, 1760), 160); }
+  try { emit(chest(), 60, COL.gold, 14, 0.8, 1.6, 10); } catch (e) { }
+  saveGame();
+}
+
+// ---- directives ----
+let dirT = 0;
+function checkDirs(dt) {
+  dirT -= dt; if (dirT > 0) return; dirT = 0.5;
+  for (let i = 0; i < G.dir.length; i++) {
+    const d = G.dir[i]; if (dirProg(d) < dirNeed(d)) continue;
+    const k = dirTier(d.t), r = dirReward(k), name = DIRS[d.t].t(dirNeed(d));
+    G.dtier[d.t] = k + 1; G.mp += r.mp; G.credits += r.cr; G.stats.earned += r.cr; G.dirsDone = (G.dirsDone | 0) + 1;
+    toast(`DIRECTIVE COMPLETE · ${name} · +${r.cr.toLocaleString()} CR · +${r.mp} MP · tier ${k + 2} unlocked`, 'gold');
+    AU.chime(990, 1480); gainXP(r.xp);
+    G.dir[i] = newDir(d.t); saveGame();
+    if (!$('ascend').classList.contains('hidden')) renderAscend();
+  }
+}
+function rerollDir(i) {
+  const c = rerollCost(); if (G.credits < c) { toast(`Need ${c.toLocaleString()} CR to swap a directive`, 'red'); return; }
+  G.credits -= c; G.dir[i] = newDir(G.dir[i].t); saveGame(); renderAscend();
+}
+const rerollCost = () => Math.round((400 + G.lvl * 60) / 50) * 50;
+
+// ---- mastery ----
+function buyMast(id, times = 1) {
+  let n = 0;
+  while (n < times && G.mp >= 1 && G.credits >= mastCost(id)) { G.credits -= mastCost(id); G.mp -= 1; G.mast[id] = mst(id) + 1; n++; }
+  if (!n) { toast(G.mp < 1 ? 'No Mastery Points — level up or finish directives to earn MP' : `Need ${mastCost(id).toLocaleString()} CR`, 'red'); return; }
+  const m = MAST.find(x => x.id === id); AU.zap(1200, 0.08, 0.06, 'triangle');
+  toast(`${m.name} → level ${mst(id)} · ${m.fx(mst(id))}`, 'gold');
+  if (P.hp > 0 && id === 'vit') P.hp = Math.min(maxHp(), P.hp + 2);
+  saveGame(); renderAscend();
+}
+
+// ---- HUD ----
+const ascHud = document.createElement('div'); ascHud.id = 'ascHud'; $('topL').insertBefore(ascHud, $('clock'));
+function renderAscHud() {
+  const p = Math.min(1, G.xp / xpNeed(G.lvl)), c = ascCol(G.lvl);
+  ascHud.innerHTML = `<b style="color:${c}">LV ${G.lvl}</b><span>${ascTitle(G.lvl)}</span><i><u style="width:${(p * 100).toFixed(1)}%;background:${c}"></u></i>${G.mp ? `<em>${G.mp} MP · N</em>` : ''}`;
+}
+function updateAscend(dt) { checkDirs(dt); ascHudT -= dt; if (ascHudT <= 0) { ascHudT = 0.5; renderAscHud(); } }
+setInterval(() => { if (typeof running !== 'undefined' && running && !paused) updateAscend(0.5); else if (running) renderAscHud(); }, 500);
+
+// ---- panel ----
+function renderAscend() {
+  const el = $('ascBody'); if (!el) return;
+  const L = G.lvl, need = xpNeed(L), p = G.xp / need, c = ascCol(L);
+  const nextTitleAt = Math.floor((L - 1) / 10) * 10 + 11;
+  el.innerHTML = `
+  <section class="asc-top" style="--ac:${c}">
+    <div class="asc-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" style="stroke-dasharray:${(p * 326.7).toFixed(1)} 400"/></svg><div><small>AETHER LEVEL</small><b>${L}</b></div></div>
+    <div class="asc-who"><h2>${ascTitle(L)}</h2><div class="asc-xp"><i><u style="width:${(p * 100).toFixed(1)}%"></u></i><span>${Math.floor(G.xp).toLocaleString()} / ${need.toLocaleString()} XP</span></div>
+      <p>Next level: <b>+${(Math.round((1500 + (L + 1) * 400) / 50) * 50).toLocaleString()} CR</b> and <b>+${1 + ((L + 1) % 10 === 0 ? 2 : 0) + ((L + 1) % 50 === 0 ? 5 : 0)} MP</b> · next title <b>${ascTitle(nextTitleAt)}</b> at level ${nextTitleAt}. Levels never stop — every credit you earn gives XP.</p></div>
+    <div class="asc-pts"><div><b>${G.mp}</b><small>MASTERY POINTS</small></div><div><b>${G.credits.toLocaleString()}</b><small>CREDITS</small></div></div>
+  </section>
+  <section class="asc-cols">
+    <div class="asc-dirs"><h3>DIRECTIVES <small>Endless goals · each kind gets harder and pays more every tier</small></h3>
+      ${G.dir.map((d, i) => { const D = DIRS[d.t], k = dirTier(d.t), nd = dirNeed(d), pr = Math.min(nd, dirProg(d)), r = dirReward(k); const fmt = (v) => nd < 100 && nd % 1 ? v.toFixed(1) : Math.floor(v).toLocaleString();
+        return `<div class="adir" style="--ac:${D.col}"><div class="adic">${icon(D.ic, D.col, 34)}</div><div class="adm"><div class="adt"><b>${D.t(nd)}</b><em>TIER ${k + 1}</em></div>
+        <div class="adbar"><u style="width:${(pr / nd * 100).toFixed(1)}%"></u></div><div class="adf"><span>${fmt(pr)} / ${fmt(nd)}</span><span>Reward: <b>${r.cr.toLocaleString()} CR</b> · <b>${r.mp} MP</b> · ${r.xp.toLocaleString()} XP</span></div></div>
+        <button class="btn ghost adsw" data-dsw="${i}" title="Swap for a different directive">SWAP<small>${rerollCost().toLocaleString()} CR</small></button></div>`; }).join('')}
+      <div class="note">Directives complete automatically. Finished so far: <b>${(G.dirsDone | 0).toLocaleString()}</b>.</div>
+    </div>
+    <div class="asc-mast"><h3>MASTERY <small>Unlimited levels · 1 MP + credits each</small></h3>
+      <div class="amgrid">${MAST.map(m => { const n = mst(m.id), cc = mastCost(m.id), ok = G.mp >= 1 && G.credits >= cc;
+        return `<div class="amc" style="--ac:${m.col}"><div class="amh">${icon(m.glyph, m.col, 30)}<div><b>${m.name}</b><small>${m.unit}</small></div><em>LV ${n}</em></div>
+        <div class="amfx">${n ? m.fx(n) : 'Not started'} <span>→ ${m.fx(n + 1)}</span></div>
+        <div class="ambtn"><button class="btn" data-mb="${m.id}" ${ok ? '' : 'disabled'}>UPGRADE · ${cc.toLocaleString()} CR</button><button class="btn ghost" data-mb10="${m.id}" ${ok ? '' : 'disabled'} title="Buy up to 10 levels">×10</button></div></div>`; }).join('')}</div>
+    </div>
+  </section>`;
+  el.querySelectorAll('[data-dsw]').forEach(b => b.onclick = () => rerollDir(+b.dataset.dsw));
+  el.querySelectorAll('[data-mb]').forEach(b => b.onclick = () => buyMast(b.dataset.mb, 1));
+  el.querySelectorAll('[data-mb10]').forEach(b => b.onclick = () => buyMast(b.dataset.mb10, 10));
+}
+$('ascClose').onclick = () => closePanel('ascend');
+$('ascBtn2').onclick = () => openPanel('ascend');
+renderAscHud();
+if (!G.ascSeen) { G.ascSeen = 1; setTimeout(() => { if (running) toast('NEW: Ascension (N) — endless Aether levels, directives and unlimited mastery upgrades', 'gold'); }, 9000); }
+Object.assign(window.__AETH, { earn, updateAscend, get paused() { return paused; }, gainXP, buyMast, renderAscend, xpNeed, cleanAsc, MAST, DIRS });
 
 </script>
 </body>
