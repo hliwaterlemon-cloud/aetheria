@@ -1,0 +1,16 @@
+// Cloudflare Workers config for AETHERIA (free plan).
+// Cloudflare builds this automatically from GitHub: deploy command `npx wrangler deploy`.
+{
+  "name": "aetheria",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./cf-public",
+    "binding": "ASSETS"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "HUB", "class_name": "Hub" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hub"] }],
+  "observability": { "enabled": true }
+}

@@ -54,6 +54,8 @@ open('netlify_index.html', 'w', encoding='utf-8').write(net)
 pub = os.path.join(HERE, '..', 'public', 'index.html')
 if os.path.isdir(os.path.dirname(pub)) and os.path.exists(os.path.join(HERE, '..', 'server.js')):
     open(pub, 'w', encoding='utf-8').write(net); print('updated ../public/index.html')
+    cf = os.path.join(HERE, '..', 'cf-public', 'index.html')
+    if os.path.isdir(os.path.dirname(cf)): open(cf, 'w', encoding='utf-8').write(net); print('updated ../cf-public/index.html (Cloudflare)')
 print(f'built {stamp} · {len(art):,} bytes · {len(MODULES)} modules · checks passed')
 
 if '--test' in sys.argv:

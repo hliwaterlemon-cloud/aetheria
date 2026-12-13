@@ -65,3 +65,19 @@ The table (`aeth_kv`) is created automatically.
 The game's source lives in `src/` (26 modules plus `shell.html`). See `src/DEVELOPING.md` for what each
 module does and for how to build, test and deploy. `python3 src/build.py --test` rebuilds
 `public/index.html` and runs the automatic smoke tests.
+
+## Cloudflare (free, always on)
+
+The same repo also deploys to Cloudflare Workers on the free plan, with no sleeping:
+
+- `wrangler.jsonc`: the Worker config
+- `cloudflare/worker.js`: multiplayer relay, accounts, cloud saves, leaderboards and the public room list, in one Durable Object
+- `cf-public/`: the game files Cloudflare serves (`src/build.py` keeps them up to date)
+
+To set it up:
+
+1. Create a free Cloudflare account.
+2. Go to Workers & Pages → Create → Import a repository and pick this repo.
+3. Keep the deploy command as `npx wrangler deploy`.
+
+After that, every push redeploys automatically. On the free plan, Cloudflare's daily request limits reset at 00:00 UTC.
