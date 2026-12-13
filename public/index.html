@@ -5019,7 +5019,7 @@ const IM = {
   std: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.62, metalness: 0.05 }),
   shiny: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.18, metalness: 0.7 }),
   glow: new THREE.MeshBasicMaterial({ color: 0xffffff }),
-  glass: new THREE.MeshStandardMaterial({ color: 0x9fd8ff, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.18, depthWrite: false }),
+  glass: new THREE.MeshStandardMaterial({ color: 0xa8dcff, roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.32, depthWrite: false, emissive: 0x0a2a3a, emissiveIntensity: 0.35 }),
 };
 function skylineTex(night) {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d');
@@ -5075,7 +5075,7 @@ function buildFloor(door, floor) {
   const HDR = (a, k = 1) => new THREE.Color(a[0] * k, a[1] * k, a[2] * k);
   // add helpers — local coords (room centre at 0,0; front wall at z=-D/2, back wall at z=+D/2)
   const solid = (x, y, z, sx, sy, sz) => IN.cols.push([O.x + x - sx / 2, y, O.z + z - sz / 2, O.x + x + sx / 2, y + sy, O.z + z + sz / 2]);
-  const bx = (x, y, z, sx, sy, sz, c, opt = {}) => { (opt.list ? L[opt.list] : L.std).push({ x: O.x + x, y, z: O.z + z, sx, sy, sz, r: opt.r || 0, c: c instanceof THREE.Color ? c : C3(c) }); if (opt.solid) solid(x, y, z, opt.r ? sz : sx, sy, opt.r ? sx : sz); };
+  const bx = (x, y, z, sx, sy, sz, c, opt = {}) => { (opt.list ? L[opt.list] : L.std).push({ x: O.x + x, y, z: O.z + z, sx, sy, sz, r: opt.r || 0, c: c instanceof THREE.Color ? c : C3(c) }); if (opt.solid) { const q = Math.abs(Math.sin(opt.r || 0)) > 0.5; solid(x, y, z, q ? sz : sx, sy, q ? sx : sz); } };
   const gl = (x, y, z, sx, sy, sz, c, r = 0) => L.glow.push({ x: O.x + x, y, z: O.z + z, sx, sy, sz, r, c });
   const cy = (x, y, z, d, h, c, solidR) => { L.cyl.push({ x: O.x + x, y, z: O.z + z, sx: d, sy: h, sz: d, r: 0, c: c instanceof THREE.Color ? c : C3(c) }); if (solidR) solid(x, y, z, d * 0.8, h, d * 0.8); };
   const sp = (x, y, z, d, c, hgt) => L.sph.push({ x: O.x + x, y, z: O.z + z, sx: d, sy: hgt || d, sz: d, r: 0, c: c instanceof THREE.Color ? c : C3(c) });
@@ -5106,6 +5106,7 @@ function buildFloor(door, floor) {
       for (let u = a; u <= b + 0.01; u += 3) bx(x + ax * u, winLo, z + az * u, 0.14, winHi - winLo, 0.3, C3(0x6b7480), { r: rotY, list: 'shiny' });
       const m = (a + b) / 2, l = b - a;
       L.glass.push({ x: O.x + x + ax * m, y: winLo, z: O.z + z + az * m, sx: l, sy: winHi - winLo, sz: 0.05, r: rotY, c: C3(0xffffff) });
+      bx(x + ax * m, 1.0, z + az * m, l, 0.07, 0.12, C3(0x8a96a4), { r: rotY, list: 'shiny' }); // handrail: shows the glass is a wall
     }
     if (windows) {
       // skyline seen through the glass
@@ -5140,7 +5141,10 @@ function buildFloor(door, floor) {
   if (lobby) {
     // exit door in the front wall
     gl(-1.7, 0, -D / 2 + 0.05, 0.16, 3.4, 0.2, HDR(T.accent, 1)); gl(1.7, 0, -D / 2 + 0.05, 0.16, 3.4, 0.2, HDR(T.accent, 1)); gl(0, 3.4, -D / 2 + 0.05, 3.6, 0.16, 0.2, HDR(T.accent, 1));
-    solid(0, 0, -D / 2 - 0.6, 3.4, H, 0.6);
+    solid(0, 0, -D / 2 - 0.1, 3.4, H, 0.5);
+    // closed glass doors in the gap (press F to go out)
+    for (const sx of [-0.8, 0.8]) { L.glass.push({ x: O.x + sx, y: 0, z: O.z - D / 2 + 0.02, sx: 1.55, sy: 3.3, sz: 0.06, r: 0, c: C3(0xffffff) }); bx(sx * 0.15 + (sx > 0 ? 0.12 : -0.12), 0.9, -D / 2 + 0.1, 0.06, 0.9, 0.08, C3(0xc0c8d0), { list: 'shiny' }); }
+    bx(0, 3.3, -D / 2 + 0.05, 3.4, H - 3.3, 0.35, wallC);
     inter(0, -D / 2 + 1.2, `Exit to the street`, () => exitBuilding(false));
     bx(0, 0.005, -D / 2 + 3, 3, 0.02, 4, C3(0x2a2f38));
     // reception
@@ -5160,7 +5164,7 @@ function buildFloor(door, floor) {
     if (type === 'hotel') { for (let k = 0; k < 3; k++) sp(-2 + k * 2, H - 1.2, 0, 0.9, new THREE.Color(3, 2.6, 1.6)); bx(3, 0, D / 2 - 4, 1.6, 1.2, 0.9, C3(0xc9a24a), { list: 'shiny', solid: true }); }
     if (type === 'apartment') { for (let k = 0; k < 6; k++) bx(W / 2 - 0.5, 1 + Math.floor(k / 3) * 0.6, -2 + (k % 3) * 0.7, 0.2, 0.5, 0.6, C3(0x9aa4ae), { list: 'shiny' }); }
   } else {
-    furnishFloor(door, floor, { bx, gl, cy, sp, plant, chair, sofa, inter, solid, R, W, D, H, T, HDR, C3, O, grp });
+    try { furnishFloor(door, floor, { bx, gl, cy, sp, plant, chair, sofa, inter, solid, R, W, D, H, T, HDR, C3, O, grp }); } catch (e) { console.error('furnish', e); }
   }
 
   // ---- loot caches on upper floors ----
@@ -5189,10 +5193,11 @@ function buildFloor(door, floor) {
     }
   }
   // ---- your home ----
-  if (G.home && G.home.bid === bid && G.home.floor === floor) decorateHome({ bx, gl, cy, sp, inter, W, D, H, T, HDR, C3, O, grp });
+  if (G.home && G.home.bid === bid && G.home.floor === floor) try { decorateHome({ bx, gl, cy, sp, inter, W, D, H, T, HDR, C3, O, grp }); } catch (e) { console.error('home', e); }
 
   // instanced meshes for this floor
   const mk = (geo, mat, list, recv = true) => { if (!list.length) return; const m = new THREE.InstancedMesh(geo, mat, list.length); const o = new THREE.Object3D(); list.forEach((it, i) => { o.position.set(it.x, it.y, it.z); o.rotation.set(0, it.r || 0, 0); o.scale.set(it.sx, it.sy, it.sz); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, it.c); }); m.instanceColor.needsUpdate = true; m.receiveShadow = recv; m.castShadow = false; m.computeBoundingSphere(); grp.add(m); };
+  IN.vis = [...L.std, ...L.shiny, ...L.glow, ...L.cyl, ...L.sph, ...L.glass];
   mk(IG.box, IM.std, L.std); mk(IG.box, IM.shiny, L.shiny); mk(IG.box, IM.glow, L.glow, false); mk(IG.cyl, IM.std, L.cyl); mk(IG.sph, IM.std, L.sph.filter(q => q.c.r <= 1 && q.c.g <= 1 && q.c.b <= 1)); mk(IG.sph, IM.glow, L.sph.filter(q => q.c.r > 1 || q.c.g > 1 || q.c.b > 1), false); mk(IG.box, IM.glass, L.glass, false);
   // lights
   const hemiI = new THREE.HemisphereLight(0xfff4e6, 0x404650, 1.15); hemiI.position.set(O.x, H, O.z); grp.add(hemiI);
@@ -5217,7 +5222,9 @@ function furnishFloor(door, floor, K) {
     }
     // meeting room
     const mx = W / 2 - 5;
-    K.grp.add(Object.assign(new THREE.Mesh(IG.box, IM.glass), { position: new THREE.Vector3(K.O.x + mx - 3.4, 0, K.O.z), scale: new THREE.Vector3(0.08, H - 0.1, 8) }));
+    { const gw = new THREE.Mesh(IG.box, IM.glass); gw.position.set(K.O.x + mx - 3.4, 0, K.O.z); gw.scale.set(0.08, H - 0.1, 8); K.grp.add(gw); }
+    for (const zz of [-4, 0, 4]) bx(mx - 3.4, 0, zz, 0.14, H - 0.1, 0.14, C3(0x6b7480), { list: 'shiny' });
+    bx(mx - 3.4, H - 0.35, 0, 0.16, 0.25, 8.1, C3(0x6b7480), { list: 'shiny' }); bx(mx - 3.4, 0.9, 0, 0.1, 0.06, 8, C3(0x9fd8ff), { list: 'shiny' });
     solid(mx - 3.4, 0, 0, 0.2, H, 8);
     bx(mx, 0, 0, 1.6, 0.75, 4.5, C3(0x2a2420), { solid: true }); for (let k = 0; k < 3; k++) { chair(mx - 1.2, -1.5 + k * 1.5, Math.PI / 2); chair(mx + 1.2, -1.5 + k * 1.5, -Math.PI / 2); }
     gl(W / 2 - 0.35, 1.2, 0, 0.05, 1.6, 3.2, new THREE.Color(0.4, 1.2, 2.6));
