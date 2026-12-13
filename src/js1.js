@@ -9,6 +9,24 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
+// ================= INPUT LAYER (runs before every other key handler) =================
+// 1) key remapping: physical key -> the key the game expects   2) keyGate: features still locked for new players
+const KEYMAP = { phys: {} };
+let keyGate = null;
+let keyRebinding = () => false;
+function inputLayer(e) {
+  if (e.__aeth || keyRebinding()) return;
+  const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+  const L = KEYMAP.phys[e.code];
+  if (L && L !== e.code) {
+    e.stopImmediatePropagation(); e.preventDefault();
+    const ev = new KeyboardEvent(e.type, { code: L, key: e.key, bubbles: true, cancelable: true, repeat: e.repeat, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, altKey: e.altKey, metaKey: e.metaKey });
+    ev.__aeth = true; (t || window).dispatchEvent(ev); return;
+  }
+}
+addEventListener('keydown', inputLayer, true); addEventListener('keyup', inputLayer, true);
+addEventListener('keydown', (e) => { if (keyGate && !(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) && keyGate(e)) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+
 // ================= UTILITIES =================
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

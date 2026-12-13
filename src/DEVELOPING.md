@@ -1,6 +1,6 @@
 # AETHERIA source
 
-The game ships as one HTML page, but it is written as 26 JavaScript modules that `build.py`
+The game ships as one HTML page, but it is written as 27 JavaScript modules that `build.py`
 joins into the `/*__GAME__*/` slot of `shell.html` (in this order; later modules extend earlier ones).
 
 | Module | What it does |
@@ -31,6 +31,7 @@ joins into the `/*__GAME__*/` slot of `shell.html` (in this order; later modules
 | js24 | Sound and music |
 | js25 | Story campaign, smarter bots, build edits, pet abilities |
 | js26 | Event bus (`GAME.on`), build stamp, "Report a problem" |
+| js27 | Pilot Journey (step-by-step unlocks), chat filter and muting, accessibility (interface size, colour assist, calm camera) and key remapping |
 
 ## Build, test, deploy
 
