@@ -1,2 +1,7 @@
 node_modules
 data/
+src/aetheria.html
+src/test.html
+src/netlify_index.html
+src/test/
+src/__pycache__/

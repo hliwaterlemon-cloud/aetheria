@@ -59,3 +59,9 @@ The table (`aeth_kv`) is created automatically.
 - Redeploying (new commits) keeps your progress, because the address stays the same.
 - `/health` returns JSON status, `/status` shows a small server page, `/ws` is the multiplayer socket.
 - Optional: environment variable `ALLOWED_ORIGINS=https://your-game.onrender.com` restricts who can use the socket.
+
+## Source code
+
+The game's source lives in `src/` (26 modules plus `shell.html`). See `src/DEVELOPING.md` for what each
+module does and for how to build, test and deploy. `python3 src/build.py --test` rebuilds
+`public/index.html` and runs the automatic smoke tests.
