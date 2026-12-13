@@ -29,6 +29,29 @@ Use **aetheria-netlify-moving-page.zip** (separate download):
 
 Manual fallback: **SAVE CODES** on either site — REPLACE for the first device, MERGE for each other device.
 
+## 3. Accounts, cloud saves, leaderboards and public rooms
+
+The server also runs:
+
+- `/api/register`, `/api/login`: player accounts (passwords are salted and hashed with scrypt)
+- `/api/save`: cloud saves (the game uploads every 3 minutes while you're signed in)
+- `/api/leaderboard?board=earned|level|kills|arena|stunt|season`: global top 25
+- `/api/rooms`: public multiplayer rooms (used by **Quick Play**)
+
+**Where accounts are stored:**
+
+- If the `DATABASE_URL` environment variable is set to a Postgres database, accounts and saves go there and survive restarts and redeploys.
+- If it isn't set, they go in `data/store.json`. Render's free plan has a temporary disk, so that file is wiped every time the service restarts, sleeps or redeploys.
+
+To keep accounts for good:
+
+1. Create a Postgres database (Render → New → Postgres).
+2. Copy its **Internal Database URL**.
+3. Add it to this web service as the environment variable `DATABASE_URL`.
+4. Redeploy.
+
+The table (`aeth_kv`) is created automatically.
+
 ## Good to know
 
 - Free plan: Render sleeps after ~15 minutes with no visitors; the next visit takes ~1 minute to wake up.
