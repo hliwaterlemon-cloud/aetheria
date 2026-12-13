@@ -7220,7 +7220,7 @@ tpad.innerHTML = `<div id="tStick"><i></i></div>
   <button data-k="ShiftLeft" class="tb">BOOST</button><button data-k="KeyF" class="tb">ENTER</button><button data-k="KeyC" class="tb">DOWN</button>
   <button data-k="Digit1" class="tb s">1</button><button data-k="Digit2" class="tb s">2</button><button data-k="Digit3" class="tb s">3</button><button data-k="Digit4" class="tb s">4</button>
 </div>
-<div id="tTop"><button data-k="Escape" class="tb s">❚❚</button><button data-k="KeyM" class="tb s">MAP</button><button data-k="KeyJ" class="tb s">JOBS</button><button data-k="KeyB" class="tb s">SHOP</button><button data-k="KeyO" class="tb s">HUB</button><button data-k="KeyV" class="tb s">CAR</button><button data-k="KeyQ" class="tb s">SHIELD</button></div>`;
+<div id="tTop"><button data-k="Escape" class="tb s">❚❚</button><button data-k="KeyM" class="tb s">MAP</button><button data-k="KeyJ" class="tb s">JOBS</button><button data-k="KeyB" class="tb s">SHOP</button><button data-k="KeyO" class="tb s">HUB</button><button data-k="KeyV" class="tb s">CAR</button><button data-k="KeyQ" class="tb s">SHIELD</button><button data-k="KeyC" class="tb s">BUILD</button><button data-k="KeyR" class="tb s">TURN</button></div>`;
 document.body.appendChild(tpad);
 const keyEv = (type, code) => dispatchEvent(new KeyboardEvent(type, { code, key: code, bubbles: true }));
 function setTouch(on) {
@@ -7682,7 +7682,7 @@ function makeChest(x, z) {
 function lootRoll(bonus = 0) { const r = Math.random() * 100 - bonus; return r < 6 ? 4 : r < 20 ? 3 : r < 42 ? 2 : r < 72 ? 1 : 0; }
 function giveLoot(tier, from) {
   const bits = [];
-  if (tier > RY.tier) { RY.tier = tier; bits.push(`<b style="color:${TIERS[tier].col}">${TIERS[tier].n} blaster</b>`); }
+  if (tier > RY.tier) { RY.tier = tier; bits.push(`${TIERS[tier].n} blaster`); }
   const heal = Math.min(maxHp() - P.hp, 35); if (heal > 1) { P.hp += heal; bits.push(`+${Math.round(heal)} health`); }
   const ar = Math.min(50 - RY.armor, 25); if (ar > 0) { RY.armor += ar; bits.push(`+${ar} armor`); }
   const mats = 30 + Math.floor(Math.random() * 30); RY.mats += mats; bits.push(`+${mats} build materials`);
@@ -7938,6 +7938,7 @@ function pieceMesh(pc, ghost) {
   scene.add(g); return g;
 }
 const ghostMat = new THREE.MeshBasicMaterial({ color: 0x5eff9a, transparent: true, opacity: 0.35, depthWrite: false });
+const arrowMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 2.6, 0.6) });
 function placePiece(pc, owner, royale) {
   const boxes = pieceBoxes(pc), cols = boxes.map(b => { addRuntimeCol(b[0], b[1], b[2], b[3], b[4], b[5]); return COLS.length - 1; });
   const rec = { pc, owner, royale: !!royale, cols, g: pieceMesh(pc), hp: 150 };
@@ -7953,13 +7954,14 @@ function ghostSpotBM() {
   const chest = P.pos.clone().setY(P.pos.y + 1.4); const dir = tmpV2.subVectors(aimPoint, chest); let d = dir.length();
   const pt = chest.clone().addScaledVector(dir.normalize(), Math.min(d, 9));
   const p = PIECES[BM.sel].id, g = p === 'block' ? 2 : p === 'light' ? 1 : 4;
+  const face = ((Math.round(camS.yaw / (Math.PI / 2)) % 4) + 4) % 4, rot = (face + BM.rot) % 4;
   let x = Math.floor(pt.x / g) * g + g / 2, z = Math.floor(pt.z / g) * g + g / 2;
   if (p === 'wall' || p === 'glass') { // walls sit on grid lines facing you
-    const q = BM.rot % 2 === 1;
+    const q = rot % 2 === 1;
     if (q) { x = Math.round(pt.x / 4) * 4; z = Math.floor(pt.z / 4) * 4 + 2; } else { z = Math.round(pt.z / 4) * 4; x = Math.floor(pt.x / 4) * 4 + 2; }
   }
   const y = Math.max(0, Math.round(surfaceBelow(x, pt.y + 1.2, z) * 2) / 2);
-  return { p, x, y, z, r: BM.rot, m: BM.mat };
+  return { p, x, y, z, r: rot, m: BM.mat };
 }
 function canPlace(pc) {
   if (Math.abs(pc.x) > LAND - 5 || Math.abs(pc.z) > LAND - 5 || pc.y > 900) return false;
@@ -7972,7 +7974,16 @@ function canPlace(pc) {
 function updateGhost() {
   if (!BM.on) { if (BM.ghost) { scene.remove(BM.ghost); BM.ghost = null; } return; }
   const pc = ghostSpotBM(), k = keyOf(pc) + ':' + BM.sel;
-  if (BM.ghostKey !== k) { if (BM.ghost) scene.remove(BM.ghost); BM.ghost = pieceMesh(pc, true); BM.ghostKey = k; }
+  if (BM.ghostKey !== k) {
+    if (BM.ghost) scene.remove(BM.ghost); BM.ghost = pieceMesh(pc, true); BM.ghostKey = k;
+    if (pc.p === 'ramp' || pc.p === 'wall' || pc.p === 'glass') {
+      const ar = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.1, 4), arrowMat); ar.rotation.x = Math.PI / 2;
+      const hold = new THREE.Group(); hold.add(ar); hold.position.set(pc.x, pc.y + (pc.p === 'ramp' ? 2.6 : 4.6), pc.z); hold.rotation.y = [0, Math.PI / 2, Math.PI, -Math.PI / 2][pc.r % 4];
+      if (pc.p !== 'ramp') { hold.rotation.y += 0; }
+      BM.ghost.add(hold);
+    }
+    renderBuildHud();
+  }
   BM.gspot = pc; BM.gok = canPlace(pc);
   ghostMat.color.set(BM.gok ? 0x5eff9a : 0xff5a76);
 }
@@ -8028,7 +8039,7 @@ function renderBuildHud() {
   if (!BM.on) { bmHud.classList.add('hidden'); return; }
   bmHud.innerHTML = `<div class="bm-t">BUILD MODE <small>${RY.on ? `${RY.mats} materials · 10 per piece` : `${G.credits.toLocaleString()} CR · ${myBuilds().length}/${BMAX} pieces`}</small></div>
   <div class="bm-row">${PIECES.map((p, i) => `<div class="bm-p ${i === BM.sel ? 'on' : ''}"><kbd>${i + 1}</kbd><b>${p.n}</b><small>${RY.on ? 10 : p.cost}${RY.on ? '' : ' CR'}</small></div>`).join('')}</div>
-  <div class="bm-k">Click place · Right-click remove · R rotate · [ ] material: <b style="color:#${BMATS[BM.mat].c.toString(16).padStart(6, '0')}">${BMATS[BM.mat].n}</b> · C or Esc exit</div>`;
+  <div class="bm-k">${['wall', 'glass', 'ramp'].includes(PIECES[BM.sel].id) ? `Faces where you look · <b>R</b> turns it (now ${['straight', 'right', 'back', 'left'][BM.rot]}) · ` : 'No turning needed for this piece · '}Click place · Right-click remove · [ ] material: <b style="color:#${BMATS[BM.mat].c.toString(16).padStart(6, '0')}">${BMATS[BM.mat].n}</b> · C or Esc exit</div>`;
   bmHud.classList.remove('hidden');
 }
 function setBuild(on) {
@@ -8043,7 +8054,7 @@ addEventListener('keydown', (e) => {
   if (!BM.on) return;
   const stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
   const i = PIECES.findIndex(p => p.key === e.code); if (i >= 0) { stop(); BM.sel = i; BM.ghostKey = null; renderBuildHud(); return; }
-  if (e.code === 'KeyR') { stop(); BM.rot = (BM.rot + 1) % 4; BM.ghostKey = null; return; }
+  if (e.code === 'KeyR') { stop(); BM.rot = (BM.rot + 1) % 4; BM.ghostKey = null; renderBuildHud(); AU.zap(900, 0.04, 0.04, 'triangle'); return; }
   if (e.code === 'BracketRight' || e.code === 'BracketLeft') { stop(); BM.mat = (BM.mat + (e.code === 'BracketRight' ? 1 : BMATS.length - 1)) % BMATS.length; renderBuildHud(); return; }
   if (e.code === 'Escape') { stop(); setBuild(false); }
 }, true);
