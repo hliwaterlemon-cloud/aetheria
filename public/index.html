@@ -310,6 +310,16 @@ h2{font-family:Orbitron;font-size:18px;letter-spacing:.15em;color:var(--c);margi
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 22px;font-size:15px}
 .keys b{display:inline-block;min-width:64px;color:var(--c);font-family:Orbitron;font-size:12px}
 .note{font-size:14px;opacity:.7;margin-top:8px}
+.bottag{color:#ffb36b}.ntag b.ar i{background:#5ec8ff}
+#ryHud{position:absolute;left:50%;top:14px;transform:translateX(-50%);min-width:420px;padding:10px 18px;border-radius:14px;background:rgba(12,6,24,.8);border:1px solid rgba(200,90,255,.6);text-align:center;pointer-events:none;backdrop-filter:blur(6px)}#ryHud .ry-t{font:900 16px Orbitron;letter-spacing:.16em;color:#d88cff}#ryHud .ry-row{display:flex;justify-content:center;gap:18px;font:600 14px Rajdhani;letter-spacing:.06em;margin-top:3px}#ryHud .ry-row b{font:800 16px Orbitron}#ryHud .ry-row.s{opacity:.85;font-size:13px}#ryHud .warn{color:#ff5a76;font-weight:800;animation:blink .6s infinite alternate}@keyframes blink{to{opacity:.4}}
+#ryResult{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;padding:24px 40px;border-radius:20px;background:rgba(6,10,20,.7);backdrop-filter:blur(8px)}#ryResult .ry-big{font:900 56px Orbitron;letter-spacing:.06em;text-shadow:0 0 30px currentColor}#ryResult .ry-sub{font:600 18px Rajdhani;opacity:.9;margin-top:6px}
+.ry-card{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px 18px;margin-bottom:14px;border-radius:14px;border:1px solid rgba(200,90,255,.6);background:linear-gradient(120deg,rgba(160,60,255,.18),rgba(94,231,255,.06))}.ry-card>div:first-child{flex:1;min-width:260px}.ry-card b{display:block;font:900 22px Orbitron;color:#d88cff;letter-spacing:.08em}.ry-card span{opacity:.85}.ry-btns{display:flex;gap:8px;flex-wrap:wrap}.ar-bots{margin-left:8px;padding:6px 10px;font-size:11px}
+#bmHud{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);padding:10px 14px;border-radius:14px;background:rgba(6,16,26,.82);border:1px solid rgba(94,255,154,.5);text-align:center;pointer-events:none}#bmHud .bm-t{font:900 14px Orbitron;letter-spacing:.12em;color:#5eff9a}#bmHud .bm-t small{font:600 13px Rajdhani;color:var(--w);opacity:.75;margin-left:8px;letter-spacing:.02em}#bmHud .bm-row{display:flex;gap:6px;margin:8px 0 6px;justify-content:center}.bm-p{padding:6px 10px;border-radius:9px;border:1px solid var(--line);min-width:62px}.bm-p kbd{font:700 11px Orbitron;opacity:.7}.bm-p b{display:block;font:700 14px Rajdhani}.bm-p small{opacity:.65;font-size:11px}.bm-p.on{border-color:#5eff9a;background:rgba(94,255,154,.15)}#bmHud .bm-k{font:600 13px Rajdhani;opacity:.8}
+.pet-eggs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.pet-egg{padding:14px;border-radius:14px;border:1px solid var(--ec);background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--ec) 25%,transparent),transparent 70%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.egg-shape{width:52px;height:66px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#fff,var(--ec) 55%,#222 140%);box-shadow:0 0 22px var(--ec)}.pet-egg b{font:800 17px Orbitron}.pet-egg span{color:var(--g);font-weight:700}.pet-egg small{font-size:11px;line-height:1.5}.pet-egg small i{font-style:normal;white-space:nowrap}
+.pet-reveal{margin:14px 0;padding:14px;border-radius:14px;text-align:center;border:2px solid var(--rc);background:color-mix(in srgb,var(--rc) 15%,transparent);animation:pop .5s ease-out}.pet-reveal small{display:block;font:700 11px Orbitron;letter-spacing:.2em;opacity:.7}.pet-reveal b{display:block;font:900 30px Orbitron;color:var(--rc)}@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.pet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.pet-card{padding:10px 12px;border-radius:11px;border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);background:rgba(255,255,255,.03)}.pet-card b{display:block;font-size:16px}.pet-card span{color:var(--rc);font-weight:700;font-size:13px}.pet-card small{display:block;opacity:.7;margin:2px 0 6px}.pet-card .btn{padding:5px 9px;font-size:11px;margin-right:4px}.pet-card.on{background:color-mix(in srgb,var(--rc) 14%,transparent);border-color:var(--rc)}
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.shop-card{padding:14px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--sc) 30%,transparent),rgba(255,255,255,.02));display:flex;flex-direction:column;gap:4px}.shop-sw{height:70px;border-radius:10px;background:radial-gradient(circle at 40% 35%,#fff8,var(--sc) 60%);box-shadow:0 0 20px color-mix(in srgb,var(--sc) 50%,transparent)}.shop-card b{font:800 17px Orbitron;margin-top:6px}.shop-card span{opacity:.7}.shop-card.own{opacity:.6}
+@media (max-width:800px){.pet-eggs,.shop-grid{grid-template-columns:1fr}}
 #pubRooms h2{display:flex;align-items:center;gap:10px}#pubRooms h2 .btn{padding:6px 14px;font-size:12px}#prList{display:flex;flex-direction:column;gap:6px;max-height:200px;overflow:auto}.pr-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.05);opacity:1}.pr-row b{font-size:16px;color:var(--w)}.pr-row span{flex:1;opacity:.7}.pr-row .btn{padding:6px 12px;font-size:12px}
 .lb{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:420px;overflow:auto}.lb li{display:flex;gap:10px;align-items:center;padding:7px 12px;border-radius:9px;background:rgba(255,255,255,.04)}.lb li em{font:800 13px Orbitron;font-style:normal;width:28px;opacity:.7}.lb li:nth-child(1) em{color:#ffd36b;opacity:1}.lb li:nth-child(2) em{color:#d8e2ee;opacity:1}.lb li:nth-child(3) em{color:#e0a070;opacity:1}.lb li b{flex:1}.lb li span{font:700 15px Rajdhani;color:var(--g)}.lb li.me{border:1px solid var(--c);background:rgba(94,231,255,.1)}
 #fxLayer{position:absolute;inset:0;pointer-events:none;overflow:hidden}.dmgn{position:absolute;left:0;top:0;font:900 20px Orbitron;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.8),0 0 10px rgba(94,231,255,.6);will-change:transform;margin:-12px 0 0 -14px}.dmgn.crit{font-size:28px;color:#ffd36b;text-shadow:0 2px 6px rgba(0,0,0,.8),0 0 14px rgba(255,180,60,.9)}
@@ -4455,7 +4465,7 @@ function mpTick(dt) {
     MP.sendT = 1 / 15;
     const v = P.veh, p = curPos(), r = (x) => Math.round(x * 100) / 100;
     send({ t: 's', id: myId(), n: MP.name, c: MP.col, m: P.mode[0], p: [r(p.x), r(p.y), r(p.z)], y: r(P.mode === 'foot' ? P.yaw : v.yaw), pi: v ? r(v.pitch || 0) : 0, r: v ? r(v.roll || 0) : 0,
-      g: P.onGround ? 1 : 0, th: PM.flames[0].visible ? 1 : 0, sp: r(P.mode === 'foot' ? Math.hypot(P.vel.x, P.vel.z) : v.vel.length()), hp: Math.round(P.hp), sh: P.shieldT > 0 ? 1 : 0, d: P.dead ? 1 : 0, a: (mouseDown || P.aimT > 0) ? 1 : 0, k: MP.kills, ar: AR.cur ? AR.cur.id : 0, lk: lookCode(), em: EMO.cur ? EMO.cur.id : 0, cr: G.crew ? G.crew.name.slice(0, 20) : '', cc: G.crew ? G.crew.col : '' });
+      g: P.onGround ? 1 : 0, th: PM.flames[0].visible ? 1 : 0, sp: r(P.mode === 'foot' ? Math.hypot(P.vel.x, P.vel.z) : v.vel.length()), hp: Math.round(P.hp), sh: P.shieldT > 0 ? 1 : 0, d: P.dead ? 1 : 0, a: (mouseDown || P.aimT > 0) ? 1 : 0, k: MP.kills, ar: AR.cur ? AR.cur.id : 0, lk: lookCode(), em: EMO.cur ? EMO.cur.id : 0, ry: RY.on && RY.alive ? RY.id : 0, pt: petCode(), cr: G.crew ? G.crew.name.slice(0, 20) : '', cc: G.crew ? G.crew.col : '' });
   }
   if (MP.role === 'host') { MP.worldT -= dt; if (MP.worldT <= 0) { MP.worldT = 3; send({ t: 'world', hour: W.hour, weather: W.target, pvp: MP.pvp, ars: AR.scores }); } }
 }
@@ -5829,6 +5839,15 @@ const GUIDE = [
     <li><b>Achievements</b>: ${''}24 goals, each worth 1,000 CR and 1 MP.</li>
     <li><b>Creator</b>: decorate your home with furniture (go home, then START DECORATING: ${kc('[')} ${kc(']')} pick, ${kc('R')} rotate, ${kc('Enter')} place, ${kc('Backspace')} remove). Build race courses anywhere: drop checkpoints with ${kc('Enter')}, save, then share the course code so friends can beat your time.</li>
     <li><b>Account &amp; leaderboards</b>: on your Render site, make an account to back up your progress to the cloud, play the same save on any computer, and climb the global leaderboards.</li></ul>` },
+  { id: 'modes', t: 'Sky Royale, building & pets', ic: 'crit', h: () => `
+    <h3>Sky Royale (${kc('Y')} → SKY ROYALE)</h3><ul><li>Battle royale against 24 AI pilots, or START ROOM MATCH to fight everyone in your multiplayer room (they press ${kc('Y')} within 20 seconds to join).</li>
+    <li>You drop from the sky. Gold chests (gold squares on the map) upgrade your blaster from Common to Uncommon, Rare, Epic and Legendary, and give health, armor and build materials. Defeated pilots drop their loot.</li>
+    <li>The purple storm shrinks toward the dashed white circle. Being outside it hurts more and more. Devices and vehicles are off. Last pilot standing wins 3,000 CR. ${kc('Y')} leaves the match.</li></ul>
+    <h3>Arena bots</h3><ul><li>In the ${kc('Y')} menu, press VS 5 BOTS on any arena to fight AI pilots — first to 10 knockouts.</li></ul>
+    <h3>Build mode (${kc('C')} on foot)</h3><ul><li>${kc('1')}–${kc('6')} pick Wall, Floor, Ramp, Block, Glass or Light. Click to place, right-click to remove (full refund), ${kc('R')} rotates, ${kc('[')} ${kc(']')} change the material (concrete, wood, brick, steel, gold, neon…).</li>
+    <li>Pieces snap to a grid, are solid, and are saved for each city size. Friends in your multiplayer room see your builds.</li><li>In Sky Royale, building costs 10 materials per piece and enemies can shoot your cover down.</li></ul>
+    <h3>Pets & the Item Shop (${kc('O')})</h3><ul><li>Hatch eggs in the Pets tab: Common to Mythic. Equip up to 3 — they follow you and boost credits or XP (up to +60% each).</li>
+    <li>The Item Shop has 6 shop-only cosmetics that change every day.</li></ul>` },
   { id: 'build', t: 'Buildings & your home', ic: 'prop', h: () => `
     <ul><li>Every window shows a room behind it. Buildings with a <b>glowing door</b> can be entered with ${kc('F')}.</li>
     <li>Six building types: offices, residences, hotels, malls, cafés and labs — each furnished differently.</li>
@@ -6622,10 +6641,10 @@ const EMOTES = [
   { id: 5, key: 'Digit9', name: 'Salute', req: { season: 6 } }, { id: 6, key: 'Digit0', name: 'Flex', req: { arena: 1 } },
 ];
 const cosm = (slot, id) => COSM.find(c => c.slot === slot && c.id === id) || COSM.find(c => c.slot === slot);
-function reqText(r) { if (r.lvl) return `Aether level ${r.lvl}`; if (r.cr) return `${r.cr.toLocaleString()} CR`; if (r.arena) return `Win ${r.arena} arena round${r.arena > 1 ? 's' : ''}`; if (r.season) return `Season pass tier ${r.season}`; if (r.ach) return `Achievement: ${(ACH.find(a => a.id === r.ach) || { n: r.ach }).n}`; if (r.crew) return 'Join or found a crew'; return 'Free'; }
+function reqText(r) { if (r.shop) return 'Item Shop'; if (r.lvl) return `Aether level ${r.lvl}`; if (r.cr) return `${r.cr.toLocaleString()} CR`; if (r.arena) return `Win ${r.arena} arena round${r.arena > 1 ? 's' : ''}`; if (r.season) return `Season pass tier ${r.season}`; if (r.ach) return `Achievement: ${(ACH.find(a => a.id === r.ach) || { n: r.ach }).n}`; if (r.crew) return 'Join or found a crew'; return 'Free'; }
 function unlocked(slot, id, r) {
   if (G.owned.includes(`${slot}:${id}`)) return true;
-  if (r.cr) return false;
+  if (r.cr || r.shop) return false;
   if (r.lvl) return (G.lvl || 1) >= r.lvl; if (r.arena) return G.arenaWins >= r.arena; if (r.season) return G.season.tier >= r.season || G.owned.includes(`${slot}:${id}`);
   if (r.ach) return !!G.ach[r.ach]; if (r.crew) return !!G.crew; return true;
 }
@@ -6882,7 +6901,7 @@ function renderHub() {
   el.innerHTML = h;
   el.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => {
     const sl = b.dataset.cs, id = b.dataset.ci, c = cosm(sl, id);
-    if (!unlocked(sl, id, c.req)) { if (c.req.cr) { if (G.credits < c.req.cr) { toast(`Need ${c.req.cr.toLocaleString()} CR`, 'red'); return; } G.credits -= c.req.cr; G.owned.push(`${sl}:${id}`); toast(`Bought ${c.name}`, 'gold'); } else { toast(reqText(c.req), 'red'); return; } }
+    if (!unlocked(sl, id, c.req)) { if (c.req.shop) { toast(`${c.name} is sold in the Item Shop on some days`, ''); return; } if (c.req.cr) { if (G.credits < c.req.cr) { toast(`Need ${c.req.cr.toLocaleString()} CR`, 'red'); return; } G.credits -= c.req.cr; G.owned.push(`${sl}:${id}`); toast(`Bought ${c.name}`, 'gold'); } else { toast(reqText(c.req), 'red'); return; } }
     G.look[sl] = id; applyLook(PM, lookCode()); if (P.veh) paintVehicle(P.veh); saveGame(); renderHub();
   });
   const cm = $('crewMake'); if (cm) cm.onclick = () => { const n = $('crewName').value.replace(/[<>&"`]/g, '').trim().slice(0, 20); if (n.length < 3) { toast('Crew names need at least 3 characters', 'red'); return; } if (RIVALS.some(r => r.name.toLowerCase() === n.toLowerCase())) { toast('That is a rival crew', 'red'); return; } G.crew = { name: n, col: $('crewCol').value }; saveGame(); toast(`Welcome to ${n}! Win contracts and fights to take districts.`, 'gold'); renderHub(); };
@@ -7424,6 +7443,848 @@ onMsg = function (m, c) {
 };
 DEV.orbital.desc = 'Paints your aim point for a satellite. Two seconds later a sky-beam vaporises everything in the zone. Works in Sky Arenas too — there it hits other players caught in the red ring.';
 Object.assign(window.__AETH, { arenaStrike, AR });
+
+// ================= AI PILOTS (bots) + SKY ROYALE (battle royale) + ARENA BOTS =================
+// Bots are humanoid pilots that run, strafe, take cover and shoot. They live in the `drones` array (flagged
+// .bot) so every player weapon, device and homing system can hit them, but they run their own AI here.
+const BOT_NAMES = ['Nova', 'Vex', 'Kairo', 'Zephyr', 'Lumen', 'Ryx', 'Orion', 'Sable', 'Juno', 'Talon', 'Echo', 'Pixel', 'Blaze', 'Mako', 'Ion', 'Quill', 'Riven', 'Sol', 'Vega', 'Wren', 'Axel', 'Cobalt', 'Drift', 'Flux', 'Halo', 'Jett', 'Kite', 'Onyx', 'Pulse', 'Rook', 'Skye', 'Tempo'];
+const TIERS = [
+  { n: 'Common', col: '#c9d2dc', m: 0.8 }, { n: 'Uncommon', col: '#7dff8a', m: 0.95 }, { n: 'Rare', col: '#5ec8ff', m: 1.1 },
+  { n: 'Epic', col: '#b48cff', m: 1.3 }, { n: 'Legendary', col: '#ffc24f', m: 1.55 },
+];
+const BOTS = []; let botSeq = 0;
+const tracers = [];
+const tracerMat = (col) => new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.9 });
+function tracer(a, b, col) {
+  const g = new THREE.BufferGeometry().setFromPoints([a.clone(), b.clone()]);
+  const l = new THREE.Line(g, tracerMat(col)); scene.add(l); tracers.push({ l, t: 0.12 });
+}
+function randomLook() {
+  const pick = (sl) => { const a = COSM.filter(c => c.slot === sl); return a[Math.floor(Math.random() * a.length)].id; };
+  return [pick('suit'), pick('visor'), Math.random() < 0.5 ? 'none' : pick('hat'), Math.random() < 0.6 ? 'pack' : pick('back'), pick('trail')].join('.');
+}
+function spawnBot(x, y, z, o = {}) {
+  const m = makePlayerModel(); applyLook(m, randomLook()); m.g.position.set(x, y, z);
+  const b = Object.assign(m, {
+    bot: true, kind: 'bot', id: 'bot' + (++botSeq), name: o.name || BOT_NAMES[botSeq % BOT_NAMES.length] + (botSeq > BOT_NAMES.length ? botSeq : ''),
+    pos: m.g.position, hp: 100, maxHp: 100, armor: o.armor || 0, vy: 0, yaw: Math.random() * TAU, t: Math.random() * 5, fire: mr(1, 2.5), phase: 0,
+    tier: o.tier || 0, mode: o.mode || 'royale', ar: o.ar || 0, skill: o.skill || mr(0.25, 0.5), strafe: Math.random() < 0.5 ? -1 : 1, goal: null, stuck: 0, kills: 0,
+    rotors: [], ring: { rotation: {} }, vel: new THREE.Vector3(), frozen: 0, stun: 0, dead: false,
+  });
+  const tag = document.createElement('div'); tag.className = 'ntag bottag'; $('hud').appendChild(tag); b.tag = tag;
+  BOTS.push(b); drones.push(b); return b;
+}
+function removeBot(b) {
+  b.dead = true; scene.remove(b.g); b.g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); b.tag.remove();
+  const i = drones.indexOf(b); if (i >= 0) drones.splice(i, 1); const j = BOTS.indexOf(b); if (j >= 0) BOTS.splice(j, 1);
+}
+function clearBots() { for (const b of BOTS.slice()) removeBot(b); }
+const botName = (id) => { const b = BOTS.find(x => x.id === id) || BOT_GRAVE.get(id); return b ? b.name : null; };
+const BOT_GRAVE = new Map();
+const _nameOfB = nameOf; nameOf = function (id) { return botName(id) || _nameOfB(id); };
+function chestOf(e) { return e === 'me' ? P.pos.clone().setY(P.pos.y + 1.2) : e.pos.clone().setY(e.pos.y + 1.2); }
+function lineClear(a, b) {
+  const d = tmpV2.subVectors(b, a), L = d.length(), n = Math.ceil(L / 2.5);
+  for (let k = 1; k < n; k++) { const t = k / n; if (pointInCols(a.x + d.x * t, a.y + d.y * t, a.z + d.z * t)) return false; }
+  return true;
+}
+function botDamage(b, dmg, by, p) {
+  if (b.dead || b.hp <= 0) return;
+  if (by === myId() && RY.on) dmg *= TIERS[RY.tier].m;
+  if (b.armor > 0) { const a = Math.min(b.armor, dmg); b.armor -= a; dmg -= a; }
+  b.hp -= dmg; b.lastBy = by; b.hurtT = 0.15;
+  if (by === myId()) {
+    dmgNumber((p || b.pos).clone().setY(b.pos.y + 2.2), dmg, dmg > 40, null);
+    $('cross').classList.add('hit'); setTimeout(() => $('cross').classList.remove('hit'), 90); AU.zap(320, 0.06, 0.06, 'square');
+  }
+  emit(b.pos.clone().setY(b.pos.y + 1.2), 10, COL.spark, 10, 0.35, 1.1, 6);
+  if (b.hp <= 0) botDown(b, by);
+}
+function botDown(b, by) {
+  const pos = b.pos.clone(); explode(pos.clone().setY(pos.y + 1), 0.5);
+  BOT_GRAVE.set(b.id, { name: b.name }); removeBot(b);
+  const killer = by === myId() ? (MP.name || 'You') : by === 'storm' ? 'The storm' : (botName(by) || nameOf(by));
+  feedLine(`<b>${escH(killer)}</b> <i>⨯</i> ${escH(b.name)}`);
+  if (by === myId()) {
+    killMark.classList.remove('on'); void killMark.offsetWidth; killMark.classList.add('on');
+    camS.fovKick = Math.max(camS.fovKick, 3); AU.zap(1400, 0.05, 0.07, 'triangle');
+  } else { const kb = BOTS.find(x => x.id === by); if (kb) kb.kills++; }
+  if (b.mode === 'royale') royaleBotOut(b, by, pos);
+  else if (b.mode === 'arena') { if (AR.cur) arenaKill(b.ar, by, b.id); setTimeout(() => { if (AR.cur && AR.cur.id === b.ar && ARB.on) spawnArenaBot(b.name); }, 3000); }
+}
+const _hitDroneB = hitDrone;
+hitDrone = function (d, dmg, p) { if (d && d.bot) return botDamage(d, dmg, myId(), p); return _hitDroneB(d, dmg, p); };
+// keep bots out of the flying-drone AI, run our own
+const _updateDronesB = updateDrones;
+updateDrones = function (dt) {
+  if (BOTS.length) { for (const b of BOTS) { const i = drones.indexOf(b); if (i >= 0) drones.splice(i, 1); } }
+  _updateDronesB(dt);
+  for (const b of BOTS) if (!b.dead) drones.push(b);
+  updateBots(dt);
+  for (let i = tracers.length - 1; i >= 0; i--) { const t = tracers[i]; t.t -= dt; t.l.material.opacity = Math.max(0, t.t / 0.12); if (t.t <= 0) { scene.remove(t.l); t.l.geometry.dispose(); t.l.material.dispose(); tracers.splice(i, 1); } }
+};
+let lastBotShooter = null;
+function botTargets(b) {
+  const out = [];
+  if (!P.dead && (b.mode === 'royale' ? RY.on && RY.alive : AR.cur && AR.cur.id === b.ar)) out.push('me');
+  for (const o of BOTS) if (o !== b && !o.dead && o.mode === b.mode && o.ar === b.ar) out.push(o);
+  return out;
+}
+const posOf = (e) => e === 'me' ? P.pos : e.pos;
+function groundAt(x, y, z) { return surfaceBelow(x, y + 0.6, z); }
+function updateBots(dt) {
+  if (!BOTS.length) return;
+  const camPos = camera.position;
+  for (const b of BOTS.slice()) {
+    if (b.dead) continue;
+    b.t += dt; b.hurtT = Math.max(0, (b.hurtT || 0) - dt);
+    const p = b.pos;
+    // gravity / ground
+    const gy = groundAt(p.x, p.y, p.z);
+    if (p.y > gy + 0.05) { b.vy -= 25 * dt; p.y = Math.max(gy, p.y + b.vy * dt); } else { p.y = gy; b.vy = 0; }
+    if (b.mode === 'arena' && p.y < AY - 45) { b.hp = 0; botDown(b, b.lastBy || b.id); continue; }
+    if (b.frozen > 0) { b.frozen -= dt; continue; }
+    if (b.stun > 0) { b.stun -= dt; b.g.rotation.z = Math.sin(b.t * 20) * 0.2; continue; } else b.g.rotation.z = 0;
+    // pick a target every so often
+    b.retarget = (b.retarget || 0) - dt;
+    if (b.retarget <= 0 || (b.target && b.target !== 'me' && b.target.dead)) {
+      b.retarget = mr(1.5, 3); let best = null, bd = b.mode === 'arena' ? 200 : 120;
+      for (const e of botTargets(b)) { const d = posOf(e).distanceTo(p) * (e === 'me' ? 0.85 : 1); if (d < bd) { bd = d; best = e; } }
+      b.target = best;
+    }
+    // where to go
+    let gx, gz, run = 6.2;
+    const safe = b.mode === 'royale' && RY.on ? RY : null;
+    const outside = safe && Math.hypot(p.x - safe.c.x, p.z - safe.c.z) > safe.r - 8;
+    if (outside) { gx = safe.c.x; gz = safe.c.z; run = 8.5; }
+    else if (b.target) {
+      const tp = posOf(b.target), dx = tp.x - p.x, dz = tp.z - p.z, d = Math.hypot(dx, dz) || 1;
+      const want = b.mode === 'arena' ? 18 : 26;
+      const ax = dx / d, az = dz / d, sx = -az * b.strafe, sz = ax * b.strafe;
+      const k = d > want + 8 ? 1 : d < want - 8 ? -0.8 : 0;
+      gx = p.x + ax * k * 10 + sx * 6; gz = p.z + az * k * 10 + sz * 6;
+      if (Math.random() < dt * 0.4) b.strafe *= -1;
+    } else {
+      if (!b.goal || Math.hypot(b.goal.x - p.x, b.goal.z - p.z) < 4 || b.stuck > 2) { b.goal = randomBotGoal(b); b.stuck = 0; }
+      gx = b.goal.x; gz = b.goal.z; run = 5;
+    }
+    let dx = gx - p.x, dz = gz - p.z; const dl = Math.hypot(dx, dz);
+    let moving = dl > 1;
+    if (moving) {
+      dx /= dl; dz /= dl;
+      let ok = false;
+      for (const rot of [0, 0.7, -0.7, 1.5, -1.5, 2.4, -2.4]) {
+        const c = Math.cos(rot), s = Math.sin(rot), rx = dx * c - dz * s, rz = dx * s + dz * c;
+        const nx = p.x + rx * run * dt, nz = p.z + rz * run * dt;
+        if (b.mode === 'arena' && AR.cur && Math.hypot(nx - AR.cur.x, nz - AR.cur.z) > AS * 0.5 - 3) continue;
+        const ng = groundAt(nx, p.y, nz);
+        if (ng > p.y + 0.55 || pointInCols(nx, p.y + 1.0, nz, 0.35)) continue;
+        p.x = nx; p.z = nz; b.yaw = dampAng(b.yaw, Math.atan2(rx, rz), 10, dt); ok = true; break;
+      }
+      if (!ok) { b.stuck += dt; moving = false; if (b.vy === 0 && Math.random() < dt * 2) b.vy = 9; }
+    }
+    // face the target when shooting
+    if (b.target) { const tp = posOf(b.target); b.yaw = dampAng(b.yaw, Math.atan2(tp.x - p.x, tp.z - p.z), 8, dt); }
+    b.g.rotation.y = b.yaw;
+    b.phase += dt * (moving ? run * 1.6 : 0); const sw = moving ? Math.sin(b.phase) * 0.8 : 0;
+    b.legL.rotation.x = sw; b.legR.rotation.x = -sw; b.armL.rotation.x = -sw * 0.6; b.armR.rotation.x = b.target ? -Math.PI / 2 : sw * 0.6;
+    // shoot
+    b.fire -= dt;
+    if (b.target && b.fire <= 0) {
+      b.fire = mr(0.45, 0.9) / (1 + b.tier * 0.12);
+      const from = chestOf(b).addScaledVector(new THREE.Vector3(Math.sin(b.yaw), 0, Math.cos(b.yaw)), 0.8), to = chestOf(b.target);
+      const dist = from.distanceTo(to);
+      if (dist < 140) {
+        if (!lineClear(from, to)) { if (typeof bmDamageAlong === 'function') bmDamageAlong(from, to, 12 + b.tier * 3); else b.fire += 0.6; }
+        else if (b.target === 'me') {
+          const lead = P.mode === 'foot' ? P.vel : P.veh ? P.veh.vel : new THREE.Vector3();
+          const miss = (1 - b.skill) * clamp(dist / 30, 0.6, 3);
+          const aim = to.clone().addScaledVector(lead, dist / 170 * 0.5).add(new THREE.Vector3(mr(-miss, miss), mr(-miss * 0.6, miss * 0.6), mr(-miss, miss)));
+          fireBolt(from, aim.sub(from), true, (b.mode === 'arena' ? 7 : 6) * (1 + 0.15 * b.tier), 170, { owner: b.id });
+          lastBotShooter = { id: b.id, t: performance.now() };
+          AU.zap(560, 0.08, 0.04 * clamp(1 - dist / 140, 0, 1), 'sawtooth');
+        } else {
+          const hit = Math.random() < b.skill * clamp(1.4 - dist / 100, 0.2, 1);
+          const end = hit ? to : to.clone().add(new THREE.Vector3(mr(-3, 3), mr(-1, 2), mr(-3, 3)));
+          if (from.distanceTo(camPos) < 260) tracer(from, end, TIERS[b.tier].col);
+          if (hit) botDamage(b.target, 14 + 3 * b.tier, b.id);
+        }
+      }
+    }
+    // name tag
+    const head = tmpV2.copy(p); head.y += 2.3; const d = head.distanceTo(camPos); const v = head.project(camera);
+    if (v.z > 1 || d > 160) { b.tag.style.display = 'none'; continue; }
+    b.tag.style.display = 'block'; b.tag.style.left = ((v.x * 0.5 + 0.5) * innerWidth) + 'px'; b.tag.style.top = ((-v.y * 0.5 + 0.5) * innerHeight) + 'px';
+    const html = `${escH(b.name)}<b><i style="width:${clamp(b.hp, 0, 100)}%"></i></b>${b.armor > 0 ? `<b class="ar"><i style="width:${clamp(b.armor * 2, 0, 100)}%"></i></b>` : ''}`;
+    if (b.tag._h !== html) { b.tag.innerHTML = html; b.tag._h = html; }
+  }
+}
+function randomBotGoal(b) {
+  if (b.mode === 'arena' && AR.cur) { const a = Math.random() * TAU, r = Math.random() * AS * 0.4; return { x: AR.cur.x + Math.cos(a) * r, z: AR.cur.z + Math.sin(a) * r }; }
+  if (RY.on) { const a = Math.random() * TAU, r = Math.sqrt(Math.random()) * Math.max(10, RY.r * 0.8); return { x: RY.c.x + Math.cos(a) * r, z: RY.c.z + Math.sin(a) * r }; }
+  return { x: b.pos.x + mr(-40, 40), z: b.pos.z + mr(-40, 40) };
+}
+// bot kills of the player
+const _killPlayerB = killPlayer;
+killPlayer = function () {
+  const shooter = lastBotShooter && performance.now() - lastBotShooter.t < 4000 ? lastBotShooter.id : null;
+  if (RY.on && RY.alive) { royalePlayerOut(shooter); return; }
+  if (AR.cur && shooter && ARB.on) { const n = botName(shooter); arenaKill(AR.cur.id, shooter, myId()); if (n) feedLine(`<b>${escH(n)}</b> <i>⨯</i> ${escH(MP.name || 'You')}`); const kb = BOTS.find(x => x.id === shooter); if (kb) kb.kills++; }
+  return _killPlayerB();
+};
+
+// ================= ARENA BOTS =================
+const ARB = { on: false };
+function spawnArenaBot(name) {
+  const A = AR.cur; if (!A) return;
+  const sp = A.spawns[Math.floor(Math.random() * A.spawns.length)];
+  return spawnBot(A.x + sp[0], AY + (sp[2] || 0) + 0.2, A.z + sp[1], { mode: 'arena', ar: A.id, name, tier: 2, skill: mr(0.35, 0.6) });
+}
+function playArenaBots(id, n = 5) {
+  if (mpOn() && arenaPlayers(id).some(p => !p.me)) { toast('Other players are in that arena — bots are for empty arenas', 'red'); return; }
+  joinArena(id); if (!AR.cur) return;
+  clearBots(); ARB.on = true; AR.scores[id] = {};
+  const names = BOT_NAMES.slice().sort(() => Math.random() - 0.5).slice(0, n); for (const nm of names) spawnArenaBot(nm);
+  toast(`${n} AI pilots joined ${AR.cur.name} — first to ${AR.goal} knockouts wins`, 'gold'); renderArenaHud();
+}
+const _leaveArenaB = leaveArena;
+leaveArena = function (quiet) { if (ARB.on) { ARB.on = false; clearBots(); } return _leaveArenaB(quiet); };
+const _arenaPlayersB = arenaPlayers;
+arenaPlayers = function (id) { const out = _arenaPlayersB(id); if (ARB.on && AR.cur && AR.cur.id === id) for (const b of BOTS) if (b.mode === 'arena') out.push({ id: b.id, name: b.name, col: '#ffb36b', me: false }); return out; };
+
+// ================= SKY ROYALE =================
+const RY = { on: false, id: 0, alive: false, c: { x: 0, z: 0 }, r0: 400, r: 400, from: 400, to: 400, phase: 0, pt: 0, stage: 'wait', tier: 0, armor: 0, mats: 0, kills: 0, chests: [], orbs: [], storm: null, ring: null, back: null, left: 0, mp: false, dmg: 1, t0: 0, drop: false };
+const RY_PHASES = [{ wait: 50, shrink: 45, to: 0.62, dmg: 1 }, { wait: 40, shrink: 40, to: 0.38, dmg: 2 }, { wait: 35, shrink: 35, to: 0.2, dmg: 4 }, { wait: 25, shrink: 30, to: 0.08, dmg: 7 }, { wait: 20, shrink: 30, to: 0.0, dmg: 10 }];
+function seeded(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+function groundSpot(rnd, cx, cz, R) {
+  for (let k = 0; k < 40; k++) {
+    const a = rnd() * TAU, r = Math.sqrt(rnd()) * R, x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r;
+    if (Math.abs(x) > LAND - 20 || Math.abs(z) > LAND - 20) continue;
+    if (surfaceBelow(x, 600, z) < 0.6 && !pointInCols(x, 1, z, 1.2)) return { x, z };
+  }
+  return { x: cx, z: cz };
+}
+function makeStorm() {
+  const geo = new THREE.CylinderGeometry(1, 1, 900, 96, 1, true).translate(0, 300, 0);
+  const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.9, 0.25, 1.6), transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false });
+  const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; m.renderOrder = 5; scene.add(m);
+  const nextGeo = new THREE.RingGeometry(0.995, 1, 128).rotateX(-Math.PI / 2);
+  const next = new THREE.Mesh(nextGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false })); next.position.y = 0.4; next.frustumCulled = false; scene.add(next);
+  return { m, next };
+}
+function makeChest(x, z) {
+  const g = new THREE.Group(); g.position.set(x, surfaceBelow(x, 50, z), z);
+  const box = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.8, 0.9).translate(0, 0.4, 0), new THREE.MeshStandardMaterial({ color: 0x8a5a2b, roughness: 0.6, metalness: 0.3 }));
+  const trim = new THREE.Mesh(new THREE.BoxGeometry(1.46, 0.14, 0.96).translate(0, 0.82, 0), new THREE.MeshStandardMaterial({ color: 0xd4a73a, roughness: 0.25, metalness: 1 }));
+  const glow = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 7, 16, 1, true).translate(0, 3.5, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 2.4, 0.6), transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }));
+  g.add(box, trim, glow); scene.add(g); return { g, open: false };
+}
+function lootRoll(bonus = 0) { const r = Math.random() * 100 - bonus; return r < 6 ? 4 : r < 20 ? 3 : r < 42 ? 2 : r < 72 ? 1 : 0; }
+function giveLoot(tier, from) {
+  const bits = [];
+  if (tier > RY.tier) { RY.tier = tier; bits.push(`<b style="color:${TIERS[tier].col}">${TIERS[tier].n} blaster</b>`); }
+  const heal = Math.min(maxHp() - P.hp, 35); if (heal > 1) { P.hp += heal; bits.push(`+${Math.round(heal)} health`); }
+  const ar = Math.min(50 - RY.armor, 25); if (ar > 0) { RY.armor += ar; bits.push(`+${ar} armor`); }
+  const mats = 30 + Math.floor(Math.random() * 30); RY.mats += mats; bits.push(`+${mats} build materials`);
+  toast(`${from}: ${bits.join(' · ')}`, tier >= 3 ? 'gold' : ''); AU.chime(700 + tier * 140, 1050 + tier * 160);
+  renderRoyaleHud();
+}
+function royaleBotOut(b, by, pos) {
+  RY.left = BOTS.filter(x => x.mode === 'royale').length + (RY.alive ? 1 : 0) + rivalsAlive();
+  if (by === myId()) {
+    RY.kills++; earn(120, '', 'gold', `Elimination · ${b.name} · +120 CR`);
+  }
+  // drop a loot orb
+  const g = new THREE.Mesh(new THREE.OctahedronGeometry(0.5), new THREE.MeshBasicMaterial({ color: new THREE.Color(TIERS[b.tier].col).multiplyScalar(2.2) }));
+  g.position.copy(pos).setY(pos.y + 0.8); scene.add(g); RY.orbs.push({ g, tier: b.tier, name: b.name });
+  renderRoyaleHud(); checkRoyaleWin();
+}
+function rivalsAlive() { if (!RY.mp) return 0; let n = 0; for (const p of MP.players.values()) if (p.s && +p.s.ry === RY.id && !p.s.d) n++; return n; }
+function checkRoyaleWin() {
+  if (!RY.on || !RY.alive) return;
+  const others = BOTS.filter(x => x.mode === 'royale').length + rivalsAlive();
+  if (others === 0) royaleWin();
+}
+function startRoyale(opt = {}) {
+  if (RY.on) return;
+  if (IN.active) { toast('Leave the building first', 'red'); return; }
+  if (AR.cur) leaveArena(true);
+  if (P.mode !== 'foot') exitVehicle(true);
+  if (P.dead) return;
+  closePanel('arena');
+  const seed = opt.seed || Math.floor(Math.random() * 1e9), rnd = seeded(seed);
+  RY.on = true; RY.id = opt.id || (Math.floor(Math.random() * 9e5) + 1e5); RY.mp = !!opt.mp; RY.alive = true;
+  RY.r0 = RY.r = RY.from = RY.to = Math.min(HALF * 0.72, 430);
+  const cp = groundSpot(rnd, 0, 0, HALF * 0.25); RY.c = { x: cp.x, z: cp.z }; RY.next = { ...RY.c };
+  RY.phase = 0; RY.pt = 0; RY.stage = 'wait'; RY.needNext = true; RY.tier = 0; RY.armor = 0; RY.mats = 60; RY.kills = 0; RY.back = curPos().clone(); RY.t0 = performance.now();
+  for (const d of drones.slice()) if (!d.mission && !d.bot) removeDrone(d);
+  RY.storm = makeStorm(); updateStormMesh();
+  RY.chests = []; for (let k = 0; k < 44; k++) { const s = groundSpot(rnd, RY.c.x, RY.c.z, RY.r0 * 0.92); RY.chests.push(makeChest(s.x, s.z)); }
+  clearBots();
+  const nBots = RY.mp ? 0 : (opt.bots ?? 24);
+  for (let k = 0; k < nBots; k++) { const s = groundSpot(Math.random, RY.c.x, RY.c.z, RY.r0 * 0.85); spawnBot(s.x, surfaceBelow(s.x, 600, s.z), s.z, { mode: 'royale', tier: lootRoll(-10), armor: Math.random() < 0.3 ? 25 : 0, skill: mr(0.2, 0.5), name: BOT_NAMES[k % BOT_NAMES.length] }); }
+  // drop in from the sky
+  const a = Math.random() * TAU; P.pos.set(RY.c.x + Math.cos(a) * RY.r0 * 0.5, 260, RY.c.z + Math.sin(a) * RY.r0 * 0.5); P.vel.set(0, 0, 0);
+  P.hp = maxHp(); P.fuel = maxFuel(); RY.drop = true; camS.yaw = Math.atan2(RY.c.x - P.pos.x, RY.c.z - P.pos.z);
+  RY.left = nBots + 1 + rivalsAlive();
+  toast(`SKY ROYALE · ${RY.left} pilots · glide down, loot the gold chests, stay out of the storm. Last one standing wins!`, 'gold');
+  AU.chime(520, 780); setTimeout(() => AU.chime(780, 1170), 200);
+  renderRoyaleHud();
+}
+function updateStormMesh() { if (!RY.storm) return; const s = RY.storm; s.m.position.set(RY.c.x, 0, RY.c.z); s.m.scale.set(Math.max(RY.r, 0.5), 1, Math.max(RY.r, 0.5)); s.next.position.set(RY.next.x, 0.4, RY.next.z); s.next.scale.setScalar(Math.max(RY.to, 0.5)); s.next.visible = RY.stage === 'wait' && RY.phase < RY_PHASES.length; }
+function endRoyale() {
+  RY.on = false; RY.alive = false; clearBots();
+  if (RY.storm) { for (const m of [RY.storm.m, RY.storm.next]) { scene.remove(m); m.geometry.dispose(); m.material.dispose(); } RY.storm = null; }
+  for (const c of RY.chests) { scene.remove(c.g); c.g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); } RY.chests = [];
+  for (const o of RY.orbs) { scene.remove(o.g); o.g.geometry.dispose(); } RY.orbs = [];
+  if (typeof bmClearRoyale === 'function') bmClearRoyale();
+  renderRoyaleHud();
+}
+function royaleResult(place, won) {
+  const total = RY.mp ? Math.max(place, 2) : 25;
+  const pay = Math.round((won ? 3000 : Math.max(150, 1600 - place * 60)) + RY.kills * 150);
+  if (pay > 0) earn(pay, '', 'gold', `${won ? 'SKY CHAMPION' : `Placed #${place}`} · ${RY.kills} elimination${RY.kills === 1 ? '' : 's'} · +${pay.toLocaleString()} CR`);
+  seasonXP(won ? 900 : 120 + RY.kills * 60 + Math.max(0, 25 - place) * 15);
+  if (won) { G.royaleWins = (G.royaleWins | 0) + 1; }
+  G.royaleBest = Math.min(G.royaleBest || 99, place); saveGame();
+  const el = $('ryResult'); el.innerHTML = `<div class="ry-big" style="color:${won ? '#ffd36b' : '#eaf6ff'}">${won ? '#1 · SKY CHAMPION' : `#${place}`}</div><div class="ry-sub">${won ? 'Last pilot standing!' : 'Eliminated'} · ${RY.kills} elimination${RY.kills === 1 ? '' : 's'} · ${TIERS[RY.tier].n} blaster</div><div class="ry-sub">+${pay.toLocaleString()} CR · ${won ? 'Royale wins: ' + G.royaleWins : 'Best: #' + G.royaleBest}</div>`;
+  el.classList.remove('hidden'); setTimeout(() => el.classList.add('hidden'), 6500);
+  if (won) { for (let k = 0; k < 6; k++) setTimeout(() => { explode(P.pos.clone().add(new THREE.Vector3(mr(-20, 20), mr(25, 45), mr(-20, 20))), 0.6); AU.chime(880 + k * 60, 1320); }, k * 400); }
+}
+function royalePlayerOut(by) {
+  const place = RY.left;
+  RY.alive = false; P.dead = true; P.hp = 0;
+  explode(P.pos.clone().setY(P.pos.y + 1), 0.6);
+  const n = by ? (botName(by) || nameOf(by)) : 'the storm';
+  feedLine(`<b>${escH(n)}</b> <i>⨯</i> ${escH(MP.name || 'You')}`);
+  if (RY.mp) send({ t: 'ryout', id: myId(), ry: RY.id, by });
+  mpOnDeath();
+  royaleResult(place, false);
+  setTimeout(() => { endRoyale(); P.dead = false; P.hp = maxHp(); P.pos.copy(RY.back || respawnPoint()); P.vel.set(0, 0, 0); }, 4500);
+}
+function royaleWin() {
+  RY.alive = false; royaleResult(1, true);
+  if (RY.mp) send({ t: 'ryout', id: myId(), ry: RY.id, win: 1 });
+  setTimeout(() => { endRoyale(); P.pos.copy(RY.back || respawnPoint()); P.vel.set(0, 0, 0); P.hp = maxHp(); }, 7000);
+}
+function leaveRoyale() { if (!RY.on) return; if (RY.alive) { RY.alive = false; if (RY.mp) send({ t: 'ryout', id: myId(), ry: RY.id }); } endRoyale(); P.pos.copy(RY.back || respawnPoint()); P.vel.set(0, 0, 0); P.hp = maxHp(); toast('Left Sky Royale', ''); }
+// main royale tick
+let ryTick = 0;
+setInterval(() => {
+  if (!running || paused || !RY.on) return;
+  const dt = 0.1;
+  // storm phases
+  const ph = RY_PHASES[RY.phase];
+  if (ph) {
+    RY.pt += dt;
+    if (RY.stage === 'wait') {
+      if (RY.needNext) { RY.needNext = false; RY.from = RY.r; RY.to = RY.r0 * ph.to; const rnd = Math.random, a = rnd() * TAU, m = Math.max(0, RY.from - RY.to) * Math.sqrt(rnd()) * 0.9; RY.next = { x: RY.c.x + Math.cos(a) * m, z: RY.c.z + Math.sin(a) * m }; RY.prevC = { ...RY.c }; }
+      if (RY.pt >= ph.wait) { RY.stage = 'shrink'; RY.pt = 0; toast('The storm is closing in!', 'red'); AU.zap(140, 1.2, 0.12, 'sawtooth'); }
+    } else {
+      const k = Math.min(1, RY.pt / ph.shrink);
+      RY.r = RY.from + (RY.to - RY.from) * k; RY.c = { x: RY.prevC.x + (RY.next.x - RY.prevC.x) * k, z: RY.prevC.z + (RY.next.z - RY.prevC.z) * k };
+      if (k >= 1) { RY.dmg = ph.dmg; RY.phase++; RY.stage = 'wait'; RY.pt = 0; RY.needNext = true; }
+    }
+    if (RY.stage === 'shrink') RY.dmg = ph.dmg;
+  }
+  updateStormMesh();
+  // storm damage
+  const pp = curPos(), out = Math.hypot(pp.x - RY.c.x, pp.z - RY.c.z) > RY.r;
+  RY.outside = out && RY.alive;
+  if (RY.alive && !P.dead && out) { P.hp -= RY.dmg * dt * 2; hurtFx = Math.max(hurtFx, 0.25); if (P.hp <= 0) { P.hp = 0; royalePlayerOut(null); } }
+  for (const b of BOTS.slice()) if (b.mode === 'royale' && Math.hypot(b.pos.x - RY.c.x, b.pos.z - RY.c.z) > RY.r) { b.hp -= RY.dmg * dt * 2; if (b.hp <= 0) botDown(b, 'storm'); }
+  // chests & orbs
+  if (RY.alive) {
+    for (const c of RY.chests) if (!c.open && c.g.position.distanceTo(P.pos) < 2.8) { c.open = true; c.g.children[2].visible = false; c.g.children[1].position.y = 0.25; c.g.children[1].rotation.x = -1; giveLoot(lootRoll(), 'Chest'); }
+    for (let i = RY.orbs.length - 1; i >= 0; i--) { const o = RY.orbs[i]; o.g.rotation.y += 0.2; if (o.g.position.distanceTo(P.pos) < 2.6) { scene.remove(o.g); o.g.geometry.dispose(); RY.orbs.splice(i, 1); giveLoot(o.tier, `${o.name}'s loot`); } }
+  }
+  // gliding down
+  if (RY.drop && P.mode === 'foot') { if (P.onGround) RY.drop = false; else if (P.vel.y < -14) P.vel.y = -14; }
+  // no drones, no vehicles, devices off
+  if (P.mode !== 'foot') exitVehicle(true);
+  for (const d of drones.slice()) if (!d.bot && !d.mission && !d.practice) removeDrone(d);
+  RY.left = BOTS.filter(x => x.mode === 'royale').length + (RY.alive ? 1 : 0) + rivalsAlive();
+  if (++ryTick % 10 === 0) { renderRoyaleHud(); checkRoyaleWin(); }
+}, 100);
+// armor soaks damage first; storm can't be blocked by the shield bubble
+const _hurtPlayerR = hurtPlayer;
+hurtPlayer = function (dmg, from) {
+  if (RY.on && RY.alive && RY.armor > 0 && P.shieldT <= 0 && !P.dead) { const a = Math.min(RY.armor, dmg); RY.armor -= a; dmg -= a; if (a > 0) emit(P.pos.clone().setY(P.pos.y + 1.2), 8, COL.cyan, 8, 0.3, 1, 4); if (dmg <= 0) { renderRoyaleHud(); return; } }
+  return _hurtPlayerR(dmg, from);
+};
+const _activateSlotR = activateSlot;
+activateSlot = function (i) { if (RY.on) { toast('Devices are off in Sky Royale — loot chests for better blasters', 'red'); return; } return _activateSlotR(i); };
+const _summonCarR = summonCar; summonCar = function () { if (RY.on) { toast('No vehicles in Sky Royale', 'red'); return; } return _summonCarR(); };
+const _summonJetR = summonJet; summonJet = function () { if (RY.on) { toast('No vehicles in Sky Royale', 'red'); return; } return _summonJetR(); };
+// map: storm circle + chests
+const _drawMarkersR = drawMarkers;
+drawMarkers = function (c, scl, big) {
+  _drawMarkersR(c, scl, big);
+  if (!RY.on) return;
+  c.save(); c.lineWidth = 3 / scl; c.strokeStyle = 'rgba(200,90,255,.95)'; c.beginPath(); c.arc(RY.c.x, RY.c.z, Math.max(RY.r, 1), 0, TAU); c.stroke();
+  if (RY.stage === 'wait' && RY.phase < RY_PHASES.length) { c.setLineDash([10 / scl, 8 / scl]); c.strokeStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.arc(RY.next.x, RY.next.z, Math.max(RY.to, 1), 0, TAU); c.stroke(); c.setLineDash([]); }
+  c.fillStyle = '#ffc24f'; for (const ch of RY.chests) if (!ch.open) { const s = (big ? 5 : 4) / scl; c.fillRect(ch.g.position.x - s / 2, ch.g.position.z - s / 2, s, s); }
+  c.restore();
+};
+// HUD
+const ryHud = document.createElement('div'); ryHud.id = 'ryHud'; ryHud.className = 'hidden'; $('hud').appendChild(ryHud);
+const ryRes = document.createElement('div'); ryRes.id = 'ryResult'; ryRes.className = 'hidden'; $('hud').appendChild(ryRes);
+function renderRoyaleHud() {
+  if (!RY.on) { ryHud.classList.add('hidden'); return; }
+  const ph = RY_PHASES[RY.phase]; const secs = ph ? Math.max(0, Math.ceil((RY.stage === 'wait' ? ph.wait : ph.shrink) - RY.pt)) : 0;
+  const t = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+  ryHud.innerHTML = `<div class="ry-t">SKY ROYALE</div><div class="ry-row"><span><b>${RY.left}</b> LEFT</span><span><b>${RY.kills}</b> ELIMS</span><span style="color:${TIERS[RY.tier].col}"><b>${TIERS[RY.tier].n.toUpperCase()}</b> BLASTER</span><span><b>${RY.mats}</b> MATS</span></div>
+  <div class="ry-row s"><span>${ph ? (RY.stage === 'wait' ? `Storm shrinks in <b>${t}</b>` : `Storm closing · <b>${t}</b>`) : 'Final circle'}</span>${RY.armor > 0 ? `<span>Armor <b>${Math.round(RY.armor)}</b></span>` : ''}${RY.outside ? '<span class="warn">IN THE STORM — GET TO THE CIRCLE</span>' : ''}</div>`;
+  ryHud.classList.remove('hidden');
+}
+setInterval(() => { if (RY.on) renderRoyaleHud(); }, 1000);
+// multiplayer room matches: whoever starts it invites the room; anyone who accepts within 20 s joins
+const _onMsgR = onMsg;
+onMsg = function (m, c) {
+  if (m && (m.t === 'ryinv' || m.t === 'ryout')) {
+    if (MP.role === 'host' && c) { m.id = c.peer; send(m, c.peer); }
+    if (m.t === 'ryinv' && running && !RY.on && m.id !== myId()) { RY.invite = { id: +m.ry, seed: +m.seed, by: m.id, until: performance.now() + 20000 }; toast(`${nameOf(m.id)} started a Sky Royale match — press Y within 20 s to join`, 'gold'); }
+    if (m.t === 'ryout' && RY.on && +m.ry === RY.id && m.id !== myId()) { if (!m.win) feedLine(`<b>${escH(m.by ? (botName(m.by) || nameOf(m.by)) : 'The storm')}</b> <i>⨯</i> ${escH(nameOf(m.id))}`); setTimeout(checkRoyaleWin, 300); }
+    return;
+  }
+  return _onMsgR(m, c);
+};
+function startRoomRoyale() {
+  if (!mpOn()) { startRoyale(); return; }
+  const id = Math.floor(Math.random() * 9e5) + 1e5, seed = Math.floor(Math.random() * 1e9);
+  send({ t: 'ryinv', id: myId(), ry: id, seed });
+  toast('Invited everyone in the room — the match starts in 15 s', 'gold');
+  RY.pending = { id, seed }; setTimeout(() => { if (RY.pending && RY.pending.id === id) { RY.pending = null; startRoyale({ id, seed, mp: true }); } }, 15000);
+}
+addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyY' || !running || paused || e.repeat) return;
+  if (RY.invite && performance.now() < RY.invite.until && !RY.on) { e.stopImmediatePropagation(); const iv = RY.invite; RY.invite = null; const wait = Math.max(0, 15000 - (20000 - (iv.until - performance.now()))); toast(`Joining the match in ${Math.ceil(wait / 1000)} s…`, 'gold'); setTimeout(() => startRoyale({ id: iv.id, seed: iv.seed, mp: true }), wait); return; }
+  if (RY.on) { e.stopImmediatePropagation(); leaveRoyale(); }
+}, true);
+const _pvpWithR = pvpWith;
+pvpWith = function (p) { return _pvpWithR(p) || !!(RY.on && RY.alive && p && p.s && +p.s.ry === RY.id && !p.s.d); };
+// the arena menu (Y) gets Sky Royale + "vs bots" buttons
+function decorateArenaPanel() {
+  const body = $('arenaBody'); if (!body || body.querySelector('.ry-card')) return;
+  const card = document.createElement('div'); card.className = 'ry-card';
+  card.innerHTML = `<div><b>SKY ROYALE</b><span>Battle royale: drop into the city, loot gold chests for better blasters (Common → Legendary), build cover, and outlast the shrinking storm. Last pilot standing wins 3,000 CR.</span></div>
+    <div class="ry-btns"><button class="btn" id="ryBots">PLAY · 24 AI PILOTS</button>${mpOn() ? '<button class="btn ghost" id="ryRoom">START ROOM MATCH</button>' : ''}</div>`;
+  body.prepend(card);
+  $('ryBots').onclick = () => startRoyale();
+  if ($('ryRoom')) $('ryRoom').onclick = () => { closePanel('arena'); startRoomRoyale(); };
+  body.querySelectorAll('.ar-card').forEach((el, i) => {
+    const A = AR.list[i]; if (!A || el.querySelector('.ar-bots')) return;
+    const b = document.createElement('button'); b.className = 'btn ghost ar-bots'; b.textContent = 'VS 5 BOTS';
+    b.onclick = (e) => { e.stopPropagation(); closePanel('arena'); playArenaBots(A.id); };
+    (el.querySelector('.ar-f') || el).appendChild(b);
+  });
+}
+const _openPanelR = openPanel; openPanel = function (id) { _openPanelR(id); if (id === 'arena') decorateArenaPanel(); };
+new MutationObserver(() => { if (!$('arena').classList.contains('hidden')) decorateArenaPanel(); }).observe($('arenaBody'), { childList: true });
+// achievements + season hooks
+ACH.push({ id: 'royale1', n: 'Sky Champion', d: 'Win a Sky Royale match', f: () => (G.royaleWins | 0) >= 1 }, { id: 'royale5', n: 'Storm Chaser', d: 'Win 5 Sky Royale matches', f: () => (G.royaleWins | 0) >= 5 });
+Object.assign(window.__AETH, { BOTS, RY, ARB, startRoyale, leaveRoyale, playArenaBots, spawnBot, clearBots, botDamage, startRoomRoyale, TIERS });
+
+// ================= BUILD MODE (C on foot): walls, floors, ramps, blocks, glass, lights =================
+// Snap-to-grid building anywhere in the city. Builds are solid, saved per city size, and shared live with
+// everyone in your multiplayer room. In Sky Royale, building uses materials from chests and pieces can be shot down.
+const PIECES = [
+  { id: 'wall', n: 'Wall', key: 'Digit1', cost: 20 }, { id: 'floor', n: 'Floor', key: 'Digit2', cost: 20 },
+  { id: 'ramp', n: 'Ramp', key: 'Digit3', cost: 30 }, { id: 'block', n: 'Block', key: 'Digit4', cost: 10 },
+  { id: 'glass', n: 'Glass', key: 'Digit5', cost: 30 }, { id: 'light', n: 'Light', key: 'Digit6', cost: 15 },
+];
+const BMATS = [
+  { n: 'Concrete', c: 0xb9bec6, r: 0.85, m: 0.05 }, { n: 'White', c: 0xf2f4f6, r: 0.5, m: 0.05 }, { n: 'Wood', c: 0x9a6a3e, r: 0.8, m: 0 },
+  { n: 'Brick', c: 0xa24a36, r: 0.9, m: 0 }, { n: 'Steel', c: 0x6c7a8a, r: 0.3, m: 0.9 }, { n: 'Gold', c: 0xd4a73a, r: 0.25, m: 1 },
+  { n: 'Obsidian', c: 0x16181e, r: 0.3, m: 0.4 }, { n: 'Neon Cyan', c: 0x5ee7ff, r: 0.4, m: 0, e: [0.3, 1.6, 2.2] },
+  { n: 'Neon Pink', c: 0xff4fd8, r: 0.4, m: 0, e: [2.0, 0.4, 1.6] }, { n: 'Leaf', c: 0x3f8a33, r: 0.9, m: 0 },
+];
+const BMAT_CACHE = BMATS.map(b => { const mt = new THREE.MeshStandardMaterial({ color: b.c, roughness: b.r, metalness: b.m }); if (b.e) { mt.emissive = new THREE.Color(...b.e); mt.emissiveIntensity = 1; } return mt; });
+const BGLASS = new THREE.MeshPhysicalMaterial({ color: 0xbfe9ff, roughness: 0.05, metalness: 0, transmission: 0.6, transparent: true, opacity: 0.35, depthWrite: false });
+const BLIGHT = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.4, 3.1, 2.4) });
+const BGEO = { box: new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0) };
+const BM = { on: false, sel: 0, mat: 0, rot: 0, ghost: null, gok: false, gspot: null, mine: [], remote: new Map(), seq: 0, latch: false, sentTo: new Set() };
+G.builds = isObj(G.builds) ? G.builds : {};
+const myBuilds = () => (G.builds[S.city] = Array.isArray(G.builds[S.city]) ? G.builds[S.city] : []);
+const BMAX = 500;
+// geometry of a piece: list of collider boxes (local AABBs) + a mesh
+function pieceBoxes(pc) {
+  const { p, x, y, z, r } = pc, q = (r | 0) % 2 === 1, out = [];
+  if (p === 'wall' || p === 'glass') out.push(q ? [x - 0.15, y, z - 2, x + 0.15, y + 4, z + 2] : [x - 2, y, z - 0.15, x + 2, y + 4, z + 0.15]);
+  else if (p === 'floor') out.push([x - 2, y, z - 2, x + 2, y + 0.3, z + 2]);
+  else if (p === 'block') out.push([x - 1, y, z - 1, x + 1, y + 2, z + 1]);
+  else if (p === 'light') out.push([x - 0.5, y, z - 0.5, x + 0.5, y + 1, z + 0.5]);
+  else if (p === 'ramp') {
+    const dir = [[0, 1], [1, 0], [0, -1], [-1, 0]][(r | 0) % 4];
+    for (let k = 0; k < 8; k++) {
+      const a = -2 + k * 0.5, b = a + 0.5, top = y + (k + 1) * 0.5;
+      if (dir[1] === 1) out.push([x - 2, y, z + a, x + 2, top, z + b]); else if (dir[1] === -1) out.push([x - 2, y, z - b, x + 2, top, z - a]);
+      else if (dir[0] === 1) out.push([x + a, y, z - 2, x + b, top, z + 2]); else out.push([x - b, y, z - 2, x - a, top, z + 2]);
+    }
+  }
+  return out;
+}
+function pieceMesh(pc, ghost) {
+  const g = new THREE.Group(), { p, x, y, z, r } = pc;
+  const mat = ghost ? null : p === 'glass' ? BGLASS : p === 'light' ? BLIGHT : BMAT_CACHE[pc.m | 0] || BMAT_CACHE[0];
+  const add = (w, h, d, px, py, pz, rx = 0) => { const m = new THREE.Mesh(BGEO.box, mat || ghostMat); m.scale.set(w, h, d); m.position.set(px, py, pz); m.rotation.x = rx; m.castShadow = !ghost && p !== 'glass'; m.receiveShadow = !ghost; g.add(m); return m; };
+  if (p === 'ramp') {
+    const len = Math.hypot(4, 4), s = new THREE.Group(); s.position.set(x, y, z); s.rotation.y = [0, Math.PI / 2, Math.PI, -Math.PI / 2][(r | 0) % 4];
+    const m = new THREE.Mesh(BGEO.box, mat || ghostMat); m.scale.set(4, 0.3, len); m.position.set(0, 2 - 0.15, 0); m.rotation.x = -Math.PI / 4; m.castShadow = !ghost; m.receiveShadow = !ghost; s.add(m); g.add(s);
+  } else {
+    for (const b of pieceBoxes(pc)) add(b[3] - b[0], b[4] - b[1], b[5] - b[2], (b[0] + b[3]) / 2, b[1], (b[2] + b[5]) / 2);
+    if (p === 'light' && !ghost) { const l = new THREE.PointLight(0xffe2b0, 2.2, 22, 2); l.position.set(x, y + 1.2, z); g.add(l); }
+  }
+  scene.add(g); return g;
+}
+const ghostMat = new THREE.MeshBasicMaterial({ color: 0x5eff9a, transparent: true, opacity: 0.35, depthWrite: false });
+function placePiece(pc, owner, royale) {
+  const boxes = pieceBoxes(pc), cols = boxes.map(b => { addRuntimeCol(b[0], b[1], b[2], b[3], b[4], b[5]); return COLS.length - 1; });
+  const rec = { pc, owner, royale: !!royale, cols, g: pieceMesh(pc), hp: 150 };
+  return rec;
+}
+function unplace(rec) {
+  for (const k of rec.cols) COLS[k] = [1e9, 1e9, 1e9, 1e9, 1e9, 1e9];
+  scene.remove(rec.g); rec.g.traverse(o => { if (o.isPointLight) o.dispose(); });
+}
+const keyOf = (pc) => `${pc.p}:${pc.x}:${pc.y}:${pc.z}:${pc.r | 0}`;
+// ghost / aim
+function ghostSpotBM() {
+  const chest = P.pos.clone().setY(P.pos.y + 1.4); const dir = tmpV2.subVectors(aimPoint, chest); let d = dir.length();
+  const pt = chest.clone().addScaledVector(dir.normalize(), Math.min(d, 9));
+  const p = PIECES[BM.sel].id, g = p === 'block' ? 2 : p === 'light' ? 1 : 4;
+  let x = Math.floor(pt.x / g) * g + g / 2, z = Math.floor(pt.z / g) * g + g / 2;
+  if (p === 'wall' || p === 'glass') { // walls sit on grid lines facing you
+    const q = BM.rot % 2 === 1;
+    if (q) { x = Math.round(pt.x / 4) * 4; z = Math.floor(pt.z / 4) * 4 + 2; } else { z = Math.round(pt.z / 4) * 4; x = Math.floor(pt.x / 4) * 4 + 2; }
+  }
+  const y = Math.max(0, Math.round(surfaceBelow(x, pt.y + 1.2, z) * 2) / 2);
+  return { p, x, y, z, r: BM.rot, m: BM.mat };
+}
+function canPlace(pc) {
+  if (Math.abs(pc.x) > LAND - 5 || Math.abs(pc.z) > LAND - 5 || pc.y > 900) return false;
+  if (IN.active || AR.cur) return false;
+  // don't trap yourself
+  for (const b of pieceBoxes(pc)) { if (P.pos.x + 0.4 > b[0] && P.pos.x - 0.4 < b[3] && P.pos.z + 0.4 > b[2] && P.pos.z - 0.4 < b[5] && P.pos.y + 1.7 > b[1] && P.pos.y < b[4] - 0.1) return false; }
+  const k = keyOf(pc); if (BM.mine.some(r => keyOf(r.pc) === k)) return false;
+  return true;
+}
+function updateGhost() {
+  if (!BM.on) { if (BM.ghost) { scene.remove(BM.ghost); BM.ghost = null; } return; }
+  const pc = ghostSpotBM(), k = keyOf(pc) + ':' + BM.sel;
+  if (BM.ghostKey !== k) { if (BM.ghost) scene.remove(BM.ghost); BM.ghost = pieceMesh(pc, true); BM.ghostKey = k; }
+  BM.gspot = pc; BM.gok = canPlace(pc);
+  ghostMat.color.set(BM.gok ? 0x5eff9a : 0xff5a76);
+}
+function buildCost() { return RY.on ? 10 : PIECES[BM.sel].cost; }
+function doPlace() {
+  const pc = BM.gspot; if (!pc || !BM.gok) { AU.zap(160, 0.08, 0.05, 'square'); return; }
+  if (RY.on) { if (RY.mats < 10) { toast('Out of build materials — open chests', 'red'); return; } RY.mats -= 10; }
+  else { if (myBuilds().length >= BMAX) { toast(`Build limit reached (${BMAX} pieces) — remove some first`, 'red'); return; } if (G.credits < buildCost()) { toast(`Need ${buildCost()} CR`, 'red'); return; } G.credits -= buildCost(); }
+  const clean = { p: pc.p, x: pc.x, y: pc.y, z: pc.z, r: pc.r | 0, m: pc.m | 0 };
+  const rec = placePiece(clean, myId(), RY.on); BM.mine.push(rec);
+  if (!RY.on) { myBuilds().push(clean); saveGame(); }
+  if (mpOn()) send({ t: 'bld', id: myId(), o: 'add', pc: clean, ry: RY.on ? RY.id : 0 });
+  AU.zap(700, 0.05, 0.05, 'triangle'); emit(new THREE.Vector3(pc.x, pc.y + 1, pc.z), 10, COL.cyan, 6, 0.3, 1, 2);
+  if (RY.on) renderRoyaleHud(); renderBuildHud();
+}
+function doRemove() {
+  // remove the closest own piece along the aim ray
+  const o = camera.position, d = camera.getWorldDirection(new THREE.Vector3()); let best = null, bt = 14 + camS.dist;
+  for (const rec of BM.mine) for (const b of pieceBoxes(rec.pc)) { const t = rayBox(o, d, b); if (t !== null && t < bt) { bt = t; best = rec; } }
+  if (!best) { toast('Aim at one of your pieces to remove it', ''); return; }
+  removeMine(best, true);
+}
+function removeMine(rec, refund) {
+  unplace(rec); BM.mine.splice(BM.mine.indexOf(rec), 1);
+  if (!rec.royale) { const L = myBuilds(), k = keyOf(rec.pc), i = L.findIndex(q => keyOf(q) === k); if (i >= 0) L.splice(i, 1); if (refund) { const pce = PIECES.find(x => x.id === rec.pc.p); G.credits += pce ? pce.cost : 0; } saveGame(); }
+  else if (refund) RY.mats += 5;
+  if (mpOn()) send({ t: 'bld', id: myId(), o: 'del', k: keyOf(rec.pc) });
+  AU.zap(300, 0.06, 0.05, 'square'); renderBuildHud();
+}
+function rayBox(o, d, b) {
+  let tmin = 0, tmax = 1e9;
+  for (const [oi, di, lo, hi] of [[o.x, d.x, b[0], b[3]], [o.y, d.y, b[1], b[4]], [o.z, d.z, b[2], b[5]]]) {
+    if (Math.abs(di) < 1e-9) { if (oi < lo || oi > hi) return null; continue; }
+    let t1 = (lo - oi) / di, t2 = (hi - oi) / di; if (t1 > t2) [t1, t2] = [t2, t1]; tmin = Math.max(tmin, t1); tmax = Math.min(tmax, t2); if (tmin > tmax) return null;
+  }
+  return tmin;
+}
+// royale: bots shoot through cover by destroying it
+function bmDamageAlong(a, b, dmg) {
+  const d = new THREE.Vector3().subVectors(b, a), L = d.length(); d.normalize(); let best = null, bt = L;
+  const all = [...BM.mine, ...[].concat(...[...BM.remote.values()])];
+  for (const rec of all) { if (!rec.royale) continue; for (const bx of pieceBoxes(rec.pc)) { const t = rayBox(a, d, bx); if (t !== null && t < bt) { bt = t; best = rec; } } }
+  if (!best) return;
+  best.hp -= dmg; emit(a.clone().addScaledVector(d, bt), 6, COL.spark, 6, 0.3, 1, 2);
+  if (best.hp <= 0) { if (best.owner === myId()) removeMine(best, false); else { unplace(best); const L2 = BM.remote.get(best.owner); if (L2) L2.splice(L2.indexOf(best), 1); } explode(a.clone().addScaledVector(d, bt), 0.3); }
+}
+function bmClearRoyale() { for (const rec of BM.mine.slice()) if (rec.royale) { unplace(rec); BM.mine.splice(BM.mine.indexOf(rec), 1); } for (const L of BM.remote.values()) for (const rec of L.slice()) if (rec.royale) { unplace(rec); L.splice(L.indexOf(rec), 1); } }
+// load saved builds for this city
+function loadBuilds() { for (const rec of BM.mine.slice()) unplace(rec); BM.mine = []; for (const pc of myBuilds()) BM.mine.push(placePiece(pc, myId(), false)); }
+// HUD + toggling
+const bmHud = document.createElement('div'); bmHud.id = 'bmHud'; bmHud.className = 'hidden'; $('hud').appendChild(bmHud);
+function renderBuildHud() {
+  if (!BM.on) { bmHud.classList.add('hidden'); return; }
+  bmHud.innerHTML = `<div class="bm-t">BUILD MODE <small>${RY.on ? `${RY.mats} materials · 10 per piece` : `${G.credits.toLocaleString()} CR · ${myBuilds().length}/${BMAX} pieces`}</small></div>
+  <div class="bm-row">${PIECES.map((p, i) => `<div class="bm-p ${i === BM.sel ? 'on' : ''}"><kbd>${i + 1}</kbd><b>${p.n}</b><small>${RY.on ? 10 : p.cost}${RY.on ? '' : ' CR'}</small></div>`).join('')}</div>
+  <div class="bm-k">Click place · Right-click remove · R rotate · [ ] material: <b style="color:#${BMATS[BM.mat].c.toString(16).padStart(6, '0')}">${BMATS[BM.mat].n}</b> · C or Esc exit</div>`;
+  bmHud.classList.remove('hidden');
+}
+function setBuild(on) {
+  if (on && (P.mode !== 'foot' || IN.active || AR.cur || P.dead)) { toast(AR.cur ? 'No building in arenas' : IN.active ? 'No building indoors' : 'Build mode works on foot', 'red'); return; }
+  BM.on = on; BM.ghostKey = null; if (!on) updateGhost(); renderBuildHud();
+  if (on) toast('Build mode: click to place, right-click to remove, 1–6 choose a piece', '');
+}
+addEventListener('keydown', (e) => {
+  if (!running || paused) return;
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+  if (e.code === 'KeyC' && P.mode === 'foot' && !e.repeat) { e.stopImmediatePropagation(); setBuild(!BM.on); return; }
+  if (!BM.on) return;
+  const stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+  const i = PIECES.findIndex(p => p.key === e.code); if (i >= 0) { stop(); BM.sel = i; BM.ghostKey = null; renderBuildHud(); return; }
+  if (e.code === 'KeyR') { stop(); BM.rot = (BM.rot + 1) % 4; BM.ghostKey = null; return; }
+  if (e.code === 'BracketRight' || e.code === 'BracketLeft') { stop(); BM.mat = (BM.mat + (e.code === 'BracketRight' ? 1 : BMATS.length - 1)) % BMATS.length; renderBuildHud(); return; }
+  if (e.code === 'Escape') { stop(); setBuild(false); }
+}, true);
+renderer.domElement.addEventListener('mousedown', (e) => {
+  if (!BM.on || !running || paused || !document.pointerLockElement) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  if (e.button === 0) doPlace(); else if (e.button === 2) doRemove();
+}, true);
+const _updateFiringBM = updateFiring;
+updateFiring = function (dt) {
+  if (BM.on && (P.mode !== 'foot' || P.dead || IN.active || AR.cur)) setBuild(false);
+  updateGhost();
+  if (BM.on) { if (mouseDown && TOUCH.on) { if (!BM.latch) { BM.latch = true; doPlace(); } } else BM.latch = false; if (!TOUCH.on) mouseDown = false; return; }
+  return _updateFiringBM(dt);
+};
+// multiplayer: share builds
+const _onMsgBM = onMsg;
+onMsg = function (m, c) {
+  if (m && (m.t === 'bld' || m.t === 'blds')) {
+    if (MP.role === 'host' && c) { m.id = c.peer; send(m, c.peer); }
+    if (m.id === myId()) return;
+    const L = BM.remote.get(m.id) || []; BM.remote.set(m.id, L);
+    const ok = (pc) => isObj(pc) && PIECES.some(x => x.id === pc.p) && [pc.x, pc.y, pc.z].every(Number.isFinite) && Math.abs(pc.x) < 20000 && Math.abs(pc.z) < 20000 && pc.y >= -5 && pc.y < 2000;
+    if (m.t === 'blds' && Array.isArray(m.list)) { for (const rec of L.splice(0)) unplace(rec); for (const pc of m.list.slice(0, BMAX)) if (ok(pc)) L.push(placePiece({ p: pc.p, x: +pc.x, y: +pc.y, z: +pc.z, r: pc.r | 0, m: clamp(pc.m | 0, 0, BMATS.length - 1) }, m.id, false)); }
+    if (m.t === 'bld' && m.o === 'add' && ok(m.pc) && L.length < BMAX + 100) L.push(placePiece({ p: m.pc.p, x: +m.pc.x, y: +m.pc.y, z: +m.pc.z, r: m.pc.r | 0, m: clamp(m.pc.m | 0, 0, BMATS.length - 1) }, m.id, !!m.ry));
+    if (m.t === 'bld' && m.o === 'del') { const i = L.findIndex(r => keyOf(r.pc) === m.k); if (i >= 0) { unplace(L[i]); L.splice(i, 1); } }
+    return;
+  }
+  return _onMsgBM(m, c);
+};
+setInterval(() => { // send my builds to anyone new in the room
+  if (!mpOn() || !running) return;
+  let fresh = false; for (const id of MP.players.keys()) if (!BM.sentTo.has(id)) { BM.sentTo.add(id); fresh = true; }
+  if (fresh && myBuilds().length) send({ t: 'blds', id: myId(), list: myBuilds() });
+}, 2000);
+const _dropPlayerBM = dropPlayer;
+dropPlayer = function (id) { const L = BM.remote.get(id); if (L) { for (const rec of L) unplace(rec); BM.remote.delete(id); } BM.sentTo.delete(id); return _dropPlayerBM(id); };
+const _startGameBM = startGame;
+startGame = function () { _startGameBM(); try { loadBuilds(); } catch (e) { console.error('builds', e); } };
+KB.KeyC = ['ability', { f: 'Build', j: 'Down' }, { f: 'Build mode: place walls, floors, ramps, blocks, glass and lights anywhere (1–6 choose, R rotate, [ ] material).', j: 'Fly the hover jet downward.' }, 'fj'];
+Object.assign(window.__AETH, { startGame, BM, setBuild, doPlace, doRemove, PIECES, loadBuilds, bmDamageAlong });
+
+// ================= PETS (hatch eggs, equip up to 3 companions with bonuses) + DAILY ITEM SHOP =================
+const RAR = [
+  { n: 'Common', col: '#c9d2dc' }, { n: 'Uncommon', col: '#7dff8a' }, { n: 'Rare', col: '#5ec8ff' },
+  { n: 'Epic', col: '#b48cff' }, { n: 'Legendary', col: '#ffc24f' }, { n: 'Mythic', col: '#ff5ad8' },
+];
+const PETS = [
+  { id: 'byte', n: 'Byte', r: 0, t: 'cube', c: '#9fd8ff', b: { cr: 2 } }, { id: 'puff', n: 'Puff', r: 0, t: 'slime', c: '#7dff8a', b: { xp: 2 } },
+  { id: 'pip', n: 'Pip', r: 0, t: 'chick', c: '#ffe36b', b: { cr: 2 } }, { id: 'nib', n: 'Nib', r: 0, t: 'mouse', c: '#c9b8a8', b: { xp: 2 } },
+  { id: 'fizz', n: 'Fizz', r: 1, t: 'jelly', c: '#ff8ad8', b: { cr: 4 } }, { id: 'hoot', n: 'Hoot', r: 1, t: 'owl', c: '#a87a52', b: { xp: 4 } },
+  { id: 'sprocket', n: 'Sprocket', r: 1, t: 'ufo', c: '#c9d2dc', b: { cr: 3, xp: 2 } }, { id: 'ember', n: 'Ember', r: 2, t: 'fox', c: '#ff8a3d', b: { cr: 6 } },
+  { id: 'glimmer', n: 'Glimmer', r: 2, t: 'orb', c: '#5ee7ff', b: { xp: 6 } }, { id: 'tumble', n: 'Tumble', r: 2, t: 'cat', c: '#8a8f98', b: { cr: 4, xp: 3 } },
+  { id: 'nimbus', n: 'Nimbus', r: 3, t: 'cloud', c: '#f2f6ff', b: { cr: 8, xp: 4 } }, { id: 'volt', n: 'Volt', r: 3, t: 'cube', c: '#ffd36b', b: { cr: 10 } },
+  { id: 'aqua', n: 'Aqua', r: 3, t: 'jelly', c: '#4fc3ff', b: { xp: 10 } }, { id: 'drako', n: 'Drako', r: 4, t: 'dragon', c: '#4fe08a', b: { cr: 14, xp: 6 } },
+  { id: 'aurum', n: 'Aurum', r: 4, t: 'owl', c: '#d4a73a', b: { cr: 18 } }, { id: 'nova', n: 'Nova', r: 4, t: 'orb', c: '#ff5ad8', b: { xp: 18 } },
+  { id: 'cosmo', n: 'Cosmo', r: 5, t: 'dragon', c: '#7a4fd0', b: { cr: 25, xp: 15 } }, { id: 'solaris', n: 'Solaris', r: 5, t: 'phoenix', c: '#ffb347', b: { cr: 30, xp: 20 } },
+];
+const EGGS = [
+  { id: 'basic', n: 'City Egg', cr: 2500, col: '#c9d2dc', w: [52, 30, 13, 4.2, 0.75, 0.05] },
+  { id: 'neon', n: 'Neon Egg', cr: 15000, col: '#5ee7ff', w: [20, 34, 28, 13, 4.6, 0.4] },
+  { id: 'celestial', n: 'Celestial Egg', cr: 80000, col: '#ff5ad8', w: [0, 10, 34, 34, 19, 3] },
+];
+G.pets = Array.isArray(G.pets) ? G.pets.filter(p => isObj(p) && PETS.some(x => x.id === p.id)).slice(0, 80) : [];
+G.petEq = Array.isArray(G.petEq) ? G.petEq.filter(u => G.pets.some(p => p.u === u)).slice(0, 3) : [];
+const petDef = (id) => PETS.find(p => p.id === id);
+const petBonus = (k) => Math.min(60, G.petEq.reduce((s, u) => { const p = G.pets.find(x => x.u === u); const d = p && petDef(p.id); return s + (d && d.b[k] || 0); }, 0));
+const petCode = () => G.petEq.map(u => { const p = G.pets.find(x => x.u === u); return p ? p.id : ''; }).filter(Boolean).join(',');
+// bonuses: credits and XP
+const _earnP = earn;
+earn = function (n, src, cls, msg, boosted) { const b = petBonus('cr'); if (b && n > 0) n = n * (1 + b / 100); return _earnP(n, src, cls, msg, boosted); };
+const _gainXPP = gainXP; gainXP = function (x) { const b = petBonus('xp'); return _gainXPP(b ? x * (1 + b / 100) : x); };
+// ---- pet models ----
+function makePetModel(def) {
+  const g = new THREE.Group(), col = new THREE.Color(def.c);
+  const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.45, metalness: 0.1 }, o));
+  const body = M(col), dark = M(0x15181c), eyeM = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 2.6, 3) });
+  const glowM = new THREE.MeshBasicMaterial({ color: col.clone().multiplyScalar(2.2) });
+  const S = (r, m, x, y, z, sx = 1, sy = 1, sz = 1) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); g.add(o); return o; };
+  const Bx = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); g.add(o); return o; };
+  const C = (r, h, m, x, y, z, rx = 0, rz = 0) => { const o = new THREE.Mesh(new THREE.ConeGeometry(r, h, 10), m); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); g.add(o); return o; };
+  const eyes = (y, z, s = 0.06, dx = 0.11) => { S(s, eyeM, -dx, y, z); S(s, eyeM, dx, y, z); };
+  const wings = [];
+  switch (def.t) {
+    case 'cube': Bx(0.42, 0.42, 0.42, body, 0, 0, 0); Bx(0.3, 0.12, 0.02, dark, 0, 0.05, 0.22); eyes(0.05, 0.235, 0.04, 0.07); C(0.03, 0.2, dark, 0, 0.3, 0); S(0.05, glowM, 0, 0.42, 0); break;
+    case 'slime': S(0.28, M(col, { transparent: true, opacity: 0.85, roughness: 0.1 }), 0, 0, 0, 1, 0.75, 1); eyes(0.05, 0.22); break;
+    case 'chick': S(0.22, body, 0, 0, 0); S(0.15, body, 0, 0.25, 0.05); C(0.05, 0.12, M(0xff8a3d), 0, 0.24, 0.22, Math.PI / 2); eyes(0.3, 0.17, 0.035, 0.07); break;
+    case 'mouse': S(0.22, body, 0, 0, 0, 1, 0.85, 1.2); S(0.1, body, -0.15, 0.2, 0); S(0.1, body, 0.15, 0.2, 0); eyes(0.06, 0.24, 0.035, 0.08); S(0.04, M(0xff8ab0), 0, 0, 0.28); break;
+    case 'jelly': S(0.26, M(col, { transparent: true, opacity: 0.75, emissive: col, emissiveIntensity: 0.4 }), 0, 0.05, 0, 1, 0.8, 1); for (let k = 0; k < 5; k++) { const a = k / 5 * TAU; const t = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.01, 0.4), glowM); t.position.set(Math.cos(a) * 0.15, -0.25, Math.sin(a) * 0.15); g.add(t); } eyes(0.08, 0.22, 0.04, 0.08); break;
+    case 'owl': S(0.26, body, 0, 0, 0, 1, 1.15, 1); S(0.09, M(0xffffff), -0.1, 0.12, 0.2); S(0.09, M(0xffffff), 0.1, 0.12, 0.2); S(0.045, dark, -0.1, 0.12, 0.28); S(0.045, dark, 0.1, 0.12, 0.28); C(0.04, 0.1, M(0xffb347), 0, 0.02, 0.27, Math.PI / 2); C(0.05, 0.14, body, -0.15, 0.32, 0, 0, 0.3); C(0.05, 0.14, body, 0.15, 0.32, 0, 0, -0.3); wings.push(Bx(0.05, 0.3, 0.2, body, -0.28, 0, 0), Bx(0.05, 0.3, 0.2, body, 0.28, 0, 0)); break;
+    case 'ufo': S(0.3, M(0x9aa4ae, { metalness: 0.9, roughness: 0.2 }), 0, 0, 0, 1, 0.3, 1); S(0.15, M(col, { transparent: true, opacity: 0.6 }), 0, 0.08, 0); for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; S(0.03, glowM, Math.cos(a) * 0.27, -0.02, Math.sin(a) * 0.27); } break;
+    case 'fox': S(0.2, body, 0, 0, 0, 1, 0.9, 1.3); S(0.15, body, 0, 0.12, 0.22); C(0.06, 0.15, body, -0.08, 0.28, 0.2); C(0.06, 0.15, body, 0.08, 0.28, 0.2); C(0.05, 0.1, M(0xffffff), 0, 0.08, 0.38, Math.PI / 2); S(0.1, M(0xffffff), 0, 0.05, -0.35, 0.7, 0.7, 1.6); eyes(0.15, 0.34, 0.03, 0.06); break;
+    case 'orb': S(0.22, glowM, 0, 0, 0); { const r = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.02, 8, 40), M(col, { emissive: col, emissiveIntensity: 1 })); r.rotation.x = 1.2; g.add(r); wings.push(r); } break;
+    case 'cat': S(0.2, body, 0, 0, 0, 1, 0.9, 1.2); S(0.16, body, 0, 0.15, 0.18); C(0.06, 0.12, body, -0.09, 0.32, 0.18); C(0.06, 0.12, body, 0.09, 0.32, 0.18); eyes(0.18, 0.32, 0.035, 0.065); { const t = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.02, 0.4), body); t.position.set(0, 0.15, -0.3); t.rotation.x = -0.6; g.add(t); } break;
+    case 'cloud': S(0.2, M(col), 0, 0, 0); S(0.15, M(col), -0.2, -0.03, 0); S(0.15, M(col), 0.2, -0.03, 0); S(0.13, M(col), 0, 0.12, 0); eyes(0.02, 0.19, 0.035, 0.07); break;
+    case 'dragon': S(0.22, body, 0, 0, 0, 1, 0.9, 1.4); S(0.14, body, 0, 0.18, 0.28); C(0.04, 0.14, M(0xf2e8c9), -0.07, 0.33, 0.26, -0.4); C(0.04, 0.14, M(0xf2e8c9), 0.07, 0.33, 0.26, -0.4); eyes(0.22, 0.4, 0.03, 0.06); wings.push(Bx(0.5, 0.03, 0.25, M(col.clone().multiplyScalar(0.7)), -0.35, 0.1, 0), Bx(0.5, 0.03, 0.25, M(col.clone().multiplyScalar(0.7)), 0.35, 0.1, 0)); { const t = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.45, 8), body); t.position.set(0, 0, -0.45); t.rotation.x = -Math.PI / 2; g.add(t); } break;
+    case 'phoenix': S(0.2, M(col, { emissive: col, emissiveIntensity: 0.8 }), 0, 0, 0, 1, 1, 1.3); S(0.12, M(col, { emissive: col, emissiveIntensity: 0.8 }), 0, 0.16, 0.2); C(0.04, 0.1, M(0xffe36b), 0, 0.14, 0.33, Math.PI / 2); eyes(0.2, 0.3, 0.03, 0.06); wings.push(Bx(0.6, 0.03, 0.3, glowM, -0.4, 0.05, 0), Bx(0.6, 0.03, 0.3, glowM, 0.4, 0.05, 0)); for (let k = 0; k < 3; k++) C(0.04, 0.3, glowM, (k - 1) * 0.08, 0.05, -0.38, -Math.PI / 2); break;
+  }
+  if (def.r >= 4) { const halo = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.015, 6, 40).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(RAR[def.r].col).multiplyScalar(2.4), transparent: true, opacity: 0.8 })); halo.position.y = -0.35; g.add(halo); }
+  g.scale.setScalar(1.1); scene.add(g); return { g, wings, def };
+}
+const PET_RT = { mine: [], code: '' };
+function syncMyPets() {
+  const code = petCode(); if (PET_RT.code === code) return; PET_RT.code = code;
+  for (const p of PET_RT.mine) { scene.remove(p.g); p.g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
+  PET_RT.mine = code ? code.split(',').map(id => { const m = makePetModel(petDef(id)); m.g.position.copy(P.pos); return m; }) : [];
+}
+function stepPets(list, pos, yaw, dt, t, hidden) {
+  list.forEach((pm, i) => {
+    pm.g.visible = !hidden;
+    const side = (i - (list.length - 1) / 2) * 1.3, back = 1.6 + (i === 1 ? 0.5 : 0);
+    const tx = pos.x - Math.sin(yaw) * back + Math.cos(yaw) * side, tz = pos.z - Math.cos(yaw) * back - Math.sin(yaw) * side;
+    const ty = pos.y + 1.6 + Math.sin(t * 3 + i) * 0.15 + (['chick', 'mouse', 'cat', 'fox', 'slime'].includes(pm.def.t) ? -1.2 : 0);
+    const k = 1 - Math.exp(-6 * dt); pm.g.position.x += (tx - pm.g.position.x) * k; pm.g.position.z += (tz - pm.g.position.z) * k; pm.g.position.y += (Math.max(ty, pos.y + 0.25) - pm.g.position.y) * k;
+    pm.g.rotation.y = dampAng(pm.g.rotation.y, Math.atan2(pos.x - pm.g.position.x, pos.z - pm.g.position.z) + Math.PI * 0, 6, dt);
+    for (const w of pm.wings) { if (w.geometry.type === 'TorusGeometry') w.rotation.z += dt * 2; else w.rotation.z = Math.sin(t * 12) * 0.5 * Math.sign(w.position.x); }
+  });
+}
+const REMOTE_PETS = new Map();
+let petLast = performance.now();
+setInterval(() => {
+  if (!running) return;
+  const now = performance.now(), dt = Math.min(0.1, (now - petLast) / 1000); petLast = now; const t = now / 1000;
+  syncMyPets();
+  const yaw = P.mode === 'foot' ? P.yaw : P.veh ? P.veh.yaw : 0;
+  stepPets(PET_RT.mine, curPos(), yaw, dt, t, P.dead || P.mode === 'jet');
+  for (const [id, p] of MP.players) {
+    const code = p.s && typeof p.s.pt === 'string' ? p.s.pt.slice(0, 60) : '';
+    let rp = REMOTE_PETS.get(id);
+    if (!rp || rp.code !== code) { if (rp) for (const m of rp.list) scene.remove(m.g); rp = { code, list: code ? code.split(',').filter(petDef).slice(0, 3).map(x => makePetModel(petDef(x))) : [] }; REMOTE_PETS.set(id, rp); }
+    stepPets(rp.list, p.pos, p.yaw, dt, t, !p.s || p.s.d || p.s.m === 'j');
+  }
+  for (const [id, rp] of REMOTE_PETS) if (!MP.players.has(id)) { for (const m of rp.list) scene.remove(m.g); REMOTE_PETS.delete(id); }
+}, 33);
+function hatch(egg) {
+  if (G.credits < egg.cr) { toast(`The ${egg.n} costs ${egg.cr.toLocaleString()} CR`, 'red'); return null; }
+  if (G.pets.length >= 80) { toast('Your pet inventory is full (80) — release some first', 'red'); return null; }
+  G.credits -= egg.cr;
+  let r = 0, roll = Math.random() * egg.w.reduce((a, b) => a + b, 0); for (let i = 0; i < egg.w.length; i++) { roll -= egg.w[i]; if (roll <= 0) { r = i; break; } }
+  const pool = PETS.filter(p => p.r === r), def = pool[Math.floor(Math.random() * pool.length)];
+  const pet = { u: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), id: def.id };
+  G.pets.push(pet); if (G.petEq.length < 3) G.petEq.push(pet.u); saveGame();
+  if (r >= 4) { feedLine(`<b>${escH(MP.name || 'You')}</b> hatched a <span style="color:${RAR[r].col}">${RAR[r].n} ${def.n}</span>!`); if (mpOn()) send({ t: 'chat', id: myId(), x: `hatched a ${RAR[r].n} ${def.n}!` }); }
+  AU.chime(600 + r * 150, 900 + r * 200); seasonXP(40 + r * 40);
+  return { pet, def };
+}
+// ---- Hub tabs: Pets + Item Shop ----
+HUB_TABS.splice(1, 0, ['shop', 'Item Shop'], ['pets', 'Pets']);
+const PETUI = { reveal: null };
+function renderPetsTab() {
+  const eq = G.petEq;
+  let h = `<div class="pet-eggs">${EGGS.map(e => `<div class="pet-egg" style="--ec:${e.col}"><div class="egg-shape"></div><b>${e.n}</b><span>${e.cr.toLocaleString()} CR</span><small>${e.w.map((w, i) => w ? `<i style="color:${RAR[i].col}">${RAR[i].n} ${w}%</i>` : '').filter(Boolean).join(' · ')}</small><button class="btn" data-egg="${e.id}">HATCH</button></div>`).join('')}</div>`;
+  if (PETUI.reveal) { const { def } = PETUI.reveal; h += `<div class="pet-reveal" style="--rc:${RAR[def.r].col}"><small>YOU HATCHED</small><b>${def.n}</b><span>${RAR[def.r].n} · ${bonusText(def)}</span></div>`; }
+  h += `<h3>YOUR PETS <small>${G.pets.length}/80 · equip up to 3 · bonuses now: +${petBonus('cr')}% credits, +${petBonus('xp')}% XP (max 60% each)</small></h3>`;
+  const sorted = G.pets.slice().sort((a, b) => petDef(b.id).r - petDef(a.id).r);
+  h += sorted.length ? `<div class="pet-grid">${sorted.map(p => { const d = petDef(p.id), on = eq.includes(p.u); return `<div class="pet-card ${on ? 'on' : ''}" style="--rc:${RAR[d.r].col}"><b>${d.n}</b><span>${RAR[d.r].n}</span><small>${bonusText(d)}</small><div><button class="btn ${on ? '' : 'ghost'}" data-peq="${p.u}">${on ? 'UNEQUIP' : 'EQUIP'}</button><button class="btn ghost" data-prl="${p.u}" title="Release for ${releaseValue(d)} CR">✕</button></div></div>`; }).join('')}</div>` : '<div class="note">No pets yet — hatch an egg!</div>';
+  return h + '<div class="note">Pets follow you around (friends see them in multiplayer). Releasing a pet gives back some credits.</div>';
+}
+const bonusText = (d) => [d.b.cr ? `+${d.b.cr}% credits` : '', d.b.xp ? `+${d.b.xp}% XP` : ''].filter(Boolean).join(' · ');
+const releaseValue = (d) => [150, 400, 1200, 3500, 9000, 25000][d.r];
+function bindPetsTab() {
+  document.querySelectorAll('[data-egg]').forEach(b => b.onclick = () => { const e = EGGS.find(x => x.id === b.dataset.egg); const r = hatch(e); if (r) { PETUI.reveal = r; renderHub(); } });
+  document.querySelectorAll('[data-peq]').forEach(b => b.onclick = () => { const u = b.dataset.peq, i = G.petEq.indexOf(u); if (i >= 0) G.petEq.splice(i, 1); else { if (G.petEq.length >= 3) G.petEq.shift(); G.petEq.push(u); } saveGame(); renderHub(); });
+  document.querySelectorAll('[data-prl]').forEach(b => b.onclick = () => { const u = b.dataset.prl, p = G.pets.find(x => x.u === u); if (!p) return; const d = petDef(p.id); G.pets.splice(G.pets.indexOf(p), 1); const i = G.petEq.indexOf(u); if (i >= 0) G.petEq.splice(i, 1); G.credits += releaseValue(d); saveGame(); toast(`Released ${d.n} · +${releaseValue(d).toLocaleString()} CR`, ''); renderHub(); });
+}
+// ---- Item Shop: shop-only cosmetics, 6 rotate every day ----
+const SHOP_ITEMS = [
+  ['suit', 'galaxy', 'Galaxy', '#2a2f7a', 6000], ['suit', 'lava', 'Lava', '#c2401f', 5500], ['suit', 'mint', 'Mint', '#7fe0b8', 4000], ['suit', 'glacier', 'Glacier', '#bfe6ff', 4500],
+  ['suit', 'toxic', 'Toxic', '#8fdc2a', 5000], ['suit', 'sakura', 'Sakura', '#f4a6c4', 5000], ['suit', 'carbon', 'Carbon', '#2b2e33', 6500], ['suit', 'sunset', 'Sunset', '#ff7a45', 5000],
+  ['visor', 'prism', 'Prism', [3, 1.2, 3.2], 3500], ['visor', 'ember', 'Ember', [3.4, 1.3, 0.3], 3000], ['visor', 'aqua', 'Aqua', [0.3, 3, 2.6], 3000],
+  ['hat', 'santa', 'Holiday Hat', null, 4500], ['hat', 'antlers', 'Antlers', null, 4500], ['hat', 'headphones', 'Headphones', null, 5000], ['hat', 'wizard', 'Wizard Hat', null, 6000], ['hat', 'propeller', 'Propeller Cap', null, 4000],
+  ['back', 'katana', 'Katana', null, 7000], ['back', 'guitar', 'Neon Guitar', null, 7500], ['back', 'banner', 'Crew Banner', null, 5000],
+  ['trail', 'snow', 'Snowfall', [3.2, 3.4, 3.6], 3500], ['trail', 'void', 'Void', [1.2, 0.3, 2.6], 4000], ['trail', 'sunset', 'Sunset', [3.6, 1.4, 0.8], 3500],
+  ['car', 'galaxy', 'Galaxy Paint', '#2a2f7a', 4500], ['car', 'pinkchrome', 'Pink Chrome', '#ff6fcf', 5000], ['car', 'matte', 'Matte Black', '#1a1c20', 4000],
+];
+for (const [slot, id, name, val, price] of SHOP_ITEMS) {
+  const it = { slot, id, name, req: { shop: price } };
+  if (slot === 'suit' || slot === 'car') it.col = val; if (slot === 'visor') it.glow = val; if (slot === 'trail') it.col = val;
+  COSM.push(it); if (slot === 'car') COSM.push({ ...it, slot: 'jet' });
+}
+function todaysShop() {
+  const rnd = seeded(dayIndex() * 7919 + 13), pool = SHOP_ITEMS.slice(), out = [];
+  while (out.length < 6 && pool.length) out.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
+  // one shop-only item is always a holiday piece in December
+  if (new Date().getMonth() === 11 && !out.some(x => ['santa', 'antlers', 'snow'].includes(x[1]))) out[5] = SHOP_ITEMS.find(x => x[1] === (dayIndex() % 2 ? 'santa' : 'antlers'));
+  return out;
+}
+function renderShopTab() {
+  const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1), left = Math.max(0, next - now);
+  const hh = Math.floor(left / 3600000), mm = Math.floor(left % 3600000 / 60000);
+  return `<h3>TODAY'S ITEM SHOP <small>new items in ${hh}h ${mm}m · shop items only show up here</small></h3><div class="shop-grid">${todaysShop().map(([slot, id, name, val, price]) => {
+    const own = G.owned.includes(`${slot}:${id}`); const sw = slot === 'visor' || slot === 'trail' ? `rgb(${val.map(v => Math.min(255, v * 70)).join(',')})` : typeof val === 'string' ? val : '#5ee7ff';
+    return `<div class="shop-card ${own ? 'own' : ''}" style="--sc:${sw}"><div class="shop-sw"></div><b>${name}</b><span>${{ suit: 'Suit', visor: 'Visor', hat: 'Helmet', back: 'Back', trail: 'Jet trail', car: 'Car & jet paint' }[slot]}</span>${own ? '<button class="btn ghost" disabled>OWNED</button>' : `<button class="btn" data-buy="${slot}:${id}">${price.toLocaleString()} CR</button>`}</div>`;
+  }).join('')}</div><div class="note">Bought items go to your Wardrobe tab. Come back tomorrow for different items.</div>`;
+}
+function bindShopTab() {
+  document.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
+    const [slot, id] = b.dataset.buy.split(':'), it = SHOP_ITEMS.find(x => x[0] === slot && x[1] === id); if (!it) return;
+    if (G.credits < it[4]) { toast(`Need ${it[4].toLocaleString()} CR`, 'red'); return; }
+    G.credits -= it[4]; G.owned.push(`${slot}:${id}`); if (slot === 'car') G.owned.push(`jet:${id}`);
+    G.look[slot] = id; applyLook(PM, lookCode()); if (P.veh) paintVehicle(P.veh); saveGame();
+    toast(`Bought ${it[2]} — equipped`, 'gold'); AU.chime(880, 1320); renderHub();
+  });
+}
+const _renderHubP = renderHub;
+renderHub = function () {
+  _renderHubP();
+  if (HUB.tab === 'pets') { $('hubBody').innerHTML = renderPetsTab(); bindPetsTab(); }
+  if (HUB.tab === 'shop') { $('hubBody').innerHTML = renderShopTab(); bindShopTab(); }
+};
+// extra cosmetics geometry for the new hats/backs
+const _applyLookP = applyLook;
+applyLook = function (m, code) {
+  _applyLookP(m, code); if (!m || !m.extras) return;
+  const [, , ha, ba] = String(code || '').split('.'); const ex = m.extras;
+  const add = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.castShadow = true; ex.add(o); return o; };
+  const red = new THREE.MeshStandardMaterial({ color: 0xc8202e, roughness: 0.7 }), white = new THREE.MeshStandardMaterial({ color: 0xf6f6f2, roughness: 0.9 }), dk = m.dark;
+  if (ha === 'santa') { add(new THREE.ConeGeometry(0.17, 0.4, 16), red, 0, 2.04, -0.03, -0.35); add(new THREE.TorusGeometry(0.16, 0.05, 8, 20).rotateX(Math.PI / 2), white, 0, 1.87, 0); add(new THREE.SphereGeometry(0.06, 10, 8), white, 0, 2.2, -0.13); }
+  if (ha === 'antlers') { const br = new THREE.MeshStandardMaterial({ color: 0x8a5a2b, roughness: 0.8 }); for (const s of [-1, 1]) { add(new THREE.CylinderGeometry(0.02, 0.025, 0.3), br, s * 0.12, 2.0, 0, 0, 0, -s * 0.4); add(new THREE.CylinderGeometry(0.015, 0.02, 0.14), br, s * 0.2, 2.08, 0.02, 0, 0, s * 0.6); } add(new THREE.SphereGeometry(0.04, 8, 6), red, 0, 1.6, 0.2); }
+  if (ha === 'headphones') { add(new THREE.TorusGeometry(0.19, 0.025, 8, 24, Math.PI), dk, 0, 1.72, 0); for (const s of [-1, 1]) add(new THREE.CylinderGeometry(0.08, 0.08, 0.06, 14).rotateZ(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x5ee7ff, emissive: 0x2a8aa0 }), s * 0.19, 1.62, 0); }
+  if (ha === 'wizard') { const pu = new THREE.MeshStandardMaterial({ color: 0x3a2a8a, roughness: 0.7 }); add(new THREE.ConeGeometry(0.2, 0.55, 16), pu, 0, 2.12, 0, -0.15); add(new THREE.CylinderGeometry(0.32, 0.32, 0.03, 24), pu, 0, 1.86, 0); add(new THREE.OctahedronGeometry(0.05), new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 2.8, 0.8) }), 0.08, 2.1, 0.15); }
+  if (ha === 'propeller') { add(new THREE.SphereGeometry(0.18, 16, 8, 0, TAU, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x3d7ad8 }), 0, 1.84, 0); const pr = add(new THREE.BoxGeometry(0.4, 0.01, 0.05), new THREE.MeshStandardMaterial({ color: 0xffd36b }), 0, 2.04, 0); pr.userData.spin = 1; ex.userData.spin = pr; }
+  if (ba === 'katana') { add(new THREE.BoxGeometry(0.04, 1.1, 0.08), new THREE.MeshStandardMaterial({ color: 0xdfe6ee, metalness: 1, roughness: 0.2 }), 0.1, 1.25, -0.3, 0, 0, 0.6); add(new THREE.BoxGeometry(0.06, 0.25, 0.06), dk, -0.2, 0.85, -0.3, 0, 0, 0.6); }
+  if (ba === 'guitar') { add(new THREE.BoxGeometry(0.35, 0.45, 0.06), new THREE.MeshStandardMaterial({ color: 0xff4fd8, emissive: 0x801a6a }), 0, 1.1, -0.32, 0, 0, 0.5); add(new THREE.BoxGeometry(0.05, 0.6, 0.04), dk, 0.2, 1.5, -0.32, 0, 0, 0.5); }
+  if (ba === 'banner') { add(new THREE.CylinderGeometry(0.015, 0.015, 1.4), dk, 0.15, 1.6, -0.3); add(new THREE.BoxGeometry(0.4, 0.3, 0.01), new THREE.MeshStandardMaterial({ color: G.crew ? G.crew.col : '#5ee7ff', emissive: G.crew ? G.crew.col : '#5ee7ff', emissiveIntensity: 0.3 }), 0.36, 2.1, -0.3); }
+};
+setInterval(() => { if (PM && PM.extras && PM.extras.userData.spin) PM.extras.userData.spin.rotation.y += 0.5; }, 33);
+ACH.push({ id: 'pet1', n: 'Pet Parent', d: 'Hatch your first pet', f: () => G.pets.length >= 1 }, { id: 'petleg', n: 'Legendary Tamer', d: 'Own a Legendary or Mythic pet', f: () => G.pets.some(p => petDef(p.id).r >= 4) }, { id: 'build50', n: 'Architect', d: 'Have 50 build pieces in one city', f: () => Object.values(G.builds || {}).some(l => Array.isArray(l) && l.length >= 50) });
+// save codes carry pets, builds and royale stats
+const _hubFromSaveP = hubFromSave;
+hubFromSave = function (g, merge) {
+  _hubFromSaveP(g, merge);
+  const pets = Array.isArray(g.pets) ? g.pets.filter(p => isObj(p) && petDef(p.id) && typeof p.u === 'string').map(p => ({ u: p.u.slice(0, 20), id: p.id })) : [];
+  if (!merge) { G.pets = pets.slice(0, 80); G.petEq = Array.isArray(g.petEq) ? g.petEq.filter(u => G.pets.some(p => p.u === u)).slice(0, 3) : []; }
+  else for (const p of pets) if (G.pets.length < 80 && !G.pets.some(x => x.u === p.u)) G.pets.push(p);
+  if (isObj(g.builds)) for (const k in g.builds) if (CITY_SIZES[k] && Array.isArray(g.builds[k])) { const clean = g.builds[k].filter(pc => isObj(pc) && PIECES.some(x => x.id === pc.p) && [pc.x, pc.y, pc.z].every(Number.isFinite)).slice(0, BMAX).map(pc => ({ p: pc.p, x: +pc.x, y: +pc.y, z: +pc.z, r: pc.r | 0, m: clamp(pc.m | 0, 0, BMATS.length - 1) })); if (!merge || !(G.builds[k] || []).length) G.builds[k] = clean; }
+  G.royaleWins = merge ? Math.max(G.royaleWins | 0, g.royaleWins | 0) : Math.max(0, g.royaleWins | 0);
+  if (Number.isFinite(+g.royaleBest)) G.royaleBest = merge ? Math.min(G.royaleBest || 99, +g.royaleBest) : +g.royaleBest;
+  saveGame(); if (running) loadBuilds();
+};
+Object.assign(window.__AETH, { renderHub, applyLook, PETS, EGGS, hatch, petBonus, petCode, todaysShop, PET_RT });
 
 </script>
 </body>
