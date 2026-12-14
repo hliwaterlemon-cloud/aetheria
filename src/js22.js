@@ -152,7 +152,7 @@ function renderBuildHud() {
   if (!BM.on) { bmHud.classList.add('hidden'); return; }
   bmHud.innerHTML = `<div class="bm-t">BUILD MODE <small>${RY.on ? `${RY.mats} materials · 10 per piece` : `${G.credits.toLocaleString()} CR · ${myBuilds().length}/${BMAX} pieces`}</small></div>
   <div class="bm-row">${PIECES.map((p, i) => `<div class="bm-p ${i === BM.sel ? 'on' : ''}"><kbd>${i + 1}</kbd><b>${p.n}</b><small>${RY.on ? 10 : p.cost}${RY.on ? '' : ' CR'}</small></div>`).join('')}</div>
-  <div class="bm-k">${['wall', 'glass', 'ramp'].includes(PIECES[BM.sel].id) ? `Faces where you look · <b>R</b> turns it (now ${['straight', 'right', 'back', 'left'][BM.rot]}) · ` : 'No turning needed for this piece · '}Click place · Right-click remove · [ ] material: <b style="color:#${BMATS[BM.mat].c.toString(16).padStart(6, '0')}">${BMATS[BM.mat].n}</b> · C or Esc exit</div>`;
+  <div class="bm-k">${['wall', 'glass', 'ramp'].includes(PIECES[BM.sel].id) ? `Faces where you look · <b>R</b> turns it (now ${['straight', 'right', 'back', 'left'][BM.rot]}) · ` : 'No turning needed for this piece · '}Click place · Right-click remove · [ ] material: <b style="color:#${BMATS[BM.mat].c.toString(16).padStart(6, '0')}">${BMATS[BM.mat].n}</b> · C or Delete exit</div>`;
   bmHud.classList.remove('hidden');
 }
 function setBuild(on) {
@@ -169,7 +169,7 @@ addEventListener('keydown', (e) => {
   const i = PIECES.findIndex(p => p.key === e.code); if (i >= 0) { stop(); BM.sel = i; BM.ghostKey = null; renderBuildHud(); return; }
   if (e.code === 'KeyR') { stop(); BM.rot = (BM.rot + 1) % 4; BM.ghostKey = null; renderBuildHud(); AU.zap(900, 0.04, 0.04, 'triangle'); return; }
   if (e.code === 'BracketRight' || e.code === 'BracketLeft') { stop(); BM.mat = (BM.mat + (e.code === 'BracketRight' ? 1 : BMATS.length - 1)) % BMATS.length; renderBuildHud(); return; }
-  if (e.code === 'Escape') { stop(); setBuild(false); }
+  if (e.code === 'Escape' || e.code === 'Delete') { stop(); setBuild(false); }
 }, true);
 renderer.domElement.addEventListener('mousedown', (e) => {
   if (!BM.on || !running || paused || !document.pointerLockElement) return;

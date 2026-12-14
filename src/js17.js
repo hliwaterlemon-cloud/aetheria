@@ -124,9 +124,9 @@ setInterval(() => {
 const crHud = document.createElement('div'); crHud.id = 'crHud'; crHud.className = 'hidden'; $('hud').appendChild(crHud);
 function renderCrHud() {
   let h = '';
-  if (DC.on) { const it = DECO.find(d => d.id === DC.sel); h = `<b>DECORATING</b><span>${it.n} · ${it.cr.toLocaleString()} CR</span><small>[ ] change item · R rotate · Enter place · Backspace remove · Esc done</small>`; }
-  else if (CB.mode === 'build') h = `<b>COURSE BUILDER</b><span>${CB.pts.length} checkpoint${CB.pts.length === 1 ? '' : 's'}</span><small>Enter drop checkpoint · Backspace undo · O save · Esc cancel</small>`;
-  else if (CB.mode === 'ready' || CB.mode === 'race') h = `<b>${escH(CB.course.name)}</b><span>${CB.mode === 'race' ? ((performance.now() - CB.t0) / 1000).toFixed(2) + ' s' : 'Go through the gold ring'} · ${CB.idx}/${CB.course.p.length}</span><small>${CB.course.best ? `Best ${CB.course.best} s · ` : ''}Esc cancel</small>`;
+  if (DC.on) { const it = DECO.find(d => d.id === DC.sel); h = `<b>DECORATING</b><span>${it.n} · ${it.cr.toLocaleString()} CR</span><small>[ ] change item · R rotate · Enter place · Backspace remove · Delete done (or Pause → Stop decorating)</small>`; }
+  else if (CB.mode === 'build') h = `<b>COURSE BUILDER</b><span>${CB.pts.length} checkpoint${CB.pts.length === 1 ? '' : 's'}</span><small>Enter drop checkpoint · Backspace undo · O save · Delete discard (or Pause → Save / Discard)</small>`;
+  else if (CB.mode === 'ready' || CB.mode === 'race') h = `<b>${escH(CB.course.name)}</b><span>${CB.mode === 'race' ? ((performance.now() - CB.t0) / 1000).toFixed(2) + ' s' : 'Go through the gold ring'} · ${CB.idx}/${CB.course.p.length}</span><small>${CB.course.best ? `Best ${CB.course.best} s · ` : ''}Delete cancel (or Pause → Cancel race)</small>`;
   crHud.innerHTML = h; crHud.classList.toggle('hidden', !h);
 }
 addEventListener('keydown', (e) => {
@@ -138,17 +138,17 @@ addEventListener('keydown', (e) => {
     else if (e.code === 'KeyR') { stop(); DC.rot = (DC.rot + Math.PI / 2) % TAU; }
     else if (e.code === 'Enter') { stop(); placeDeco(); }
     else if (e.code === 'Backspace') { stop(); removeNearestDeco(); }
-    else if (e.code === 'Escape') { stop(); stopDecorate(); }
+    else if (e.code === 'Delete') { stop(); stopDecorate(); }
     return;
   }
   if (CB.mode === 'build') {
     if (e.code === 'Enter') { e.preventDefault(); e.stopImmediatePropagation(); dropPoint(); }
     else if (e.code === 'Backspace') { e.preventDefault(); e.stopImmediatePropagation(); CB.pts.pop(); drawRings(CB.pts); renderCrHud(); }
-    else if (e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); CB.mode = null; clearRings(); renderCrHud(); toast('Course discarded', ''); }
+    else if (e.code === 'Delete') { e.preventDefault(); e.stopImmediatePropagation(); CB.mode = null; clearRings(); renderCrHud(); toast('Course discarded', ''); }
     else if (e.code === 'KeyO') { e.preventDefault(); e.stopImmediatePropagation(); HUB.tab = 'create'; openPanel('hub'); }
     return;
   }
-  if ((CB.mode === 'ready' || CB.mode === 'race') && e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); stopRace(); }
+  if ((CB.mode === 'ready' || CB.mode === 'race') && e.code === 'Delete') { e.preventDefault(); e.stopImmediatePropagation(); stopRace(); }
 }, true);
 
 // ---------------- Creator tab (inside the Hub) ----------------
@@ -198,3 +198,23 @@ function hubFromSave(g, merge) {
 }
 const _applySaveH = applySave; applySave = function (obj) { _applySaveH(obj); try { hubFromSave(obj.g, false); } catch (e) { console.error(e); } };
 const _mergeSaveH = mergeSave; mergeSave = function (obj) { _mergeSaveH(obj); try { hubFromSave(obj.g, true); } catch (e) { console.error(e); } };
+
+// ---- the pause menu offers a way out of building, racing and decorating (Esc opens pause, so it can't do both) ----
+function modeBar() {
+  const card = $('pause') && $('pause').querySelector('.card'); if (!card) return;
+  let bar = $('modeBar'); if (!bar) { bar = document.createElement('div'); bar.id = 'modeBar'; card.insertBefore(bar, card.children[1] || null); }
+  const btn = (id, txt, ghost) => `<button class="btn ${ghost ? 'ghost' : ''}" id="${id}">${txt}</button>`;
+  let h = '';
+  if (CB.mode === 'build') h = `<b>COURSE BUILDER · ${CB.pts.length} checkpoint${CB.pts.length === 1 ? '' : 's'}</b>${btn('mbSave', 'SAVE COURSE')}${btn('mbDiscard', 'DISCARD COURSE', 1)}`;
+  else if (CB.mode === 'ready' || CB.mode === 'race') h = `<b>RACING · ${escH(CB.course.name)}</b>${btn('mbCancel', 'CANCEL RACE', 1)}`;
+  else if (DC.on) h = `<b>DECORATING YOUR HOME</b>${btn('mbDeco', 'STOP DECORATING')}`;
+  else if (typeof BM !== 'undefined' && BM.on) h = `<b>BUILD MODE</b>${btn('mbBuild', 'EXIT BUILD MODE')}`;
+  bar.innerHTML = h; bar.classList.toggle('hidden', !h);
+  const resume = () => { closePanel('pause'); };
+  if ($('mbSave')) $('mbSave').onclick = () => { if (CB.pts.length < 2) { toast('A course needs at least 2 checkpoints — or discard it', 'red'); return; } saveCourse(`Course ${G.courses.length + 1}`); resume(); };
+  if ($('mbDiscard')) $('mbDiscard').onclick = () => { CB.mode = null; clearRings(); renderCrHud(); toast('Course discarded', ''); resume(); };
+  if ($('mbCancel')) $('mbCancel').onclick = () => { stopRace(); resume(); };
+  if ($('mbDeco')) $('mbDeco').onclick = () => { stopDecorate(); resume(); };
+  if ($('mbBuild')) $('mbBuild').onclick = () => { setBuild(false); resume(); };
+}
+const _openPanelMB = openPanel; openPanel = function (id) { _openPanelMB(id); if (id === 'pause') modeBar(); };

@@ -310,6 +310,7 @@ h2{font-family:Orbitron;font-size:18px;letter-spacing:.15em;color:var(--c);margi
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 22px;font-size:15px}
 .keys b{display:inline-block;min-width:64px;color:var(--c);font-family:Orbitron;font-size:12px}
 .note{font-size:14px;opacity:.7;margin-top:8px}
+#modeBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:6px 0 14px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,211,107,.6);background:rgba(255,200,80,.1)}#modeBar b{font:800 13px Orbitron;letter-spacing:.1em;color:var(--g);margin-right:6px}#modeBar.hidden{display:none}
 #unlockCard{position:absolute;left:50%;top:22%;transform:translateX(-50%);min-width:380px;max-width:560px;padding:16px 22px;border-radius:16px;text-align:center;background:linear-gradient(140deg,rgba(255,200,80,.22),rgba(6,16,26,.9));border:1px solid rgba(255,211,107,.7);pointer-events:none;animation:pop .5s ease-out}#unlockCard small{display:block;font:800 12px Orbitron;letter-spacing:.24em;color:var(--g)}#unlockCard b{display:block;font:900 26px Orbitron;margin:4px 0}#unlockCard span{font:600 17px Rajdhani}
 .journey-hint{padding:10px 14px;margin-bottom:12px;border-radius:12px;border:1px dashed rgba(94,231,255,.6);text-align:left;font:600 15px Rajdhani}.journey-hint b{font:800 12px Orbitron;letter-spacing:.14em;color:var(--c);margin-right:8px}.journey-hint em{font-style:normal;color:var(--g);font-weight:800}.journey-hint span{float:right;opacity:.7}
 .acc-card{max-width:1100px;width:96vw;max-height:90vh;overflow:auto;text-align:left}.acc-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}.acc-sec h3{font:800 15px Orbitron;letter-spacing:.08em;margin:16px 0 8px}.acc-sec h3 small{font:600 12px Rajdhani;opacity:.6;letter-spacing:0;margin-left:6px}.acc-sec .set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}
@@ -7203,9 +7204,9 @@ setInterval(() => {
 const crHud = document.createElement('div'); crHud.id = 'crHud'; crHud.className = 'hidden'; $('hud').appendChild(crHud);
 function renderCrHud() {
   let h = '';
-  if (DC.on) { const it = DECO.find(d => d.id === DC.sel); h = `<b>DECORATING</b><span>${it.n} · ${it.cr.toLocaleString()} CR</span><small>[ ] change item · R rotate · Enter place · Backspace remove · Esc done</small>`; }
-  else if (CB.mode === 'build') h = `<b>COURSE BUILDER</b><span>${CB.pts.length} checkpoint${CB.pts.length === 1 ? '' : 's'}</span><small>Enter drop checkpoint · Backspace undo · O save · Esc cancel</small>`;
-  else if (CB.mode === 'ready' || CB.mode === 'race') h = `<b>${escH(CB.course.name)}</b><span>${CB.mode === 'race' ? ((performance.now() - CB.t0) / 1000).toFixed(2) + ' s' : 'Go through the gold ring'} · ${CB.idx}/${CB.course.p.length}</span><small>${CB.course.best ? `Best ${CB.course.best} s · ` : ''}Esc cancel</small>`;
+  if (DC.on) { const it = DECO.find(d => d.id === DC.sel); h = `<b>DECORATING</b><span>${it.n} · ${it.cr.toLocaleString()} CR</span><small>[ ] change item · R rotate · Enter place · Backspace remove · Delete done (or Pause → Stop decorating)</small>`; }
+  else if (CB.mode === 'build') h = `<b>COURSE BUILDER</b><span>${CB.pts.length} checkpoint${CB.pts.length === 1 ? '' : 's'}</span><small>Enter drop checkpoint · Backspace undo · O save · Delete discard (or Pause → Save / Discard)</small>`;
+  else if (CB.mode === 'ready' || CB.mode === 'race') h = `<b>${escH(CB.course.name)}</b><span>${CB.mode === 'race' ? ((performance.now() - CB.t0) / 1000).toFixed(2) + ' s' : 'Go through the gold ring'} · ${CB.idx}/${CB.course.p.length}</span><small>${CB.course.best ? `Best ${CB.course.best} s · ` : ''}Delete cancel (or Pause → Cancel race)</small>`;
   crHud.innerHTML = h; crHud.classList.toggle('hidden', !h);
 }
 addEventListener('keydown', (e) => {
@@ -7217,17 +7218,17 @@ addEventListener('keydown', (e) => {
     else if (e.code === 'KeyR') { stop(); DC.rot = (DC.rot + Math.PI / 2) % TAU; }
     else if (e.code === 'Enter') { stop(); placeDeco(); }
     else if (e.code === 'Backspace') { stop(); removeNearestDeco(); }
-    else if (e.code === 'Escape') { stop(); stopDecorate(); }
+    else if (e.code === 'Delete') { stop(); stopDecorate(); }
     return;
   }
   if (CB.mode === 'build') {
     if (e.code === 'Enter') { e.preventDefault(); e.stopImmediatePropagation(); dropPoint(); }
     else if (e.code === 'Backspace') { e.preventDefault(); e.stopImmediatePropagation(); CB.pts.pop(); drawRings(CB.pts); renderCrHud(); }
-    else if (e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); CB.mode = null; clearRings(); renderCrHud(); toast('Course discarded', ''); }
+    else if (e.code === 'Delete') { e.preventDefault(); e.stopImmediatePropagation(); CB.mode = null; clearRings(); renderCrHud(); toast('Course discarded', ''); }
     else if (e.code === 'KeyO') { e.preventDefault(); e.stopImmediatePropagation(); HUB.tab = 'create'; openPanel('hub'); }
     return;
   }
-  if ((CB.mode === 'ready' || CB.mode === 'race') && e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); stopRace(); }
+  if ((CB.mode === 'ready' || CB.mode === 'race') && e.code === 'Delete') { e.preventDefault(); e.stopImmediatePropagation(); stopRace(); }
 }, true);
 
 // ---------------- Creator tab (inside the Hub) ----------------
@@ -7277,6 +7278,26 @@ function hubFromSave(g, merge) {
 }
 const _applySaveH = applySave; applySave = function (obj) { _applySaveH(obj); try { hubFromSave(obj.g, false); } catch (e) { console.error(e); } };
 const _mergeSaveH = mergeSave; mergeSave = function (obj) { _mergeSaveH(obj); try { hubFromSave(obj.g, true); } catch (e) { console.error(e); } };
+
+// ---- the pause menu offers a way out of building, racing and decorating (Esc opens pause, so it can't do both) ----
+function modeBar() {
+  const card = $('pause') && $('pause').querySelector('.card'); if (!card) return;
+  let bar = $('modeBar'); if (!bar) { bar = document.createElement('div'); bar.id = 'modeBar'; card.insertBefore(bar, card.children[1] || null); }
+  const btn = (id, txt, ghost) => `<button class="btn ${ghost ? 'ghost' : ''}" id="${id}">${txt}</button>`;
+  let h = '';
+  if (CB.mode === 'build') h = `<b>COURSE BUILDER · ${CB.pts.length} checkpoint${CB.pts.length === 1 ? '' : 's'}</b>${btn('mbSave', 'SAVE COURSE')}${btn('mbDiscard', 'DISCARD COURSE', 1)}`;
+  else if (CB.mode === 'ready' || CB.mode === 'race') h = `<b>RACING · ${escH(CB.course.name)}</b>${btn('mbCancel', 'CANCEL RACE', 1)}`;
+  else if (DC.on) h = `<b>DECORATING YOUR HOME</b>${btn('mbDeco', 'STOP DECORATING')}`;
+  else if (typeof BM !== 'undefined' && BM.on) h = `<b>BUILD MODE</b>${btn('mbBuild', 'EXIT BUILD MODE')}`;
+  bar.innerHTML = h; bar.classList.toggle('hidden', !h);
+  const resume = () => { closePanel('pause'); };
+  if ($('mbSave')) $('mbSave').onclick = () => { if (CB.pts.length < 2) { toast('A course needs at least 2 checkpoints — or discard it', 'red'); return; } saveCourse(`Course ${G.courses.length + 1}`); resume(); };
+  if ($('mbDiscard')) $('mbDiscard').onclick = () => { CB.mode = null; clearRings(); renderCrHud(); toast('Course discarded', ''); resume(); };
+  if ($('mbCancel')) $('mbCancel').onclick = () => { stopRace(); resume(); };
+  if ($('mbDeco')) $('mbDeco').onclick = () => { stopDecorate(); resume(); };
+  if ($('mbBuild')) $('mbBuild').onclick = () => { setBuild(false); resume(); };
+}
+const _openPanelMB = openPanel; openPanel = function (id) { _openPanelMB(id); if (id === 'pause') modeBar(); };
 
 // ================= GAME FEEL (damage numbers, hit/kill markers, kill feed, shake, FOV kick, panicking crowds) + TOUCH CONTROLS =================
 const FX = { nums: [], layer: null };
@@ -8188,7 +8209,7 @@ function renderBuildHud() {
   if (!BM.on) { bmHud.classList.add('hidden'); return; }
   bmHud.innerHTML = `<div class="bm-t">BUILD MODE <small>${RY.on ? `${RY.mats} materials · 10 per piece` : `${G.credits.toLocaleString()} CR · ${myBuilds().length}/${BMAX} pieces`}</small></div>
   <div class="bm-row">${PIECES.map((p, i) => `<div class="bm-p ${i === BM.sel ? 'on' : ''}"><kbd>${i + 1}</kbd><b>${p.n}</b><small>${RY.on ? 10 : p.cost}${RY.on ? '' : ' CR'}</small></div>`).join('')}</div>
-  <div class="bm-k">${['wall', 'glass', 'ramp'].includes(PIECES[BM.sel].id) ? `Faces where you look · <b>R</b> turns it (now ${['straight', 'right', 'back', 'left'][BM.rot]}) · ` : 'No turning needed for this piece · '}Click place · Right-click remove · [ ] material: <b style="color:#${BMATS[BM.mat].c.toString(16).padStart(6, '0')}">${BMATS[BM.mat].n}</b> · C or Esc exit</div>`;
+  <div class="bm-k">${['wall', 'glass', 'ramp'].includes(PIECES[BM.sel].id) ? `Faces where you look · <b>R</b> turns it (now ${['straight', 'right', 'back', 'left'][BM.rot]}) · ` : 'No turning needed for this piece · '}Click place · Right-click remove · [ ] material: <b style="color:#${BMATS[BM.mat].c.toString(16).padStart(6, '0')}">${BMATS[BM.mat].n}</b> · C or Delete exit</div>`;
   bmHud.classList.remove('hidden');
 }
 function setBuild(on) {
@@ -8205,7 +8226,7 @@ addEventListener('keydown', (e) => {
   const i = PIECES.findIndex(p => p.key === e.code); if (i >= 0) { stop(); BM.sel = i; BM.ghostKey = null; renderBuildHud(); return; }
   if (e.code === 'KeyR') { stop(); BM.rot = (BM.rot + 1) % 4; BM.ghostKey = null; renderBuildHud(); AU.zap(900, 0.04, 0.04, 'triangle'); return; }
   if (e.code === 'BracketRight' || e.code === 'BracketLeft') { stop(); BM.mat = (BM.mat + (e.code === 'BracketRight' ? 1 : BMATS.length - 1)) % BMATS.length; renderBuildHud(); return; }
-  if (e.code === 'Escape') { stop(); setBuild(false); }
+  if (e.code === 'Escape' || e.code === 'Delete') { stop(); setBuild(false); }
 }, true);
 renderer.domElement.addEventListener('mousedown', (e) => {
   if (!BM.on || !running || paused || !document.pointerLockElement) return;
@@ -8891,7 +8912,7 @@ Object.assign(window.__AETH, { STORY, startStory, editPiece, paintPiece, petLeve
 //   GAME.on('death', ({ where }) => ...)                the player was knocked out
 //   GAME.on('start', () => ...)                         the city finished loading
 const GAME = {
-  ev: {}, build: '20261214-0008-9dd05b',
+  ev: {}, build: '20261214-0023-c2afdb',
   on(name, fn) { (this.ev[name] = this.ev[name] || []).push(fn); return () => { this.ev[name] = this.ev[name].filter(f => f !== fn); }; },
   emit(name, data) { for (const f of this.ev[name] || []) safe('event:' + name, () => f(data)); },
 };
