@@ -630,6 +630,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // ================= INPUT LAYER (runs before every other key handler) =================
 // 1) key remapping: physical key -> the key the game expects   2) keyGate: features still locked for new players
+// remember whether this browser had any AETHERIA progress before this visit (new-player detection)
+const FIRST_VISIT = (() => { try { return !localStorage.getItem('aeth_save'); } catch (e) { return false; } })();
 const KEYMAP = { phys: {} };
 let keyGate = null;
 let keyRebinding = () => false;
@@ -6043,7 +6045,8 @@ const _startGameT = startGame;
 startGame = function () {
   _startGameT();
   if (!G.tut) {
-    if (G.done === 0 && G.stats.earned < 2000) setTimeout(() => { if (running && !G.tut) startTutorial(true); }, 5500);
+    // new player detected (no saved progress in this browser, or nothing done yet): start the tutorial as soon as they enter
+    if (FIRST_VISIT || (G.done === 0 && G.stats.earned < 2000)) setTimeout(() => { if (running && !G.tut) startTutorial(true); }, 600);
     else setTimeout(() => toast('NEW: Tutorial & Field Guide — press U (or pause → FIELD GUIDE)', 'gold'), 12000);
   } else renderTut();
 };
@@ -8888,7 +8891,7 @@ Object.assign(window.__AETH, { STORY, startStory, editPiece, paintPiece, petLeve
 //   GAME.on('death', ({ where }) => ...)                the player was knocked out
 //   GAME.on('start', () => ...)                         the city finished loading
 const GAME = {
-  ev: {}, build: '20261213-2332-9df3ac',
+  ev: {}, build: '20261214-0008-9dd05b',
   on(name, fn) { (this.ev[name] = this.ev[name] || []).push(fn); return () => { this.ev[name] = this.ev[name].filter(f => f !== fn); }; },
   emit(name, data) { for (const f of this.ev[name] || []) safe('event:' + name, () => f(data)); },
 };

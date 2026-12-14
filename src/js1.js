@@ -11,6 +11,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // ================= INPUT LAYER (runs before every other key handler) =================
 // 1) key remapping: physical key -> the key the game expects   2) keyGate: features still locked for new players
+// remember whether this browser had any AETHERIA progress before this visit (new-player detection)
+const FIRST_VISIT = (() => { try { return !localStorage.getItem('aeth_save'); } catch (e) { return false; } })();
 const KEYMAP = { phys: {} };
 let keyGate = null;
 let keyRebinding = () => false;

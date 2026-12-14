@@ -193,7 +193,8 @@ const _startGameT = startGame;
 startGame = function () {
   _startGameT();
   if (!G.tut) {
-    if (G.done === 0 && G.stats.earned < 2000) setTimeout(() => { if (running && !G.tut) startTutorial(true); }, 5500);
+    // new player detected (no saved progress in this browser, or nothing done yet): start the tutorial as soon as they enter
+    if (FIRST_VISIT || (G.done === 0 && G.stats.earned < 2000)) setTimeout(() => { if (running && !G.tut) startTutorial(true); }, 600);
     else setTimeout(() => toast('NEW: Tutorial & Field Guide — press U (or pause → FIELD GUIDE)', 'gold'), 12000);
   } else renderTut();
 };
