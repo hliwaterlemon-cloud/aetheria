@@ -105,6 +105,13 @@ async def main():
             await pg.evaluate(f"{A}.openPanel('access')"); await pg.wait_for_timeout(300)
             check('accessibility panel renders', await pg.evaluate("document.querySelectorAll('#accBody [data-rb]').length > 20"))
             await pg.evaluate(f"{A}.closePanel('access')")
+            # living city: people walk, stores sell, talking and favors work, traffic stops for you
+            r = await pg.evaluate(f"""(()=>{{const A={A}; const L=A.LC; const out=L.list.filter(w=>!w.inside&&w.st!=='vendor'); const w=out[0]; w.st='idle'; const s=[w.x,w.z]; A.lcTarget(w); for(let i=0;i<60;i++) A.lcStep(w,0.1,A.P.pos,false); return {{n:out.length, moved:Math.hypot(w.x-s[0],w.z-s[1]), kiosks:L.kiosks.length, vendors:L.list.filter(w=>w.st==='vendor').length}};}})()""")
+            check('city people walk around', r['n'] > 30 and r['moved'] > 0.5 and r['kiosks'] > 0 and r['vendors'] > 0, r)
+            r = await pg.evaluate(f"""(()=>{{const A={A}; A.G.credits=5000; A.lcOpenStore({{kind:'kiosk',name:'Test Kiosk'}}); const items=document.querySelectorAll('#stBody .stItem').length; A.lcBuy('snack'); A.lcBuy('flowers'); A.P.hp=10; const used=A.lcUse('snack'); const hp=A.P.hp; A.closePanel('store'); return {{items, used, hp, fl:A.G.bag.flowers}};}})()""")
+            check('store: buy and use items', r['items'] >= 12 and r['used'] and r['hp'] > 10 and r['fl'] == 1, r)
+            r = await pg.evaluate(f"""(()=>{{const A={A}; const w=A.LC.list.find(w=>!w.inside&&w.st!=='vendor'); A.G.favor=null; w.offer={{kind:'fetch',item:'flowers',reward:300,text:'t'}}; A.lcOpenTalk(w); const open=!document.getElementById('talk').classList.contains('hidden'); A.lcTalkAct('accept'); const acc=!!A.G.favor; const c=A.G.credits, rep=A.G.rep; A.lcTalkAct('deliver'); const r={{open, acc, done:!A.G.favor, paid:A.G.credits>c, rep:A.G.rep>rep}}; A.closePanel('talk'); return r;}})()""")
+            check('talk to people and complete a favor', all(r.values()), r)
             caught = await pg.evaluate(f"{A}.ERRS.list.filter(e=>Date.now()-e.t<600000).map(e=>e.where+': '+e.msg)")
             check('no errors caught by the game', not caught, caught[:3])
             await b.close()
