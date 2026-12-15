@@ -112,6 +112,14 @@ async def main():
             check('store: buy and use items', r['items'] >= 12 and r['used'] and r['hp'] > 10 and r['fl'] == 1, r)
             r = await pg.evaluate(f"""(()=>{{const A={A}; const w=A.LC.list.find(w=>!w.inside&&w.st!=='vendor'); A.G.favor=null; w.offer={{kind:'fetch',item:'flowers',reward:300,text:'t'}}; A.lcOpenTalk(w); const open=!document.getElementById('talk').classList.contains('hidden'); A.lcTalkAct('accept'); const acc=!!A.G.favor; const c=A.G.credits, rep=A.G.rep; A.lcTalkAct('deliver'); const r={{open, acc, done:!A.G.favor, paid:A.G.credits>c, rep:A.G.rep>rep}}; A.closePanel('talk'); return r;}})()""")
             check('talk to people and complete a favor', all(r.values()), r)
+            # mobile controls: buttons follow unlocks and modes, and send the real key
+            r = await pg.evaluate(f"""(async()=>{{const A={A}; A.setTouch(true); A.MB.t=0; A.mbRender(true); const vis=(id)=>!document.querySelector(`[data-id=${{id}}]`).classList.contains('hidden');
+              const foot = ['fire','jump','shield','map','jobs','more'].every(vis); const sawJ=[]; const h=(e)=>sawJ.push(e.code); addEventListener('keydown',h,true);
+              const b=document.querySelector('[data-id=jobs]'); b.dispatchEvent(new PointerEvent('pointerdown',{{bubbles:true,cancelable:true}})); b.dispatchEvent(new PointerEvent('pointerup',{{bubbles:true,cancelable:true}}));
+              removeEventListener('keydown',h,true); const jobs=!document.getElementById('jobs').classList.contains('hidden'); A.closePanel('jobs');
+              A.setBuild(true); A.mbRender(true); const build=vis('bRemove') && vis('bTurn') && !vis('car'); A.setBuild(false); A.mbRender(true); A.setTouch(false);
+              return {{foot, sent: sawJ.includes('KeyJ'), jobs, build}};}})()""")
+            check('mobile controls work', all(r.values()), r)
             caught = await pg.evaluate(f"{A}.ERRS.list.filter(e=>Date.now()-e.t<600000).map(e=>e.where+': '+e.msg)")
             check('no errors caught by the game', not caught, caught[:3])
             await b.close()
