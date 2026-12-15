@@ -835,7 +835,7 @@ function updateFiring(dt) {
     const crit = Math.random() < 0.15 * up('crit');
     const dir = dir0.clone().addScaledVector(side, (k - (n - 1) / 2) * 0.045).normalize();
     fireBolt(from, dir, false, dmg * mul * (n > 1 ? 0.6 : 1) * (crit ? 3 : 1), base * (1 + 0.3 * up('rail')), { homing: !!up('homing'), crit });
-    sendShot(from, dir, base * (1 + 0.3 * up('rail')));
+    sendShot(from, dir, base * (1 + 0.3 * up('rail')), false, pvpPct(n > 1, crit));
   }
   if (SND.ready) AU.shot(RY.on ? RY.tier : 2); else AU.zap(1100 + Math.random() * 200, 0.09, 0.07, 'square');
 }
@@ -878,7 +878,7 @@ function updateAbilities(dt) {
     if (P.mode !== 'foot') { sh.parent !== scene && scene.attach(sh); sh.position.copy(P.veh.pos); sh.scale.setScalar(P.veh.kind === 'jet' ? 4.2 : 3); }
     else { if (sh.parent !== PM.g) { PM.g.add(sh); } sh.position.set(0, 1, 0); sh.scale.setScalar(1); }
   }
-  if (P.hp < maxHp() && U.time.value - P.lastHurt > 6 - 1.3 * up('medkit') && !P.dead) P.hp = Math.min(maxHp(), P.hp + dt * 6 * (1 + up('medkit')));
+  if (P.hp < maxHp() && U.time.value - P.lastHurt > (MP.lastHitT && U.time.value - MP.lastHitT < 12 ? 5 : 6 - 1.3 * up('medkit')) && !P.dead) P.hp = Math.min(maxHp(), P.hp + dt * 6 * (1 + up('medkit')));
   if (P.missileCd > 0) P.missileCd -= dt; if (P.decoyCd > 0) P.decoyCd -= dt; if (P.jumpCd > 0) P.jumpCd -= dt;
   if (P.decoy) { P.decoy.t -= dt; decoyMesh.visible = P.decoy.t > 0; if (decoyMesh.visible) { decoyMesh.position.copy(P.decoy.pos); decoyMesh.rotation.y += dt * 2; decoyMesh.children[1].scale.setScalar(1 + Math.sin(U.time.value * 8) * 0.15); } else P.decoy = null; }
   updateBuddy(dt);

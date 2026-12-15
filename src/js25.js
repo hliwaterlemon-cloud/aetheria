@@ -220,7 +220,7 @@ setInterval(() => {
     for (const d of drones) { if (d.ally > 0 || d.practice && false) continue; const dd = d.g.position.distanceTo(me); if (dd < bd) { bd = dd; best = d; } }
     if (best && pet) { turretT = 1.6; const from = pet.g.position.clone(); tracer(from, best.g.position.clone().setY(best.g.position.y + (best.bot ? 1.2 : 0)), '#ff5ad8'); if (best.bot) botDamage(best, 10, myId()); else hitDrone(best, 12, best.g.position.clone()); AU.zap(1600, 0.05, 0.03, 'sine'); }
   }
-  if (ab.has('regen') && U.time.value - P.lastHurt > 6 && P.hp < maxHp()) P.hp = Math.min(maxHp(), P.hp + 0.4);
+  if (ab.has('regen') && U.time.value - P.lastHurt > (MP.lastHitT && U.time.value - MP.lastHitT < 12 ? 8 : 6) && P.hp < maxHp()) P.hp = Math.min(maxHp(), P.hp + 0.4);
   if (ab.has('guard') && guardReady > 0) guardReady -= 0.1;
 }, 100);
 const _hurtPlayerPet = hurtPlayer;

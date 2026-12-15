@@ -192,7 +192,7 @@ function onMsg(m, c) {
     case 'join': if (m.info && m.info.id !== myId()) { ensurePlayer({ id: m.info.id, name: cleanName(m.info.name), col: cleanCol(m.info.col) }); toast(`${cleanName(m.info.name)} joined`, 'gold'); renderMp(); } break;
     case 'leave': { const p = MP.players.get(m.id); if (p) { toast(`${p.info.name} left`); dropPlayer(m.id); renderMp(); } break; }
     case 's': if (m.id && m.id !== myId()) { const p = ensurePlayer({ id: m.id, name: cleanName(m.n), col: cleanCol(m.c) }); p.info.name = cleanName(m.n); p.info.col = cleanCol(m.c); p.s = m; p.last = performance.now(); } break;
-    case 'shot': if (running && m.id !== myId() && Array.isArray(m.f) && Array.isArray(m.d)) { const f = new THREE.Vector3(...m.f), d = new THREE.Vector3(...m.d); if (f.distanceTo(curPos()) < 900) fireBolt(f, d, false, 10, +m.v || 230, { remote: true, owner: m.id, missile: !!m.mi }); } break;
+    case 'shot': if (running && m.id !== myId() && Array.isArray(m.f) && Array.isArray(m.d)) { const f = new THREE.Vector3(...m.f), d = new THREE.Vector3(...m.d); if (f.distanceTo(curPos()) < 900) fireBolt(f, d, false, pvpShotDmg(m), +m.v || 230, { remote: true, owner: m.id, missile: !!m.mi }); } break;
     case 'chat': if (m.id !== myId()) { const p = MP.players.get(m.id); addChat(p ? p.info : { name: '?', col: '#fff' }, String(m.x || '').slice(0, 120)); AU.zap(1400, 0.05, 0.03, 'sine'); } break;
     case 'kill': {
       const v = m.id === myId() ? MP.name : (MP.players.get(m.id) || { info: { name: '?' } }).info.name;
@@ -206,7 +206,11 @@ function onMsg(m, c) {
     case 'full': mpStatus('That room is full (8 pilots).', '#ff8a9e'); mpLeave(true); break;
   }
 }
-function sendShot(from, dir, speed, missile) { if (!mpOn()) return; const r = (v) => Math.round(v * 100) / 100; send({ t: 'shot', id: myId(), f: [r(from.x), r(from.y), r(from.z)], d: [r(dir.x), r(dir.y), r(dir.z)], v: Math.round(speed), mi: missile ? 1 : 0 }); }
+function sendShot(from, dir, speed, missile, pct) { if (!mpOn()) return; const r = (v) => Math.round(v * 100) / 100; send({ t: 'shot', id: myId(), f: [r(from.x), r(from.y), r(from.z)], d: [r(dir.x), r(dir.y), r(dir.z)], v: Math.round(speed), mi: missile ? 1 : 0, p: Math.round((pct || 0.06) * 1000) / 1000 }); }
+// PvP damage is a share of the target's max health (not a flat number), so upgrades, armor and Vitality can't make anyone unkillable.
+// The shooter sends how hard the shot hits (6% of max health, more with Plasma Coil and crits); the receiver caps it.
+function pvpShotDmg(m) { const pct = m.mi ? 0.3 : clamp(Number.isFinite(+m.p) ? +m.p : 0.06, 0.01, 0.2); return maxHp() * pct; }
+const pvpPct = (spreadShot, crit) => 0.06 * (1 + 0.05 * up('dmg')) * (spreadShot ? 0.6 : 1) * (crit ? 2 : 1);
 function mpOnDeath() { MP.deaths++; if (mpOn() && MP.lastHitBy && U.time.value - MP.lastHitT < 4) { send({ t: 'kill', id: myId(), by: MP.lastHitBy, ar: AR.cur ? AR.cur.id : 0 }); if (AR.cur) arenaKill(AR.cur.id, MP.lastHitBy, myId()); } MP.lastHitBy = null; }
 function mpRemoteHit(a, b) { for (const p of MP.players.values()) if (p.s && !p.s.d && pvpWith(p) && segDist(a, b, p.pos.clone().setY(p.pos.y + (p.s.m === 'f' ? 1 : 0))) < (p.s.m === 'f' ? 1.1 : 2.6)) return true; return false; }
 
@@ -324,4 +328,4 @@ addEventListener('keydown', (e) => {
 });
 addEventListener('keyup', (e) => { if (e.code === 'Tab') $('board').classList.add('hidden'); });
 addEventListener('beforeunload', () => { try { if (MP.peer) MP.peer.destroy(); } catch (e) { } });
-Object.assign(window.__AETH, { MP, hostGame, joinGame, mpLeave, mpTick, updateRemotes, sendShot, BL, mpSaved });
+Object.assign(window.__AETH, { MP, hostGame, joinGame, mpLeave, mpTick, updateRemotes, sendShot, BL, mpSaved, pvpShotDmg, pvpPct, get onMsg() { return onMsg; } });

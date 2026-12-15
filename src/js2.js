@@ -487,7 +487,7 @@ function updateBolts(dt) {
     if (!dead && (b.enemy || (b.remote && pvpWithId(b.owner))) && !P.dead) {
       const tp = P.mode === 'foot' ? tmpV2.copy(P.pos).setY(P.pos.y + 1) : tmpV2.copy(P.veh.pos);
       const rad = P.mode === 'foot' ? 1.1 : 2.8;
-      if (segDist(prev, b.p, tp) < rad) { dead = true; if (b.remote) { MP.lastHitBy = b.owner; MP.lastHitT = U.time.value; } hurtPlayer(b.prac ? Math.min(b.dmg, Math.max(0, P.hp - 1)) : b.dmg, b.p); }
+      if (segDist(prev, b.p, tp) < rad) { dead = true; if (b.remote) { MP.lastHitBy = b.owner; MP.lastHitT = U.time.value; if (P.shieldT > 0 && !(AR.prot > 0)) P.shieldT = Math.max(0, P.shieldT - (b.missile ? 2.5 : 0.7)); } hurtPlayer(b.prac ? Math.min(b.dmg, Math.max(0, P.hp - 1)) : b.dmg, b.p); }
     }
     if (dead) { BL.splice(i, 1); if (b.missile) { if (b.remote) explode(b.p.clone(), 0.8); else missileBoom(b.p); } continue; }
     _o3.position.copy(b.p); _o3.lookAt(tmpV2.copy(b.p).add(b.v));
