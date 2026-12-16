@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AETHERIA — Megalopolis 3D</title>
+<script>
+// Open straight on the study page: before anything is drawn, hide the game and show the study page outline.
+// The full study page takes over as soon as the game code has loaded (js14 removes the "sdboot" class).
+(function () {
+  window.AETH_TITLE = document.title; var s = {};
+  try { s = JSON.parse(localStorage.getItem('aeth_study') || '{}') || {}; } catch (e) { }
+  if (s.start === false) return;
+  window.AETH_SDBOOT = s; document.documentElement.className += ' sdboot'; document.title = 'Study Notes';
+  var l = document.createElement('link'); l.rel = 'icon'; l.href = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2220%22%20rx%3D%222%22%20fill%3D%22%233b6fd8%22/%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%2210%22%20height%3D%221.6%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%227%22%20y%3D%2210%22%20width%3D%2210%22%20height%3D%221.6%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%227%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%221.6%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E"; document.head.appendChild(l);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@500;700&display=swap">
 <style>
@@ -419,9 +430,47 @@ body.touchmode #hotbar{bottom:10px;pointer-events:auto}body.touchmode #hotbar .h
 body.touchmode #lcPrompt{bottom:auto;top:calc(var(--mbu)*.68 + 18px)}
 body.touchmode #lcPrompt b{display:none}
 body.touchmode #mapWrap{transform:scale(.72);transform-origin:top right}body.touchmode #mapN{display:none}body.touchmode #bmHud{transform:translateX(-50%) scale(.72);transform-origin:top center;top:56px;bottom:auto}body.touchmode #crHud{transform:scale(.8);transform-origin:top center}
+
+/* study page outline shown before the game code loads */
+#sdBoot{display:none}
+html.sdboot body>*:not(#sdBoot):not(#study):not(script){visibility:hidden!important}
+html.sdboot body{background:#f6f7f9!important}
+html.sdboot #sdBoot{display:flex;flex-direction:column;position:fixed;inset:0;z-index:100001;background:#f6f7f9;color:#1d2430;font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.sb-top{display:flex;align-items:center;gap:10px;height:56px;padding:0 20px;background:#fff;border-bottom:1px solid #e3e6ea}.sb-top b{font-size:18px;font-weight:600}.sb-top span{margin-left:auto;font-size:13px;color:#6b7480}
+.sb-body{flex:1;display:flex;min-height:0}.sb-nav{width:260px;padding:16px 12px;background:#fbfbfc;border-right:1px solid #e3e6ea}.sb-nav small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#8a929c;padding:0 8px 6px}
+.sb-sub{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;font-size:14px}.sb-sub.on{background:#e8eefb;font-weight:600}.sb-sub i{width:9px;height:9px;border-radius:3px}
+.sb-main{flex:1;padding:28px 48px;max-width:920px;margin:0 auto}.sb-main h1{margin:20px 0 14px;font-size:28px;font-weight:700;text-align:left;color:#1d2430;letter-spacing:0;font-family:inherit}
+.sb-paper{border:1px solid #e3e6ea;border-radius:10px;background:#fff;padding:24px 22px;height:60vh}.sb-paper p{height:12px;border-radius:6px;background:#eef1f4;margin:0 0 16px}.sb-paper p.s{width:60%}
+@media (max-width:700px){.sb-nav{display:none}.sb-main{padding:18px}}
+
+.sd-subrow{display:flex;align-items:center;border-radius:6px}.sd-subrow .sd-sub{flex:1;min-width:0}.sd-x{border:0;background:none;color:#a0a7b0;font-size:18px;line-height:1;padding:4px 8px;border-radius:5px;cursor:pointer;opacity:0}
+.sd-subrow:hover .sd-x,.sd-x:focus{opacity:1}.sd-x:hover{background:#fde8ec;color:#c23a54}@media (hover:none){.sd-x{opacity:.7}}
+.sd-ask{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;margin:2px 0;border-radius:6px;background:#fdf0f2;border:1px solid #f3c6cf;font-size:13px}.sd-ask span{width:100%}
+.sd-ask button,.sd-fb button,#sdEmpty button{font:600 13px inherit;font-family:inherit;padding:5px 12px;border-radius:6px;border:1px solid #c23a54;background:#c23a54;color:#fff;cursor:pointer;font-size:13px;font-weight:600}.sd-ask button.lite,.sd-fb button.lite{background:#fff;color:#1d2430;border-color:#cfd5dc}
+.sd-newsub,.sd-restore{display:block;width:100%;text-align:left;margin-top:4px;padding:8px 10px;border:1px dashed #cfd5dc;border-radius:6px;background:none;color:#3b6fd8;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer}.sd-newsub:hover{background:#eef3fd}
+.sd-restore{border:0;color:#6b7480;font-weight:500;font-size:13px;padding:6px 10px}.sd-restore:hover{color:#3b6fd8}
+.sd-form{display:flex;flex-direction:column;gap:6px;margin-top:6px;padding:10px;border:1px solid #d5dae0;border-radius:8px;background:#fff}.sd-form input{padding:6px 8px;border:1px solid #d5dae0;border-radius:6px;font-size:14px;font-family:inherit;color:#1d2430;background:#fff}.sd-form input.bad{border-color:#c23a54}
+.sd-cols{display:flex;gap:6px;flex-wrap:wrap}.sd-cols button{width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #cfd5dc;cursor:pointer;padding:0}.sd-cols button.on{box-shadow:0 0 0 2px #1d2430}
+.sd-fb{display:flex;gap:6px}.sd-fb button:first-child{background:#3b6fd8;border-color:#3b6fd8}
+#sdPage{display:flex;flex-direction:column;flex:1;min-height:0}#sdPage.hidden,#sdEmpty.hidden{display:none}
+input.sd-chap{border:0;background:none;padding:0;outline:none;font-family:inherit;font-size:13px;font-weight:600;width:100%}input.sd-chap::placeholder{color:#b3b9c1}
+input.sd-title{border:0;background:none;padding:0;margin:2px 0 14px;outline:none;font-weight:700;font-size:28px;line-height:1.25;font-family:inherit;color:#1d2430;width:100%;border-bottom:1px dashed transparent}input.sd-title:hover,input.sd-title:focus{border-bottom-color:#cfd5dc}
+#sdEmpty{padding:60px 0;text-align:center;color:#6b7480}#sdEmpty h1{text-align:center;color:#1d2430;font-family:inherit;letter-spacing:0;font-size:24px}#sdEmpty button{background:#3b6fd8;border-color:#3b6fd8;padding:8px 16px;font-size:14px}
 </style>
 </head>
 <body>
+<div id="sdBoot"></div>
+<script>
+(function () {
+  var s = window.AETH_SDBOOT, el = document.getElementById('sdBoot'); if (!s) { el.remove(); return; }
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var subs = Array.isArray(s.subs) ? s.subs : [{ id: 'math', name: 'Mathematics', col: '#3b6fd8' }, { id: 'science', name: 'Biology', col: '#2e9e5b' }, { id: 'history', name: 'History', col: '#b5652d' }, { id: 'english', name: 'English', col: '#8a3fb0' }, { id: 'chem', name: 'Chemistry', col: '#c23a54' }];
+  var cur = subs.filter(function (x) { return x.id === (s.sub || 'science'); })[0] || subs[0];
+  el.innerHTML = '<div class="sb-top"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="4" y="2" width="16" height="20" rx="2" fill="#3b6fd8"/><rect x="7" y="6" width="10" height="1.6" fill="#fff"/><rect x="7" y="10" width="10" height="1.6" fill="#fff"/><rect x="7" y="14" width="7" height="1.6" fill="#fff"/></svg><b>Study Notes</b><span>Loading your notes…</span></div>'
+    + '<div class="sb-body"><div class="sb-nav"><small>SUBJECTS</small>' + subs.map(function (x) { return '<div class="sb-sub' + (cur && x.id === cur.id ? ' on' : '') + '"><i style="background:' + esc(x.col || '#3b6fd8') + '"></i>' + esc(x.name) + '</div>'; }).join('') + '</div>'
+    + '<div class="sb-main"><h1>' + (cur ? esc(cur.name) : 'Study Notes') + '</h1><div class="sb-paper"><p></p><p></p><p class="s"></p><p></p><p class="s"></p></div></div></div>';
+})();
+</script>
 <div id="app"></div>
 <div id="hud" class="hidden">
   <div id="hurt"></div>

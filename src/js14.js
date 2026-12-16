@@ -13,6 +13,11 @@ const SD_SUBJECTS = [
   { id: 'english', name: 'English', chap: 'Unit 3 · Persuasive Writing', col: '#8a3fb0', notes: `Persuasive essay structure\n\n1. Introduction — hook, background, clear thesis\n2. Body paragraphs (PEEL)\n   Point · Evidence · Explanation · Link back to the thesis\n3. Counter-argument + rebuttal\n4. Conclusion — restate thesis in new words, call to action\n\nPersuasive techniques\n• Ethos (credibility), pathos (emotion), logos (logic and evidence)\n• Rhetorical questions, rule of three, repetition\n\nDraft due Friday — topic: should schools start later in the morning?` },
   { id: 'chem', name: 'Chemistry', chap: 'Chapter 4 · Chemical Bonding', col: '#c23a54', notes: `Types of bonds\n\nIonic — metal + non-metal, electrons transferred, high melting point, conducts when molten/dissolved (e.g. NaCl)\nCovalent — non-metals share electrons; single, double, triple bonds (e.g. H₂O, CO₂)\nMetallic — sea of delocalised electrons; malleable, conducts electricity\n\nElectronegativity difference\n• > 1.7 → mostly ionic\n• 0.4 – 1.7 → polar covalent\n• < 0.4 → non-polar covalent\n\nVSEPR shapes: linear (180°), trigonal planar (120°), tetrahedral (109.5°), bent (104.5° in water)` },
 ];
+// Your own subject list: the five starter subjects are copied in once; you can add your own and remove any.
+if (!Array.isArray(STD.subs)) STD.subs = SD_SUBJECTS.map(({ id, name, chap, col }) => ({ id, name, chap, col }));
+const SD_COLS = ['#3b6fd8', '#2e9e5b', '#b5652d', '#8a3fb0', '#c23a54', '#0f8b8d', '#d48a00', '#5b6577'];
+const sdDefNotes = (id) => (SD_SUBJECTS.find(d => d.id === id) || {}).notes || '';
+let sdForm = false, sdAsk = null;
 if (!Array.isArray(STD.todo)) STD.todo = [{ t: 'Finish math practice 6.3', d: false }, { t: 'Review biology vocab', d: true }, { t: 'Outline persuasive essay', d: false }, { t: 'Read history pages 112–120', d: false }];
 
 // ---------- build the page ----------
@@ -23,29 +28,64 @@ sdEl.innerHTML = `
   <div class="sd-saved" id="sdSaved">All changes saved</div></header>
 <div class="sd-body">
   <nav class="sd-nav"><div class="sd-h">SUBJECTS</div><div id="sdSubs"></div><div class="sd-h" style="margin-top:18px">TO-DO</div><div id="sdTodo"></div><div class="sd-add"><input id="sdNew" placeholder="Add a task…" maxlength="80"><button id="sdAdd">+</button></div></nav>
-  <main class="sd-main"><div class="sd-chap" id="sdChap"></div><h1 id="sdTitle"></h1><textarea id="sdNotes" spellcheck="true"></textarea><div class="sd-foot" id="sdFoot"></div></main>
+  <main class="sd-main"><div id="sdPage"><input class="sd-chap" id="sdChap" maxlength="60" placeholder="Unit or chapter (optional)"><input class="sd-title" id="sdTitle" maxlength="40" placeholder="Subject name"><textarea id="sdNotes" spellcheck="true" placeholder="Start typing your notes…"></textarea><div class="sd-foot" id="sdFoot"></div></div><div id="sdEmpty" class="hidden"><h1>No subjects yet</h1><p>Add a subject on the left to start taking notes.</p><button id="sdEmptyAdd">+ New subject</button></div></main>
 </div>`;
 document.body.appendChild(sdEl);
 const SD_FAV_S = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" fill="#3b6fd8"/><rect x="7" y="6" width="10" height="1.6" fill="#fff"/><rect x="7" y="10" width="10" height="1.6" fill="#fff"/><rect x="7" y="14" width="7" height="1.6" fill="#fff"/></svg>');
 const SD_FAV_G = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 22 12 12 23 2 12z" fill="#5ee7ff"/><path d="M12 6 17 12 12 18 7 12z" fill="#02121c"/></svg>');
 let sdFav = document.querySelector('link[rel~="icon"]'); if (!sdFav) { sdFav = document.createElement('link'); sdFav.rel = 'icon'; document.head.appendChild(sdFav); }
-const SD_GAME_TITLE = document.title;
-const sdSubOf = () => SD_SUBJECTS.find(s => s.id === STD.sub) || SD_SUBJECTS[0];
+const SD_GAME_TITLE = window.AETH_TITLE || document.title;
+const sdSubOf = () => STD.subs.find(s => s.id === STD.sub) || STD.subs[0] || null;
 function renderStudy() {
   const s = sdSubOf();
-  $('sdSubs').innerHTML = SD_SUBJECTS.map(x => `<button class="sd-sub ${x.id === s.id ? 'on' : ''}" data-sub="${x.id}" style="--sc:${x.col}"><i></i>${x.name}</button>`).join('');
-  $('sdChap').textContent = s.chap; $('sdChap').style.color = s.col; $('sdTitle').textContent = `${s.name} notes`;
-  $('sdNotes').value = STD.notes[s.id] != null ? STD.notes[s.id] : s.notes;
-  const words = $('sdNotes').value.trim().split(/\s+/).filter(Boolean).length;
-  $('sdFoot').textContent = `${words} words · last edited today`;
+  if (s && STD.sub !== s.id) STD.sub = s.id;
+  const missing = SD_SUBJECTS.filter(d => !STD.subs.some(x => x.id === d.id)).length;
+  $('sdSubs').innerHTML = STD.subs.map(x => sdAsk === x.id
+    ? `<div class="sd-ask"><span>Remove <b>${escH(x.name)}</b> and its notes?</span><button data-rmyes="${x.id}">Remove</button><button class="lite" data-rmno>Keep</button></div>`
+    : `<div class="sd-subrow"><button class="sd-sub ${s && x.id === s.id ? 'on' : ''}" data-sub="${x.id}" style="--sc:${x.col}"><i></i>${escH(x.name)}</button><button class="sd-x" data-rm="${x.id}" title="Remove subject">×</button></div>`).join('')
+    + (sdForm ? `<div class="sd-form"><input id="sdNewSub" maxlength="40" placeholder="Subject name (e.g. Geography)"><input id="sdNewChap" maxlength="60" placeholder="Unit or chapter (optional)">
+        <div class="sd-cols">${SD_COLS.map((c, i) => `<button data-col="${c}" class="${i === STD.subs.length % SD_COLS.length ? 'on' : ''}" style="background:${c}" title="Colour"></button>`).join('')}</div>
+        <div class="sd-fb"><button id="sdMake">Add subject</button><button class="lite" id="sdCancel">Cancel</button></div></div>`
+      : `<button class="sd-newsub" id="sdNewBtn">+ New subject</button>`)
+    + (missing ? `<button class="sd-restore" id="sdRestore">Restore ${missing} starter subject${missing > 1 ? 's' : ''}</button>` : '');
+  $('sdPage').classList.toggle('hidden', !s); $('sdEmpty').classList.toggle('hidden', !!s);
+  if (s) {
+    $('sdChap').value = s.chap || ''; $('sdChap').style.color = s.col; $('sdTitle').value = s.name;
+    $('sdNotes').value = STD.notes[s.id] != null ? STD.notes[s.id] : sdDefNotes(s.id);
+    const words = $('sdNotes').value.trim().split(/\s+/).filter(Boolean).length;
+    $('sdFoot').textContent = `${words} words · last edited today`;
+  }
   $('sdTodo').innerHTML = STD.todo.map((t, i) => `<label class="sd-td ${t.d ? 'done' : ''}"><input type="checkbox" data-td="${i}" ${t.d ? 'checked' : ''}><span>${escH(t.t)}</span><button data-tdx="${i}" title="Remove">×</button></label>`).join('');
-  if (studyOn) document.title = `${s.name} — Study Notes`;
-  sdEl.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { STD.sub = b.dataset.sub; saveStudy(); renderStudy(); });
+  if (studyOn) document.title = s ? `${s.name} — Study Notes` : 'Study Notes';
+  sdEl.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { STD.sub = b.dataset.sub; sdAsk = null; saveStudy(); renderStudy(); });
+  sdEl.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { sdAsk = b.dataset.rm; renderStudy(); });
+  sdEl.querySelectorAll('[data-rmno]').forEach(b => b.onclick = () => { sdAsk = null; renderStudy(); });
+  sdEl.querySelectorAll('[data-rmyes]').forEach(b => b.onclick = () => { const id = b.dataset.rmyes; STD.subs = STD.subs.filter(x => x.id !== id); delete STD.notes[id]; sdAsk = null; saveStudy(); renderStudy(); sdFlash('Subject removed'); });
   sdEl.querySelectorAll('[data-td]').forEach(c => c.onchange = () => { STD.todo[+c.dataset.td].d = c.checked; saveStudy(); renderStudy(); });
   sdEl.querySelectorAll('[data-tdx]').forEach(b => b.onclick = (e) => { e.preventDefault(); STD.todo.splice(+b.dataset.tdx, 1); saveStudy(); renderStudy(); });
+  const nb = $('sdNewBtn'); if (nb) nb.onclick = () => { sdForm = true; sdAsk = null; renderStudy(); $('sdNewSub').focus(); };
+  const rs = $('sdRestore'); if (rs) rs.onclick = () => { for (const d of SD_SUBJECTS) if (!STD.subs.some(x => x.id === d.id)) STD.subs.push({ id: d.id, name: d.name, chap: d.chap, col: d.col }); saveStudy(); renderStudy(); sdFlash('Starter subjects restored'); };
+  if (sdForm) {
+    sdEl.querySelectorAll('[data-col]').forEach(b => b.onclick = () => { sdEl.querySelectorAll('[data-col]').forEach(o => o.classList.toggle('on', o === b)); });
+    const make = () => {
+      const name = $('sdNewSub').value.trim(); if (!name) { $('sdNewSub').focus(); $('sdNewSub').classList.add('bad'); return; }
+      const col = (sdEl.querySelector('[data-col].on') || {}).dataset?.col || SD_COLS[0];
+      const id = 'c' + Date.now().toString(36);
+      STD.subs.push({ id, name: name.slice(0, 40), chap: $('sdNewChap').value.trim().slice(0, 60), col }); STD.sub = id; STD.notes[id] = '';
+      sdForm = false; saveStudy(); renderStudy(); $('sdNotes').focus(); sdFlash(`Added ${name}`);
+    };
+    $('sdMake').onclick = make; $('sdCancel').onclick = () => { sdForm = false; renderStudy(); };
+    $('sdNewSub').onkeydown = $('sdNewChap').onkeydown = (e) => { if (e.key === 'Enter') make(); if (e.key === 'Escape') { sdForm = false; renderStudy(); } };
+  }
 }
+function sdFlash(t) { $('sdSaved').textContent = t; clearTimeout(sdFlash.t); sdFlash.t = setTimeout(() => { $('sdSaved').textContent = 'All changes saved'; }, 2200); }
+$('sdEmptyAdd').onclick = () => { sdForm = true; renderStudy(); $('sdNewSub').focus(); };
+// rename a subject or change its unit line right on the page
+$('sdTitle').oninput = () => { const s = sdSubOf(); if (!s) return; s.name = $('sdTitle').value.slice(0, 40) || 'Untitled'; saveStudy(); const b = sdEl.querySelector(`[data-sub="${s.id}"]`); if (b) b.lastChild.textContent = s.name; if (studyOn) document.title = `${s.name} — Study Notes`; };
+$('sdTitle').onblur = () => { if (!$('sdTitle').value.trim()) renderStudy(); };
+$('sdChap').oninput = () => { const s = sdSubOf(); if (!s) return; s.chap = $('sdChap').value.slice(0, 60); saveStudy(); };
 let notesSaveT = 0;
-$('sdNotes').oninput = () => { STD.notes[sdSubOf().id] = $('sdNotes').value; $('sdSaved').textContent = 'Saving…'; clearTimeout(notesSaveT); notesSaveT = setTimeout(() => { saveStudy(); $('sdSaved').textContent = 'All changes saved'; const w = $('sdNotes').value.trim().split(/\s+/).filter(Boolean).length; $('sdFoot').textContent = `${w} words · last edited just now`; }, 500); };
+$('sdNotes').oninput = () => { if (!sdSubOf()) return; STD.notes[sdSubOf().id] = $('sdNotes').value; $('sdSaved').textContent = 'Saving…'; clearTimeout(notesSaveT); notesSaveT = setTimeout(() => { saveStudy(); $('sdSaved').textContent = 'All changes saved'; const w = $('sdNotes').value.trim().split(/\s+/).filter(Boolean).length; $('sdFoot').textContent = `${w} words · last edited just now`; }, 500); };
 const sdAddTask = () => { const v = $('sdNew').value.trim(); if (!v) return; STD.todo.push({ t: v.slice(0, 80), d: false }); $('sdNew').value = ''; saveStudy(); renderStudy(); };
 $('sdAdd').onclick = sdAddTask; $('sdNew').onkeydown = (e) => { if (e.key === 'Enter') sdAddTask(); };
 // focus timer
@@ -119,4 +159,5 @@ refreshStudyKB();
 syncStudyUI();
 sdFav.href = SD_FAV_G;
 if (STD.start) showStudy();
+document.documentElement.classList.remove('sdboot'); { const b = document.getElementById('sdBoot'); if (b) b.remove(); }
 Object.assign(window.__AETH, { showStudy, showGame, STD, get studyOn() { return studyOn; } });
