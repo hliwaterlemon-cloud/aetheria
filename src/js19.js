@@ -1,9 +1,9 @@
 // ================= SHARED WORLD: public rooms + Quick Play, accounts, cloud saves, leaderboards =================
 const ACCT = Object.assign({ user: '', token: '', server: '', lastUp: 0 }, loadJSON('aeth_acct', {}));
 const saveAcct = () => saveJSON('aeth_acct', ACCT);
-const apiBase = () => ACCT.server || mpServer();
+const apiBase = () => ACCT.server || acctServer();
 async function apiCall(path, opt = {}) {
-  const base = apiBase(); if (!base) throw new Error('No server set. Play on your Render site, or set a server in Multiplayer → Server.');
+  const base = opt.base || apiBase(); if (!base) throw new Error('No server set. Play on your Render site, or set a server in Multiplayer → Server.');
   const r = await fetch(base + path, { method: opt.method || 'GET', headers: Object.assign({ 'Content-Type': 'application/json' }, ACCT.token && opt.auth !== false ? { Authorization: 'Bearer ' + ACCT.token } : {}), body: opt.body ? JSON.stringify(opt.body) : undefined });
   let j = {}; try { j = await r.json(); } catch (e) { }
   if (r.status === 401 && path === '/api/save') { ACCT.token = ''; saveAcct(); }
@@ -30,7 +30,7 @@ async function loadRooms(loud) {
   el.textContent = 'Loading rooms…';
   try {
     const w = await wakeServer(mpServer(), () => { el.textContent = 'Waking up the server (Render free plan can take up to a minute)…'; }); if (!w.ok) throw new Error(w.err || 'unreachable');
-    const { rooms } = await apiCall('/api/rooms', { auth: false });
+    const { rooms } = await apiCall('/api/rooms', { auth: false, base: mpServer() });
     el.innerHTML = rooms.length ? rooms.map(r => `<div class="pr-row"><b>${escH(r.name)}</b><span>${String(r.city).toUpperCase()} city · ${r.players}/${r.max} pilots${r.pvp ? ' · PvP' : ''}</span><button class="btn" data-room="${r.code}" ${r.players >= r.max ? 'disabled' : ''}>${r.players >= r.max ? 'FULL' : 'JOIN'}</button></div>`).join('') : 'No public rooms right now — press QUICK PLAY to open one.';
     el.querySelectorAll('[data-room]').forEach(b => b.onclick = () => { $('mpCode').value = b.dataset.room; joinGame(); });
     return rooms;

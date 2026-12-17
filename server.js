@@ -8,6 +8,12 @@ const PUBLIC = path.join(__dirname, 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
 function serveStatic(req, res) {
   let p = decodeURIComponent(req.url.split('?')[0].split('#')[0]);
+  // RELAY_URL (optional): run multiplayer rooms on a separate relay close to the players (e.g. a Render service in
+  // Singapore). Accounts, cloud saves and leaderboards stay on this server, next to the database.
+  if (p === '/config.js' && process.env.RELAY_URL) {
+    const body = `// AETHERIA on Render: accounts use this site; multiplayer rooms use the nearby relay.\nwindow.AETH_SERVER = window.location.origin;\nwindow.AETH_RELAY = ${JSON.stringify(process.env.RELAY_URL)};\n`;
+    res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache' }); res.end(req.method === 'HEAD' ? undefined : body); return true;
+  }
   if (p.endsWith('/')) p += 'index.html';
   const file = path.normalize(path.join(PUBLIC, p));
   if (!file.startsWith(PUBLIC)) { res.writeHead(403); res.end(); return true; }

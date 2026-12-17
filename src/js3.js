@@ -830,11 +830,11 @@ function updateFiring(dt) {
     const v = P.veh; const rt = tmpV2.set(-Math.cos(v.yaw), 0, Math.sin(v.yaw)); P.gunSide = -(P.gunSide || 1);
     from = v.pos.clone().addScaledVector(rt, 2.4 * P.gunSide).add(new THREE.Vector3(Math.sin(v.yaw) * 1.5, -0.2, Math.cos(v.yaw) * 1.5)); base = 300; mul = 1.2; P.fireCd *= 0.7;
   }
-  const n = up('spread') ? 3 : 1, dir0 = aimPoint.clone().sub(from).normalize(), side = new THREE.Vector3(-dir0.z, 0, dir0.x).normalize();
+  const n = up('spread') ? 3 : 1, dir0 = pvpAssist(from, aimPoint.clone().sub(from).normalize(), base * (1 + 0.3 * up('rail')), n > 1), side = new THREE.Vector3(-dir0.z, 0, dir0.x).normalize();
   for (let k = 0; k < n; k++) {
     const crit = Math.random() < 0.15 * up('crit');
     const dir = dir0.clone().addScaledVector(side, (k - (n - 1) / 2) * 0.045).normalize();
-    fireBolt(from, dir, false, dmg * mul * (n > 1 ? 0.6 : 1) * (crit ? 3 : 1), base * (1 + 0.3 * up('rail')), { homing: !!up('homing'), crit });
+    fireBolt(from, dir, false, dmg * mul * (n > 1 ? 0.6 : 1) * (crit ? 3 : 1), base * (1 + 0.3 * up('rail')), { homing: !!up('homing'), crit, pv: pvpPct(n > 1, crit) });
     sendShot(from, dir, base * (1 + 0.3 * up('rail')), false, pvpPct(n > 1, crit));
   }
   if (SND.ready) AU.shot(RY.on ? RY.tier : 2); else AU.zap(1100 + Math.random() * 200, 0.09, 0.07, 'square');
@@ -851,7 +851,7 @@ function fireMissile() {
   if ((P.missileCd || 0) > 0 || P.dead || P.mode === 'car') return; P.missileCd = 2 * cdF();
   const from = P.mode === 'foot' ? P.pos.clone().add(new THREE.Vector3(0, 1.9, 0)) : P.veh.pos.clone().add(new THREE.Vector3(0, -0.6, 0));
   const dir = aimPoint.clone().sub(from).normalize(); dir.y += 0.08;
-  fireBolt(from, dir, false, 0, 95, { missile: true, homing: true }); sendShot(from, dir, 95, true); AU.noise(0.6, 0.2, 2500, 'bandpass'); emit(from, 14, COL.fire, 6, 0.4, 1.4);
+  fireBolt(from, dir, false, 0, 95, { missile: true, homing: true, pv: 0.3 }); sendShot(from, dir, 95, true); AU.noise(0.6, 0.2, 2500, 'bandpass'); emit(from, 14, COL.fire, 6, 0.4, 1.4);
 }
 function carJump() {
   if (P.mode !== 'car' || !up('carjump') || (P.jumpCd || 0) > 0) return;

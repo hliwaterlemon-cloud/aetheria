@@ -9,7 +9,11 @@ const mpOn = () => !!MP.role && (MP.role === 'host' ? !!(MP.peer && MP.peer.open
 const inPreview = () => /claude|anthropic/i.test(location.hostname);
 // ---- relay server address: in-game field (saved in this browser) > config.js > none (PeerJS fallback)
 function normServer(u) { u = String(u || '').trim().replace(/\/+$/, ''); if (!u) return ''; if (!/^(https?|wss?):\/\//i.test(u)) u = 'https://' + u; return u; }
-function mpServer() { return normServer(mpSaved.server || window.AETH_SERVER || ''); }
+// Multiplayer rooms can run on a separate relay close to the players (window.AETH_RELAY, e.g. Render Singapore);
+// accounts, cloud saves and leaderboards stay on the site's own server next to the database (acctServer).
+function mpServer() { return normServer(mpSaved.server || window.AETH_RELAY || window.AETH_SERVER || ''); }
+function acctServer() { return normServer(mpSaved.server || window.AETH_SERVER || ''); }
+if (window.AETH_RELAY) { try { fetch(normServer(window.AETH_RELAY) + '/health', { mode: 'no-cors' }).catch(() => { }); } catch (e) { } } // wake the relay early
 function wsUrl(u) { return u.replace(/^http/i, 'ws').replace(/\/ws$/, '') + '/ws'; }
 const mpAvailable = () => !inPreview() && (mpServer() ? typeof WebSocket === 'function' : (typeof window.Peer === 'function' && typeof window.RTCPeerConnection === 'function'));
 const unavailableMsg = () => inPreview() ? 'Multiplayer is blocked inside the Claude preview. Play from your Netlify site.' : 'No multiplayer server set and peer-to-peer is unavailable in this browser. Paste your Render server URL above.';
@@ -191,8 +195,9 @@ function onMsg(m, c) {
       break;
     case 'join': if (m.info && m.info.id !== myId()) { ensurePlayer({ id: m.info.id, name: cleanName(m.info.name), col: cleanCol(m.info.col) }); toast(`${cleanName(m.info.name)} joined`, 'gold'); renderMp(); } break;
     case 'leave': { const p = MP.players.get(m.id); if (p) { toast(`${p.info.name} left`); dropPlayer(m.id); renderMp(); } break; }
-    case 's': if (m.id && m.id !== myId()) { const p = ensurePlayer({ id: m.id, name: cleanName(m.n), col: cleanCol(m.c) }); p.info.name = cleanName(m.n); p.info.col = cleanCol(m.c); p.s = m; p.last = performance.now(); } break;
-    case 'shot': if (running && m.id !== myId() && Array.isArray(m.f) && Array.isArray(m.d)) { const f = new THREE.Vector3(...m.f), d = new THREE.Vector3(...m.d); if (f.distanceTo(curPos()) < 900) fireBolt(f, d, false, pvpShotDmg(m), +m.v || 230, { remote: true, owner: m.id, missile: !!m.mi }); } break;
+    case 's': if (m.id && m.id !== myId()) { const p = ensurePlayer({ id: m.id, name: cleanName(m.n || '...'), col: cleanCol(m.c) }); if (m.n) p.info.name = cleanName(m.n); if (m.c) p.info.col = cleanCol(m.c); p.s = m; p.last = performance.now(); (p.vel || (p.vel = new THREE.Vector3())).set(Array.isArray(m.v) ? +m.v[0] || 0 : 0, Array.isArray(m.v) ? +m.v[1] || 0 : 0, Array.isArray(m.v) ? +m.v[2] || 0 : 0); } break;
+    case 'hit': if (m.to === myId() && m.id !== myId()) pvpTakeHit(m); break;
+    case 'shot': if (running && m.id !== myId() && Array.isArray(m.f) && Array.isArray(m.d)) { const f = new THREE.Vector3(...m.f), d = new THREE.Vector3(...m.d); if (f.distanceTo(curPos()) < 900) fireBolt(f, d, false, pvpShotDmg(m), +m.v || 230, { remote: true, owner: m.id, missile: !!m.mi, visual: !!m.h }); } break;
     case 'chat': if (m.id !== myId()) { const p = MP.players.get(m.id); addChat(p ? p.info : { name: '?', col: '#fff' }, String(m.x || '').slice(0, 120)); AU.zap(1400, 0.05, 0.03, 'sine'); } break;
     case 'kill': {
       const v = m.id === myId() ? MP.name : (MP.players.get(m.id) || { info: { name: '?' } }).info.name;
@@ -206,13 +211,13 @@ function onMsg(m, c) {
     case 'full': mpStatus('That room is full (8 pilots).', '#ff8a9e'); mpLeave(true); break;
   }
 }
-function sendShot(from, dir, speed, missile, pct) { if (!mpOn()) return; const r = (v) => Math.round(v * 100) / 100; send({ t: 'shot', id: myId(), f: [r(from.x), r(from.y), r(from.z)], d: [r(dir.x), r(dir.y), r(dir.z)], v: Math.round(speed), mi: missile ? 1 : 0, p: Math.round((pct || 0.06) * 1000) / 1000 }); }
+function sendShot(from, dir, speed, missile, pct) { if (!mpOn()) return; const r = (v) => Math.round(v * 100) / 100; send({ t: 'shot', id: myId(), f: [r(from.x), r(from.y), r(from.z)], d: [r(dir.x), r(dir.y), r(dir.z)], v: Math.round(speed), mi: missile ? 1 : 0, p: Math.round((pct || 0.06) * 1000) / 1000, h: 1 }); }  // h: this shooter decides hits itself
 // PvP damage is a share of the target's max health (not a flat number), so upgrades, armor and Vitality can't make anyone unkillable.
 // The shooter sends how hard the shot hits (6% of max health, more with Plasma Coil and crits); the receiver caps it.
 function pvpShotDmg(m) { const pct = m.mi ? 0.3 : clamp(Number.isFinite(+m.p) ? +m.p : 0.06, 0.01, 0.2); return maxHp() * pct; }
 const pvpPct = (spreadShot, crit) => 0.06 * (1 + 0.05 * up('dmg')) * (spreadShot ? 0.6 : 1) * (crit ? 2 : 1);
 function mpOnDeath() { MP.deaths++; if (mpOn() && MP.lastHitBy && U.time.value - MP.lastHitT < 4) { send({ t: 'kill', id: myId(), by: MP.lastHitBy, ar: AR.cur ? AR.cur.id : 0 }); if (AR.cur) arenaKill(AR.cur.id, MP.lastHitBy, myId()); } MP.lastHitBy = null; }
-function mpRemoteHit(a, b) { for (const p of MP.players.values()) if (p.s && !p.s.d && pvpWith(p) && segDist(a, b, p.pos.clone().setY(p.pos.y + (p.s.m === 'f' ? 1 : 0))) < (p.s.m === 'f' ? 1.1 : 2.6)) return true; return false; }
+function mpRemoteHit(a, b) { for (const [id, p] of MP.players) if (p.s && !p.s.d && pvpWith(p) && segDist(a, b, p.pos.clone().setY(p.pos.y + (p.s.m === 'f' ? 1 : 0))) < (p.s.m === 'f' ? 1.1 : 2.6) + Math.min(2.5, (p.s.sp || 0) * 0.02)) return Object.assign(p, { id }); return null; }
 
 // ---------- remote players
 function ensurePlayer(info) {
@@ -234,7 +239,8 @@ function updateRemotes(dt) {
     if (now - p.last > 12000 && MP.role) { toast(`${p.info.name} timed out`); dropPlayer(id); renderMp(); continue; }
     const s = p.s; if (!s || !Array.isArray(s.p)) { p.tag.style.display = 'none'; continue; }
     const tgt = tmpV.set(s.p[0], s.p[1], s.p[2]);
-    if (p.pos.distanceTo(tgt) > 40 || p.pos.lengthSq() === 0) p.pos.copy(tgt); else p.pos.lerp(tgt, 1 - Math.exp(-14 * dt));
+    if (p.vel) tgt.addScaledVector(p.vel, Math.min(0.3, (now - p.last) / 1000 + 0.04));  // predict ahead by the time since the update arrived
+    if (p.pos.distanceTo(tgt) > 40 + (s.sp || 0) * 0.3 || p.pos.lengthSq() === 0) p.pos.copy(tgt); else p.pos.lerp(tgt, 1 - Math.exp(-22 * dt));
     p.yaw = dampAng(p.yaw, s.y || 0, 14, dt);
     const mode = s.m;
     if (mode === 'c' && !p.car) p.car = makeCarModel(new THREE.Color(p.info.col).getHex());
@@ -267,9 +273,9 @@ function mpTick(dt) {
   if (!mpOn()) return;
   MP.sendT -= dt;
   if (MP.sendT <= 0) {
-    MP.sendT = 1 / 15;
-    const v = P.veh, p = curPos(), r = (x) => Math.round(x * 100) / 100;
-    send({ t: 's', id: myId(), n: MP.name, c: MP.col, m: P.mode[0], p: [r(p.x), r(p.y), r(p.z)], y: r(P.mode === 'foot' ? P.yaw : v.yaw), pi: v ? r(v.pitch || 0) : 0, r: v ? r(v.roll || 0) : 0,
+    MP.sendT = MP.pvp || AR.cur ? 1 / 20 : 1 / 15; MP.sentN = (MP.sentN || 0) + 1;
+    const v = P.veh, p = curPos(), r = (x) => Math.round(x * 100) / 100, vv = P.mode === 'foot' ? P.vel : v.vel, full = MP.sentN % 20 === 1;
+    send({ t: 's', id: myId(), n: full ? MP.name : undefined, c: full ? MP.col : undefined, v: [r(vv.x), r(vv.y), r(vv.z)], m: P.mode[0], p: [r(p.x), r(p.y), r(p.z)], y: r(P.mode === 'foot' ? P.yaw : v.yaw), pi: v ? r(v.pitch || 0) : 0, r: v ? r(v.roll || 0) : 0,
       g: P.onGround ? 1 : 0, th: PM.flames[0].visible ? 1 : 0, sp: r(P.mode === 'foot' ? Math.hypot(P.vel.x, P.vel.z) : v.vel.length()), hp: Math.round(P.hp), sh: P.shieldT > 0 ? 1 : 0, d: P.dead ? 1 : 0, a: (mouseDown || P.aimT > 0) ? 1 : 0, k: MP.kills, ar: AR.cur ? AR.cur.id : 0, lk: lookCode(), em: EMO.cur ? EMO.cur.id : 0, ry: RY.on && RY.alive ? RY.id : 0, pt: petCode(), cr: G.crew ? G.crew.name.slice(0, 20) : '', cc: G.crew ? G.crew.col : '' });
   }
   if (MP.role === 'host') { MP.worldT -= dt; if (MP.worldT <= 0) { MP.worldT = 3; send({ t: 'world', hour: W.hour, weather: W.target, pvp: MP.pvp, ars: AR.scores }); } }

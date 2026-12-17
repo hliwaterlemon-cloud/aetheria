@@ -453,8 +453,9 @@ const BL = [];
 function fireBolt(from, dir, enemy, dmg, speed = 230, o = {}) {
   if (BL.length > MAXB - 2) return;
   const col = o.remote ? BOLT_COL.remote : o.missile ? BOLT_COL.missile : enemy ? BOLT_COL.enemy : o.crit ? BOLT_COL.crit : o.buddy ? BOLT_COL.buddy : BOLT_COL.player;
-  BL.push({ p: from.clone(), v: dir.clone().normalize().multiplyScalar(speed), life: o.missile ? 5 : 2.5, enemy, dmg, homing: !!o.homing, missile: !!o.missile, crit: !!o.crit, spd: speed, col, trav: 0, remote: !!o.remote, prac: !!o.prac, owner: o.owner || null });
+  BL.push({ p: from.clone(), v: dir.clone().normalize().multiplyScalar(speed), life: o.missile ? 5 : 2.5, enemy, dmg, homing: !!o.homing, missile: !!o.missile, crit: !!o.crit, spd: speed, col, trav: 0, remote: !!o.remote, prac: !!o.prac, owner: o.owner || null, visual: !!o.visual, pv: o.pv });
   emit(from, 1, col, 0, 0.06, o.missile ? 2 : 1.1);
+  return BL[BL.length - 1];
 }
 const missilesM = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.22, 1.2, 4, 10).rotateX(Math.PI / 2), MAT.darkMetal, 40);
 missilesM.frustumCulled = false; missilesM.count = 0; scene.add(missilesM);
@@ -478,13 +479,13 @@ function updateBolts(dt) {
     const b = BL[i]; if (b.homing && !b.enemy) steerBolt(b, dt); const prev = tmpV.copy(b.p); b.p.addScaledVector(b.v, dt); b.life -= dt; b.trav += b.spd * dt;
     let dead = b.life <= 0;
     if (!dead && (pointInCols(b.p.x, b.p.y, b.p.z) || b.p.y < 0)) { dead = true; if (b.p.y < 0) b.p.y = 0.05; emit(b.p, 12, b.col, 9, 0.35, 0.9, 7); emit(b.p, 1, b.col, 0, 0.12, 3.2); }
-    if (!dead && !b.enemy && !b.remote && MP.players.size && mpRemoteHit(prev, b.p)) { dead = true; emit(b.p, 14, b.col, 10, 0.3, 1, 4); }
+    if (!dead && !b.enemy && !b.remote && MP.players.size) { const hp = mpRemoteHit(prev, b.p); if (hp) { dead = true; emit(b.p, 14, b.col, 10, 0.3, 1, 4); if (b.pv !== undefined) pvpSendHit(hp, b); } }
     if (!dead && !b.enemy && !b.remote) {
       const hr = 1.7 + (b.missile ? 1.2 : 0.4 * up('rail'));
       for (const d of drones) { if (d.ally > 0) continue; if (segDist(prev, b.p, d.g.position) < hr * d.g.scale.x) { dead = true; if (!b.missile) { hitDrone(d, b.dmg, b.p); if (b.crit) emit(b.p, 18, COL.gold, 14, 0.5, 1.6); } break; } }
     }
     if (!dead && b.enemy && DV.domes.length && boltBlocked(b.p)) { dead = true; emit(b.p, 10, COL.cyan, 8, 0.3, 1, 0); }
-    if (!dead && (b.enemy || (b.remote && pvpWithId(b.owner))) && !P.dead) {
+    if (!dead && (b.enemy || (b.remote && !b.visual && pvpWithId(b.owner))) && !P.dead) {
       const tp = P.mode === 'foot' ? tmpV2.copy(P.pos).setY(P.pos.y + 1) : tmpV2.copy(P.veh.pos);
       const rad = P.mode === 'foot' ? 1.1 : 2.8;
       if (segDist(prev, b.p, tp) < rad) { dead = true; if (b.remote) { MP.lastHitBy = b.owner; MP.lastHitT = U.time.value; if (P.shieldT > 0 && !(AR.prot > 0)) P.shieldT = Math.max(0, P.shieldT - (b.missile ? 2.5 : 0.7)); } hurtPlayer(b.prac ? Math.min(b.dmg, Math.max(0, P.hp - 1)) : b.dmg, b.p); }
