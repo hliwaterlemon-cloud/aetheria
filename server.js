@@ -2,6 +2,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 const crypto = require('crypto');
 const { WebSocketServer } = require('ws');
 const PUBLIC = path.join(__dirname, 'public');
@@ -20,20 +21,43 @@ function serveStatic(req, res) {
   let st; try { st = fs.statSync(file); } catch { return false; }
   if (!st.isFile()) return false;
   const ext = path.extname(file).toLowerCase();
-  res.writeHead(200, { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': p.startsWith('/vendor/') ? 'public, max-age=31536000, immutable' : 'no-cache' });
+  // Saving bandwidth (the free plan includes only 5 GB a month for the whole account):
+  // the browser revalidates with an ETag and gets "304 Not Modified" when nothing changed, and text files are gzipped.
+  const etag = `"${st.size.toString(36)}-${Math.floor(st.mtimeMs).toString(36)}"`;
+  const cache = p.startsWith('/vendor/') ? 'public, max-age=31536000, immutable' : 'no-cache';
+  if (req.headers['if-none-match'] === etag) { res.writeHead(304, { ETag: etag, 'Cache-Control': cache }); res.end(); return true; }
+  const gz = /\.(html|js|css|json|svg|txt)$/.test(ext) && /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+  if (gz) {
+    let z = GZ.get(file); if (!z || z.etag !== etag) { z = { etag, buf: zlib.gzipSync(fs.readFileSync(file), { level: 9 }) }; GZ.set(file, z); }
+    res.writeHead(200, { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Content-Encoding': 'gzip', 'Content-Length': z.buf.length, ETag: etag, 'Cache-Control': cache, Vary: 'Accept-Encoding' });
+    BW.add(z.buf.length); res.end(req.method === 'HEAD' ? undefined : z.buf); return true;
+  }
+  res.writeHead(200, { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Content-Length': st.size, ETag: etag, 'Cache-Control': cache });
   if (req.method === 'HEAD') { res.end(); return true; }
-  fs.createReadStream(file).pipe(res); return true;
+  BW.add(st.size); fs.createReadStream(file).pipe(res); return true;
 }
+const GZ = new Map();
 
 const PORT = process.env.PORT || 10000;
-const MAX_PER_ROOM = 8;
+const MAX_PER_ROOM = 16;
 const ROOM_RE = /^[A-Z0-9]{5}$/;
 const ALLOWED = (process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean); // optional lock-down
 const rooms = new Map(); // code -> { code, host, members: Map<id, ws>, created }
 let seq = 0;
 const started = Date.now();
 
-const send = (ws, m) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); };
+const send = (ws, m) => { if (ws && ws.readyState === 1) { const s = JSON.stringify(m); BW.add(s.length); ws.send(s); } };
+
+// ---- Monthly data budget. Render's free plan includes 5 GB of outbound data a month for the WHOLE account; going over
+// shuts every free service down until next month. This server counts what it sends (game files + relayed messages),
+// saves the count every minute, and once the month's budget (BW_BUDGET_GB, default 3.5) is used it stops relaying
+// game traffic. Players on the same network keep playing over their direct link; everyone sees a notice.
+const BW = {
+  month: new Date().toISOString().slice(0, 7), bytes: 0, dirty: false, over: false, budget: (+process.env.BW_BUDGET_GB || 3.5) * 1e9,
+  add(n) { const mo = new Date().toISOString().slice(0, 7); if (mo !== this.month) { this.month = mo; this.bytes = 0; this.over = false; } this.bytes += n; this.dirty = true; if (!this.over && this.bytes > this.budget) { this.over = true; console.log('data budget reached for', this.month); } },
+};
+setTimeout(async () => { try { const v = await KV.get('bw:' + BW.month); if (v && +v.bytes > BW.bytes) { BW.bytes = +v.bytes; BW.over = BW.bytes > BW.budget; } } catch (e) { } }, 3000);
+setInterval(async () => { if (!BW.dirty) return; BW.dirty = false; try { await KV.set('bw:' + BW.month, { bytes: Math.round(BW.bytes) }); } catch (e) { } }, 60000);
 const countPlayers = () => { let n = 0; for (const r of rooms.values()) n += r.members.size; return n; };
 
 // ---------------- storage: Postgres when DATABASE_URL is set, otherwise a JSON file ----------------
@@ -161,7 +185,7 @@ const server = http.createServer((req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.url.startsWith('/health')) {
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ ok: true, name: 'aetheria', rooms: rooms.size, players: countPlayers(), api: 1, storage: KV.kind }));
+    res.end(JSON.stringify({ ok: true, name: 'aetheria', rooms: rooms.size, players: countPlayers(), api: 1, storage: KV.kind, maxPlayers: MAX_PER_ROOM, dataThisMonthMB: Math.round(BW.bytes / 1e6), dataBudgetMB: Math.round(BW.budget / 1e6), relayPaused: BW.over }));
     return;
   }
   if (req.url.startsWith('/api/')) {
@@ -189,12 +213,18 @@ function leave(ws) {
 }
 
 function handle(ws, raw) {
-  // simple flood guard: 200 messages per second per socket
+  // flood guard per socket: guests 200 messages a second, the host (who forwards for others) 2000
   const now = Date.now();
   if (now - ws.win > 1000) { ws.win = now; ws.count = 0; }
-  if (++ws.count > 200) return;
+  const hostNow = ws.room && rooms.get(ws.room) && rooms.get(ws.room).host === ws;
+  if (++ws.count > (hostNow ? 2000 : 200)) return;
   let m; try { m = JSON.parse(raw); } catch { return; }
   if (!m || typeof m.op !== 'string') return;
+  // over the month's data budget: only WebRTC set-up (so direct links still form) and room control get through
+  if (BW.over && (m.op === 'to' || m.op === 'all') && !(m.data && m.data.__rtc)) {
+    if (!ws.bwWarned) { ws.bwWarned = true; send(ws, { op: 'notice', code: 'bw', msg: 'This month\'s free server data is used up. Players on the same Wi-Fi keep playing over the direct link; others can play solo until next month.' }); }
+    return;
+  }
   switch (m.op) {
     case 'host': {
       const code = String(m.room || '').toUpperCase();
@@ -220,7 +250,24 @@ function handle(ws, raw) {
       const room = rooms.get(ws.room); if (!room) return;
       const target = room.members.get(m.to); if (!target || target === ws) return;
       if (ws !== room.host && target !== room.host) return; // guests may only talk to the host (host relays)
+      if (m.data && m.data.t === 's' && Array.isArray(m.data.p)) ws.pos = m.data.p;
       return send(target, { op: 'data', from: ws.id, data: m.data });
+    }
+    case 'all': {
+      // fan-out: one message from any player goes to everyone else in the room (except 'skip': players who already
+      // got it over a direct link). Saves the host forwarding every update and halves the trips through the server.
+      const room = rooms.get(ws.room); if (!room || !m.data || typeof m.data !== 'object') return;
+      const skip = new Set(Array.isArray(m.skip) ? m.skip.slice(0, 32) : []), fromHost = room.host === ws, d = m.data;
+      let far = false;
+      if (d.t === 's' && Array.isArray(d.p)) { ws.pos = d.p; ws.sN = (ws.sN || 0) + 1; }
+      const out = JSON.stringify({ op: 'data', from: ws.id, b: 1, h: fromHost ? 1 : 0, data: d });
+      for (const r of room.members.values()) {
+        if (r === ws || skip.has(r.id) || r.readyState !== 1) continue;
+        // players far apart (over 600 m) get every 3rd position update: they can't see the detail anyway
+        if (d.t === 's' && ws.pos && r.pos) { const dx = ws.pos[0] - r.pos[0], dz = ws.pos[2] - r.pos[2]; far = dx * dx + dz * dz > 360000; if (far && ws.sN % 3) continue; }
+        BW.add(out.length); r.send(out);
+      }
+      return;
     }
     case 'kick': {
       const room = rooms.get(ws.room); if (!room || room.host !== ws) return;

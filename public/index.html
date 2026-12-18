@@ -4489,7 +4489,7 @@ function makeRelay(url) {
   function makeConn(id) {
     const h = {}; const c = { peer: id, open: true, on: on(h), _emit: (ev, a) => emit(h, ev, a),
       send: (data) => { if (!rtcSend(c, data)) tx({ op: 'to', to: id, data }); },
-      close() { rtcClose(c); if (peer.isHost) tx({ op: 'kick', id }); else peer.destroy(); } };
+      close() { c.open = false; rtcClose(c); if (peer.isHost) tx({ op: 'kick', id }); else peer.destroy(); } };
     c._sig = (rtc) => tx({ op: 'to', to: id, data: { __rtc: rtc } });   // WebRTC set-up messages travel via the relay
     conns.set(id, c); return c;
   }
@@ -4507,7 +4507,15 @@ function makeRelay(url) {
         case 'peer-open': { const c = makeConn(m.id); emit(H, 'connection', c); c._emit('open'); setTimeout(() => rtcStart(c), 400); break; }  // host offers a direct link
         case 'peer-close': { const c = conns.get(m.id); if (c) { rtcClose(c); c.open = false; conns.delete(m.id); c._emit('close'); } break; }
         case 'host-left': for (const c of conns.values()) { rtcClose(c); c.open = false; c._emit('close'); } conns.clear(); break;
-        case 'data': { const c = conns.get(m.from); if (!c) break; if (m.data && m.data.__rtc) rtcSignal(c, m.data.__rtc); else c._emit('data', m.data); break; }
+        case 'data': {
+          if (m.b && m.data) {   // sent to the whole room through the server ('all')
+            const c = conns.get(m.from) || (!peer.isHost && conns.values().next().value); if (!c) break;
+            if (!m.h) m.data.id = m.from;   // a guest can only speak for itself
+            m.data.__b = 1; c._emit('data', m.data); break;
+          }
+          const c = conns.get(m.from); if (!c) break; if (m.data && m.data.__rtc) rtcSignal(c, m.data.__rtc); else c._emit('data', m.data); break;
+        }
+        case 'notice': toast(m.msg || 'Server notice', 'red'); addChat(null, m.msg || 'Server notice'); break;
         case 'error': emit(H, 'error', { type: m.code || 'server-error', message: m.msg }); break;
       }
     };
@@ -4521,8 +4529,11 @@ function makeRelay(url) {
 // introduces them (offer/answer/candidates) and stays as the fallback if the direct link can't be made or drops.
 // Two channels: 'u' (unordered, no retries) for the 20/s position updates, 'r' (reliable) for everything else.
 const RTC_ICE = [{ urls: 'stun:stun.cloudflare.com:3478' }, { urls: 'stun:stun.l.google.com:19302' }];
+const rtcLog = (c, ev) => { (MP.rtcLog = MP.rtcLog || []).push(`${c.peer}: ${ev}`); if (MP.rtcLog.length > 40) MP.rtcLog.shift(); };   // shown in the Report a problem panel
 function rtcStart(c) {
+  rtcLog(c, 'start ' + (c.pc ? 'has-pc ' : '') + (c.open ? '' : 'closed'));
   if (typeof RTCPeerConnection !== 'function' || c.pc || !c.open || S.noDirect) return;
+  c.rtcInit = true; c.rtcTries = (c.rtcTries || 0) + 1;
   const pc = rtcPc(c);
   rtcWire(c, pc.createDataChannel('r')); rtcWire(c, pc.createDataChannel('u', { ordered: false, maxRetransmits: 0 }));
   pc.createOffer().then(o => pc.setLocalDescription(o)).then(() => c._sig({ sdp: pc.localDescription })).catch(() => rtcClose(c));
@@ -4532,7 +4543,7 @@ function rtcPc(c) {
   pc.onicecandidate = (e) => { if (e.candidate) c._sig({ cand: e.candidate }); };
   pc.ondatachannel = (e) => rtcWire(c, e.channel);
   pc.onconnectionstatechange = () => { if (['failed', 'closed'].includes(pc.connectionState)) rtcClose(c); };
-  c.rtcT = setTimeout(() => { if (!c.direct) rtcClose(c); }, 12000);   // no direct link in 12 s: stay on the relay
+  c.rtcT = setTimeout(() => { if (!c.direct) rtcClose(c); }, 25000);   // no direct link in 25 s: stay on the relay (the host retries)
   return pc;
 }
 function rtcWire(c, dc) {
@@ -4542,19 +4553,25 @@ function rtcWire(c, dc) {
   dc.onclose = () => { if (c.direct) { c.direct = false; toast('Direct link lost: back on the server', ''); updateMpHud(); } };
 }
 async function rtcSignal(c, r) {
+  rtcLog(c, 'sig ' + (r.sdp ? r.sdp.type : 'cand'));
   try {
     if (r.sdp) {
-      if (r.sdp.type === 'offer') { rtcClose(c); const pc = rtcPc(c); await pc.setRemoteDescription(r.sdp); await pc.setLocalDescription(await pc.createAnswer()); c._sig({ sdp: pc.localDescription }); (c.qc || []).forEach(q => pc.addIceCandidate(q).catch(() => { })); c.qc = []; }
+      if (r.sdp.type === 'offer') { if (S.noDirect || typeof RTCPeerConnection !== 'function') return; rtcClose(c); const pc = rtcPc(c); await pc.setRemoteDescription(r.sdp); await pc.setLocalDescription(await pc.createAnswer()); c._sig({ sdp: pc.localDescription }); (c.qc || []).forEach(q => pc.addIceCandidate(q).catch(() => { })); c.qc = []; }
+      else if (!c.pc) { if (c.rtcInit && c.open && !c.direct) { c.rtcTries = 0; rtcStart(c); } }   // answer came after we gave up: offer again
       else if (c.pc) { await c.pc.setRemoteDescription(r.sdp); (c.qc || []).forEach(q => c.pc.addIceCandidate(q).catch(() => { })); c.qc = []; }
     } else if (r.cand) { if (c.pc && c.pc.remoteDescription) c.pc.addIceCandidate(r.cand).catch(() => { }); else (c.qc = c.qc || []).push(r.cand); }
-  } catch (e) { rtcClose(c); }
+  } catch (e) { rtcLog(c, 'error ' + e.message); rtcClose(c); }
 }
 function rtcSend(c, data) {
   if (!c.direct) return false;
   const dc = data && data.t === 's' ? c.dcs.u : c.dcs.r; if (!dc || dc.readyState !== 'open') return false;
   try { dc.send(JSON.stringify(data)); return true; } catch (e) { return false; }
 }
-function rtcClose(c) { clearTimeout(c.rtcT); const was = c.direct; c.direct = false; try { c.pc && c.pc.close(); } catch (e) { } c.pc = null; c.dcs = {}; if (was) updateMpHud(); }
+function rtcClose(c) {
+  if (c.pc) rtcLog(c, 'close ' + c.pc.connectionState); clearTimeout(c.rtcT); clearTimeout(c.retryT); const was = c.direct; c.direct = false; try { c.pc && c.pc.close(); } catch (e) { } c.pc = null; c.dcs = {}; if (was) updateMpHud();
+  // the host tries again a few times (a player who just joined may still be loading the city)
+  if (c.rtcInit && c.open && (c.rtcTries || 0) < 4) c.retryT = setTimeout(() => { if (c.open && !c.pc && !c.direct) rtcStart(c); }, 6000);
+}
 const mpDirect = () => !!((MP.hostConn && MP.hostConn.direct) || [...MP.conns.values()].some(c => c.direct));
 async function wakeServer(u, onWait) {
   const t0 = performance.now(); const slow = setTimeout(() => onWait && onWait(), 2500);
@@ -4609,7 +4626,7 @@ function netErr(e) {
 }
 function hostConn(c) {
   c.on('open', () => {
-    if (MP.conns.size >= 7) { c.send({ t: 'full' }); setTimeout(() => c.close(), 400); return; }
+    if (MP.conns.size >= 15) { c.send({ t: 'full' }); setTimeout(() => c.close(), 400); return; }
     MP.conns.set(c.peer, c);
     c.send({ t: 'welcome', city: MP.city, hour: W.hour, weather: W.target, pvp: MP.pvp, host: myId(), players: [...MP.players.values()].map(p => p.info).concat([myInfo()]) });
   });
@@ -4673,14 +4690,30 @@ function mpLeave(quiet) {
 function lockCity(on) { const r = $('cityRow'); if (!r) return; r.style.pointerEvents = on ? 'none' : ''; r.style.opacity = on ? 0.45 : ''; }
 
 // ---------- messaging
+// Frequent messages (positions, shots) go over direct links where they exist; everyone else gets ONE copy through the
+// server's fan-out ('all') instead of the host forwarding a copy per player. Other messages go the old way via the host.
+const MP_FAST = new Set(['s', 'shot']);
 function send(m, except) {
-  if (MP.role === 'host') { for (const [id, c] of MP.conns) if (id !== except && c.open) { try { c.send(m); } catch (e) { } } }
-  else if (MP.role === 'client' && MP.hostConn && MP.hostConn.open) { try { MP.hostConn.send(m); } catch (e) { } }
+  const relay = MP.peer && MP.peer.relay && MP.peer._tx;
+  if (MP.role === 'host') {
+    if (relay && MP_FAST.has(m.t)) {
+      const skip = []; let rest = 0;
+      for (const [id, c] of MP.conns) { if (id === except || !c.open) { skip.push(id); continue; } if (c.direct) { skip.push(id); try { c.send(m); } catch (e) { } } else rest++; }
+      if (rest) MP.peer._tx({ op: 'all', data: m, skip });
+      return;
+    }
+    for (const [id, c] of MP.conns) if (id !== except && c.open) { try { c.send(m); } catch (e) { } }
+  } else if (MP.role === 'client' && MP.hostConn && MP.hostConn.open) {
+    if (relay && MP_FAST.has(m.t) && !MP.hostConn.direct) { MP.peer._tx({ op: 'all', data: m }); return; }
+    try { MP.hostConn.send(m); } catch (e) { }
+  }
 }
 function onMsg(m, c) {
   if (!m || typeof m !== 'object') return;
   if (MP.role === 'host') {
-    if (['s', 'shot', 'chat', 'kill'].includes(m.t)) { m.id = c.peer; send(m, c.peer); }
+    if (['s', 'shot', 'chat', 'kill'].includes(m.t) && !m.__b) { m.id = c.peer; send(m, c.peer); }
+    // a hit from one guest on another guest: pass it to that guest only
+    if (m.t === 'hit' && !m.__b && m.to !== myId()) { m.id = c.peer; const t = MP.conns.get(m.to); if (t && t.open) { try { t.send(m); } catch (e) { } } }
     if (m.t === 'hello') { const info = { id: c.peer, name: cleanName(m.info && m.info.name), col: cleanCol(m.info && m.info.col) }; ensurePlayer(info); send({ t: 'join', info }, c.peer); toast(`${info.name} joined`, 'gold'); addChat(null, `${info.name} joined the city`); renderMp(); return; }
   }
   switch (m.t) {
@@ -9113,7 +9146,7 @@ Object.assign(window.__AETH, { STORY, startStory, editPiece, paintPiece, petLeve
 //   GAME.on('death', ({ where }) => ...)                the player was knocked out
 //   GAME.on('start', () => ...)                         the city finished loading
 const GAME = {
-  ev: {}, build: '20261218-0003-d314d4',
+  ev: {}, build: '20261218-0434-05485e',
   on(name, fn) { (this.ev[name] = this.ev[name] || []).push(fn); return () => { this.ev[name] = this.ev[name].filter(f => f !== fn); }; },
   emit(name, data) { for (const f of this.ev[name] || []) safe('event:' + name, () => f(data)); },
 };
