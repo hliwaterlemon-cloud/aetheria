@@ -33,24 +33,27 @@ function makeRelay(url) {
   peer._tx = (m) => tx(m);
   const tx = (m) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); };
   function makeConn(id) {
-    const h = {}; const c = { peer: id, open: true, on: on(h), send: (data) => tx({ op: 'to', to: id, data }), close() { if (peer.isHost) tx({ op: 'kick', id }); else peer.destroy(); }, _emit: (ev, a) => emit(h, ev, a) };
+    const h = {}; const c = { peer: id, open: true, on: on(h), _emit: (ev, a) => emit(h, ev, a),
+      send: (data) => { if (!rtcSend(c, data)) tx({ op: 'to', to: id, data }); },
+      close() { rtcClose(c); if (peer.isHost) tx({ op: 'kick', id }); else peer.destroy(); } };
+    c._sig = (rtc) => tx({ op: 'to', to: id, data: { __rtc: rtc } });   // WebRTC set-up messages travel via the relay
     conns.set(id, c); return c;
   }
   peer.start = () => {
     try { ws = new WebSocket(wsUrl(url)); } catch (e) { setTimeout(() => emit(H, 'error', { type: 'network', message: e.message })); return; }
     ws.onopen = () => emit(H, 'socket', null);
     ws.onerror = () => { if (!peer.open) emit(H, 'error', { type: 'network' }); };
-    ws.onclose = () => { const was = peer.open; peer.open = false; for (const c of conns.values()) { c.open = false; c._emit('close'); } conns.clear(); if (was) emit(H, 'closed', null); };
+    ws.onclose = () => { const was = peer.open; peer.open = false; for (const c of conns.values()) { rtcClose(c); c.open = false; c._emit('close'); } conns.clear(); if (was) emit(H, 'closed', null); };
     ws.onmessage = (ev) => {
       let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
       switch (m.op) {
         case 'hello': peer.id = m.id; break;
         case 'hosted': peer.open = true; peer.isHost = true; emit(H, 'open', m.room); break;
         case 'joined': { peer.open = true; const c = makeConn(m.hostId); emit(H, 'joined', c); c._emit('open'); break; }
-        case 'peer-open': { const c = makeConn(m.id); emit(H, 'connection', c); c._emit('open'); break; }
-        case 'peer-close': { const c = conns.get(m.id); if (c) { c.open = false; conns.delete(m.id); c._emit('close'); } break; }
-        case 'host-left': for (const c of conns.values()) { c.open = false; c._emit('close'); } conns.clear(); break;
-        case 'data': { const c = conns.get(m.from); if (c) c._emit('data', m.data); break; }
+        case 'peer-open': { const c = makeConn(m.id); emit(H, 'connection', c); c._emit('open'); setTimeout(() => rtcStart(c), 400); break; }  // host offers a direct link
+        case 'peer-close': { const c = conns.get(m.id); if (c) { rtcClose(c); c.open = false; conns.delete(m.id); c._emit('close'); } break; }
+        case 'host-left': for (const c of conns.values()) { rtcClose(c); c.open = false; c._emit('close'); } conns.clear(); break;
+        case 'data': { const c = conns.get(m.from); if (!c) break; if (m.data && m.data.__rtc) rtcSignal(c, m.data.__rtc); else c._emit('data', m.data); break; }
         case 'error': emit(H, 'error', { type: m.code || 'server-error', message: m.msg }); break;
       }
     };
@@ -59,6 +62,46 @@ function makeRelay(url) {
   peer.join = (code) => { peer.on('socket', () => tx({ op: 'join', room: code })); peer.start(); };
   return peer;
 }
+// ---- Direct link: when both players can reach each other (same Wi-Fi, or a network that allows it), game traffic
+// goes straight between the two computers over WebRTC instead of through the relay server. The relay only
+// introduces them (offer/answer/candidates) and stays as the fallback if the direct link can't be made or drops.
+// Two channels: 'u' (unordered, no retries) for the 20/s position updates, 'r' (reliable) for everything else.
+const RTC_ICE = [{ urls: 'stun:stun.cloudflare.com:3478' }, { urls: 'stun:stun.l.google.com:19302' }];
+function rtcStart(c) {
+  if (typeof RTCPeerConnection !== 'function' || c.pc || !c.open || S.noDirect) return;
+  const pc = rtcPc(c);
+  rtcWire(c, pc.createDataChannel('r')); rtcWire(c, pc.createDataChannel('u', { ordered: false, maxRetransmits: 0 }));
+  pc.createOffer().then(o => pc.setLocalDescription(o)).then(() => c._sig({ sdp: pc.localDescription })).catch(() => rtcClose(c));
+}
+function rtcPc(c) {
+  const pc = new RTCPeerConnection({ iceServers: RTC_ICE }); c.pc = pc; c.dcs = {};
+  pc.onicecandidate = (e) => { if (e.candidate) c._sig({ cand: e.candidate }); };
+  pc.ondatachannel = (e) => rtcWire(c, e.channel);
+  pc.onconnectionstatechange = () => { if (['failed', 'closed'].includes(pc.connectionState)) rtcClose(c); };
+  c.rtcT = setTimeout(() => { if (!c.direct) rtcClose(c); }, 12000);   // no direct link in 12 s: stay on the relay
+  return pc;
+}
+function rtcWire(c, dc) {
+  c.dcs[dc.label] = dc;
+  dc.onopen = () => { if (c.dcs.r && c.dcs.u && c.dcs.r.readyState === 'open' && c.dcs.u.readyState === 'open' && !c.direct) { c.direct = true; clearTimeout(c.rtcT); toast('Direct link to your friend: game traffic skips the server now', 'gold'); updateMpHud(); } };
+  dc.onmessage = (e) => { let d; try { d = JSON.parse(e.data); } catch (x) { return; } c._emit('data', d); };
+  dc.onclose = () => { if (c.direct) { c.direct = false; toast('Direct link lost: back on the server', ''); updateMpHud(); } };
+}
+async function rtcSignal(c, r) {
+  try {
+    if (r.sdp) {
+      if (r.sdp.type === 'offer') { rtcClose(c); const pc = rtcPc(c); await pc.setRemoteDescription(r.sdp); await pc.setLocalDescription(await pc.createAnswer()); c._sig({ sdp: pc.localDescription }); (c.qc || []).forEach(q => pc.addIceCandidate(q).catch(() => { })); c.qc = []; }
+      else if (c.pc) { await c.pc.setRemoteDescription(r.sdp); (c.qc || []).forEach(q => c.pc.addIceCandidate(q).catch(() => { })); c.qc = []; }
+    } else if (r.cand) { if (c.pc && c.pc.remoteDescription) c.pc.addIceCandidate(r.cand).catch(() => { }); else (c.qc = c.qc || []).push(r.cand); }
+  } catch (e) { rtcClose(c); }
+}
+function rtcSend(c, data) {
+  if (!c.direct) return false;
+  const dc = data && data.t === 's' ? c.dcs.u : c.dcs.r; if (!dc || dc.readyState !== 'open') return false;
+  try { dc.send(JSON.stringify(data)); return true; } catch (e) { return false; }
+}
+function rtcClose(c) { clearTimeout(c.rtcT); const was = c.direct; c.direct = false; try { c.pc && c.pc.close(); } catch (e) { } c.pc = null; c.dcs = {}; if (was) updateMpHud(); }
+const mpDirect = () => !!((MP.hostConn && MP.hostConn.direct) || [...MP.conns.values()].some(c => c.direct));
 async function wakeServer(u, onWait) {
   const t0 = performance.now(); const slow = setTimeout(() => onWait && onWait(), 2500);
   try { const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 75000); const r = await fetch(u + '/health', { signal: ctl.signal, cache: 'no-store' }); clearTimeout(to); const j = await r.json(); return { ok: !!j.ok, ms: Math.round(performance.now() - t0), info: j }; }
@@ -303,7 +346,7 @@ function renderBoard() {
 function updateMpHud() {
   const el = $('mpInfo');
   if (!MP.role) { el.textContent = ''; return; }
-  el.textContent = mpOn() ? `ONLINE · ROOM ${MP.room} · ${MP.players.size + 1} PILOT${MP.players.size ? 'S' : ''}${MP.pvp ? ' · PVP' : ''} · ENTER CHAT · TAB PLAYERS` : `CONNECTING · ROOM ${MP.room}`;
+  el.textContent = mpOn() ? `ONLINE · ROOM ${MP.room} · ${MP.players.size + 1} PILOT${MP.players.size ? 'S' : ''}${MP.pvp ? ' · PVP' : ''}${mpDirect() ? ' · DIRECT LINK' : ''} · ENTER CHAT · TAB PLAYERS` : `CONNECTING · ROOM ${MP.room}`;
 }
 function renderMp() {
   $('mpName').value = MP.name;
