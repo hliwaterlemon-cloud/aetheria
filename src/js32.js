@@ -141,7 +141,7 @@ missileBoom = function (p) {
   if (t.id === 'nova' && !k.sub) { emit(p, 120, new THREE.Color(1.6, 0.8, 3.2), 40, 1.2, 3.4, 2); camS.shake = Math.max(camS.shake, 1); }
   for (const d of drones.slice()) {
     if (d.ally > 0) continue; const l = d.g.position.distanceTo(p); if (l >= rad) continue;
-    if (t.stun && !k.sub) { d.stun = Math.max(d.stun || 0, t.stun); d.vel.set(mr(-6, 6), mr(2, 6), mr(-6, 6)); }
+    if (t.stun && !k.sub && !d.bot) { d.stun = Math.max(d.stun || 0, t.stun); d.vel.set(mr(-6, 6), mr(2, 6), mr(-6, 6)); }
     hitDrone(d, dmg * (1 - l / (rad * 1.45)), d.g.position.clone());
   }
   if (t.sub && !k.sub) {
@@ -203,7 +203,7 @@ renderArmDetail = function () {
   const s = ARM.sel; if (!s || s.kind !== 'msl') return _renderArmDetailM();
   const t = MSLD[s.id], own = mslOwns(t.id), eq = own && mslCur().id === t.id, pod = up('missile') > 0;
   const mult = 1 + 0.4 * up('dmg');
-  const rows = [['Damage', `${Math.round(t.dmg * mult)}${t.n ? ' ×' + t.n : ''}${t.sub ? ' + ' + t.sub + '×' + Math.round(70 * mult) : ''}`], ['Blast radius', `${t.rad} m`], ['Reload', `${(t.cd * cdF()).toFixed(1)} s`], ['Speed', `${Math.round(t.spd * 3.6)} km/h`], ['Guidance', t.guide], ['Special', t.fx], ['Vs players', `${Math.round(t.pv * 100)}% HP per hit`]];
+  const rows = [['Damage', t.dtxt ? t.dtxt(mult) : `${Math.round(t.dmg * mult)}${t.n ? ' ×' + t.n : ''}${t.sub ? ' + ' + t.sub + '×' + Math.round(70 * mult) : ''}`], ['Blast radius', `${t.rad} m`], ['Reload', `${(t.cd * cdF()).toFixed(1)} s`], ['Speed', `${Math.round(t.spd * 3.6)} km/h`], ['Guidance', t.guide], ['Special', t.fx], ['Vs players', `${Math.round(t.pv * 100)}% HP per hit`]];
   const tag = eq ? 'EQUIPPED' : own ? 'OWNED' : !pod && t.id !== 'micro' ? 'NEEDS THE POD' : 'FOR SALE';
   let btn;
   if (eq) btn = '<button class="btn big dbuy" disabled>EQUIPPED</button>';

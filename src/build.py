@@ -14,7 +14,7 @@ import os, re, sys, subprocess, tempfile, datetime, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 # load order matters: later modules extend earlier ones
-MODULES = [f'js{i}.js' for i in range(1, 33)]
+MODULES = [f'js{i}.js' for i in range(1, 34)]
 
 def fail(msg):
     print('BUILD FAILED:', msg); sys.exit(1)
