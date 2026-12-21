@@ -1,5 +1,5 @@
 // ================= MISSILE RACK: a 4-slot missile loadout, separate from the device loadout =================
-// Slots 5-8 (keys 5-8 in a vehicle, R cycles on foot or in the jet). Set them up on the shop's Missiles page.
+// Slots 5-8: keys 5-8 (Shift+5-8 = emotes once you own missiles), R cycles. Set them up on the shop's Missiles page.
 G.mis = cleanMis(MIS_RAW); // every missile type exists now, so nothing bought in a later module is dropped
 const MRK = { pick: null };
 function misRack() {
@@ -57,14 +57,15 @@ carJump = function () {
   if (P.mode === 'foot' && up('missile') && !(typeof BM !== 'undefined' && BM.on)) return mslCycle();
   return _carJumpRk();
 };
-// keys 5-8 pick a missile slot while you're in a vehicle (on foot they stay emotes)
+// keys 5-8 pick a missile slot anywhere once you own missiles (Shift+5-8 plays the emotes; build mode keeps its own keys)
 addEventListener('keydown', (e) => {
-  if (!running || paused || e.repeat || P.mode === 'foot') return;
+  if (!running || paused || e.repeat || e.shiftKey || e.ctrlKey || e.altKey || !up('missile')) return;
+  if (typeof BM !== 'undefined' && BM.on) return;
   if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-  const k = ['Digit5', 'Digit6', 'Digit7', 'Digit8'].indexOf(e.code); if (k < 0) return;
-  e.stopImmediatePropagation(); misSelect(k);
+  let k = ['Digit5', 'Digit6', 'Digit7', 'Digit8'].indexOf(e.code); if (k < 0) k = ['Numpad5', 'Numpad6', 'Numpad7', 'Numpad8'].indexOf(e.code); if (k < 0) return;
+  e.stopImmediatePropagation(); e.preventDefault(); misSelect(k);
 }, true);
-EMOTES.slice(0, 4).forEach((em, k) => { if (em.key === 'Digit' + (k + 5)) KB[em.key] = ['menu', { f: em.name, c: `Missile ${k + 5}`, j: `Missile ${k + 5}` }, { f: `Emote: ${em.name} (on foot). Moving cancels it.`, j: `Switch to the missile in rack slot ${k + 5}.`, c: `Switch to the missile in rack slot ${k + 5}.` }, 'fcj']; });
+EMOTES.slice(0, 4).forEach((em, k) => { if (em.key === 'Digit' + (k + 5)) KB[em.key] = ['menu', `Missile ${k + 5}`, `Switch to the missile in rack slot ${k + 5}. Once you own missiles, hold Shift for the ${em.name} emote.`, 'fcj']; });
 KB.KeyR = ['vehicle', { f: 'Next missile', c: 'Car jump', j: 'Next missile' }, { f: 'Switch to the next missile in your rack.', c: 'Hop your car into the air (Car Jump Jets, shop).', j: 'Switch to the next missile in your rack (or press 5-8).' }, 'fcj'];
 
 // ---- HUD: missile rack next to the device hotbar ----
@@ -111,7 +112,7 @@ renderShop = function () {
   _renderShopRk();
   const foot = $('armLoad'); if (!foot || ARM.cat !== 'missiles' || ARM.q) { MRK.pick = null; return; }
   const s = misRack();
-  foot.innerHTML = `<div class="ltitle">MISSILE RACK<small>${up('missile') ? 'click a slot, then a missile · keys 5-8' : 'buy the Micro-Missile Pod to unlock'}</small></div>` + s.map((id, k) => {
+  foot.innerHTML = `<div class="ltitle">MISSILE RACK<small>${up('missile') ? 'click a slot, then a missile · press 5-8 to switch' : 'buy the Micro-Missile Pod to unlock'}</small></div>` + s.map((id, k) => {
     const t = id && mslOwns(id) ? MSLD[id] : null, act = t && G.mis.sel === k;
     return `<div class="lslot ${MRK.pick === k ? 'pick' : ''} ${t ? '' : 'empty'}" data-mrs="${k}" style="--ac:${t ? t.col : '#ff8a5c'}"><span class="lk">${k + 5}</span>${t ? icon('missile', t.col, 30) : ''}<span class="ln">${t ? `${t.name}<small>${act ? 'ACTIVE' : t.short}</small>` : 'Empty slot'}</span>${t ? `<button class="lx" data-mrx="${k}" title="Take out">×</button>` : ''}</div>`;
   }).join('');

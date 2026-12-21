@@ -220,7 +220,7 @@ renderArmDetail = function () {
   $('armDetail').innerHTML = `<div class="dhero" style="--ac:${t.col}">${icon('missile', t.col, 120)}</div>
     <div class="dtag" style="color:${t.col}">JET MISSILE · ${tag}</div><h2 class="dname">${t.name}</h2><p class="ddesc">${t.desc}</p>
     <div class="dstats">${rows.map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>${btn}
-    <p class="ddesc" style="opacity:.75;margin-top:10px">Fires from the hover jet's wing and belly racks with right-click (also works on foot). Put up to four in your missile rack below, then press <b>5-8</b> in a vehicle (or <b>R</b>) to switch.</p>`;
+    <p class="ddesc" style="opacity:.75;margin-top:10px">Fires from the hover jet's wing and belly racks with right-click (also works on foot). Put up to four in your missile rack below, then press <b>5-8</b> (or <b>R</b>) to switch — on foot or flying.</p>`;
   const b = $('mslBuy'); if (b) b.onclick = () => mslBuy(t.id);
   const e = $('mslEq'); if (e) e.onclick = () => { mslEquip(t.id); renderShop(); };
 };
