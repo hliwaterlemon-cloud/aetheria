@@ -12,11 +12,18 @@ const MSL = [
 ];
 const MSLD = Object.fromEntries(MSL.map(t => [t.id, t]));
 function cleanMis(m) {
-  const o = { own: {}, eq: 'micro' };
-  if (isObj(m)) { if (isObj(m.own)) for (const t of MSL) if (m.own[t.id]) o.own[t.id] = 1; if (typeof m.eq === 'string' && MSLD[m.eq]) o.eq = m.eq; }
+  const o = { own: {}, eq: 'micro', slots: null, sel: 0 };
+  if (isObj(m)) {
+    if (isObj(m.own)) for (const t of MSL) if (m.own[t.id]) o.own[t.id] = 1;
+    if (typeof m.eq === 'string' && MSLD[m.eq]) o.eq = m.eq;
+    if (Array.isArray(m.slots)) o.slots = [0, 1, 2, 3].map(i => typeof m.slots[i] === 'string' && MSLD[m.slots[i]] ? m.slots[i] : null);
+    o.sel = clamp(m.sel | 0, 0, 3);
+  }
   return o;
 }
-G.mis = cleanMis(G.mis);
+// keep the raw save until every missile module has loaded (later modules add more types)
+const MIS_RAW = isObj(G.mis) ? JSON.parse(JSON.stringify(G.mis)) : null;
+G.mis = cleanMis(MIS_RAW);
 const mslOwns = (id) => id === 'micro' ? up('missile') > 0 : up('missile') > 0 && !!G.mis.own[id];
 const mslOwned = () => MSL.filter(t => mslOwns(t.id));
 function mslCur() { const t = MSLD[G.mis.eq]; return t && mslOwns(t.id) ? t : MSL[0]; }
@@ -180,12 +187,12 @@ updateHUD = function (dt) {
     el.querySelector('.cd').style.width = (cd > 0 ? (1 - cd / mx) * 100 : 100) + '%';
   }
   if (P.mode === 'jet' && up('missile')) {
-    const pe = $('prompt'); if (pe && pe.innerHTML.includes('afterburner') && !pe.innerHTML.includes('missile')) pe.innerHTML += ` · <b>RMB</b> ${t.short.toLowerCase()} missile${mslOwned().length > 1 ? ' · <b>R</b> switch' : ''}`;
+    const pe = $('prompt'); if (pe && pe.innerHTML.includes('afterburner') && !pe.innerHTML.includes('missile')) pe.innerHTML += ` · <b>RMB</b> ${t.short.toLowerCase()} missile${mslOwned().length > 1 ? ' · <b>5-8</b> switch' : ''}`;
   }
 };
 
 // ---- shop: a Missiles page ----
-ARM_CATS.splice(ARM_CATS.findIndex(c => c.id === 'weapons') + 1, 0, { id: 'missiles', name: 'Missiles', sub: 'Jet warheads · R switches', col: '#ff8a5c', glyph: 'missile' });
+ARM_CATS.splice(ARM_CATS.findIndex(c => c.id === 'weapons') + 1, 0, { id: 'missiles', name: 'Missiles', sub: 'Jet warheads · keys 5-8', col: '#ff8a5c', glyph: 'missile' });
 const _armItemsM = armItems;
 armItems = function (cat) {
   if (cat !== 'missiles') return _armItemsM(cat);
@@ -213,7 +220,7 @@ renderArmDetail = function () {
   $('armDetail').innerHTML = `<div class="dhero" style="--ac:${t.col}">${icon('missile', t.col, 120)}</div>
     <div class="dtag" style="color:${t.col}">JET MISSILE · ${tag}</div><h2 class="dname">${t.name}</h2><p class="ddesc">${t.desc}</p>
     <div class="dstats">${rows.map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>${btn}
-    <p class="ddesc" style="opacity:.75;margin-top:10px">Fires from the hover jet's wing and belly racks with right-click (also works on foot). In a jet, <b>R</b> switches between the types you own.</p>`;
+    <p class="ddesc" style="opacity:.75;margin-top:10px">Fires from the hover jet's wing and belly racks with right-click (also works on foot). Put up to four in your missile rack below, then press <b>5-8</b> in a vehicle (or <b>R</b>) to switch.</p>`;
   const b = $('mslBuy'); if (b) b.onclick = () => mslBuy(t.id);
   const e = $('mslEq'); if (e) e.onclick = () => { mslEquip(t.id); renderShop(); };
 };

@@ -11,7 +11,7 @@ MSL.push(
 );
 MSL.sort((a, b) => a.cost - b.cost);
 for (const t of MSL) MSLD[t.id] = t;
-G.mis = cleanMis(G.mis);
+G.mis = cleanMis(MIS_RAW);
 
 // frozen drones take more damage
 const _hitDroneFrz = hitDrone;
